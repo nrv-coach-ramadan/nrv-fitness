@@ -1,0 +1,269 @@
+/* ==========================================================================
+   NRV — ds.css
+   The component library. Loaded last, after tokens.css, style.css and design.css.
+   Every component here is plain CSS over the markup the app already renders:
+   no new framework, no JS, no build step. Screens get these styles by using the
+   ds-* class or by being listed in the legacy-alias group at the end of each
+   component, so markup does not have to change for the system to apply.
+
+   Rules of the system
+   - surface: flat navy, 1px neutral hairline, no glow, no gradient, no blur
+   - action: orange (--int). Gold is identity only: badges, wordmark, one accent.
+   - type: 5 sizes in use (--fs-11/12/13/17/24), weights 400/500/600
+   - radius: 10 / 14 / 18 / pill
+   - every interactive component defines: hover, active, focus-visible,
+     disabled, loading
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BUTTONS
+   .ds-btn                      base
+   .ds-btn--primary             the action on the screen (orange, filled)
+   .ds-btn--secondary           outlined, neutral
+   .ds-btn--ghost               text only
+   .ds-btn--danger              destructive
+   .ds-btn--gold                identity action, used at most once per screen
+   .ds-btn--sm / --lg           size
+   .ds-btn.is-loading           busy (keeps width, shows a spinner)
+   -------------------------------------------------------------------------- */
+.ds-btn{
+  --btn-bg:transparent;
+  --btn-fg:var(--ink);
+  --btn-bd:transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--ctl-md);padding:0 var(--ctl-pad-x);
+  border:1px solid var(--btn-bd);border-radius:var(--r-md);
+  background:var(--btn-bg);color:var(--btn-fg);
+  font-family:inherit;font-size:var(--fs-13);font-weight:var(--fw-semi);line-height:1;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease),transform var(--dur-1) var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.ds-btn:active{transform:scale(.985)}
+.ds-btn:focus-visible{outline:none;box-shadow:var(--focus)}
+.ds-btn[disabled],.ds-btn.is-disabled{
+  --btn-bg:rgba(255,255,255,.04);--btn-fg:var(--faint);--btn-bd:var(--line-soft);
+  cursor:not-allowed;transform:none;opacity:.85;
+}
+.ds-btn--primary{--btn-bg:var(--int);--btn-fg:var(--int-ink);--btn-bd:var(--int)}
+.ds-btn--primary:hover{--btn-bg:var(--int-hi);--btn-bd:var(--int-hi)}
+.ds-btn--primary:active{--btn-bg:var(--int-2);--btn-bd:var(--int-2)}
+.ds-btn--secondary{--btn-bg:transparent;--btn-fg:var(--ink-2);--btn-bd:var(--line-2)}
+.ds-btn--secondary:hover{--btn-bg:rgba(255,255,255,.05);--btn-fg:var(--ink);--btn-bd:var(--line-3)}
+.ds-btn--ghost{--btn-fg:var(--ink-2);--btn-bd:transparent;min-height:var(--ctl-sm);padding:0 var(--s-2)}
+.ds-btn--ghost:hover{--btn-bg:rgba(255,255,255,.05);--btn-fg:var(--ink)}
+.ds-btn--danger{--btn-bg:transparent;--btn-fg:#FFB4B4;--btn-bd:var(--bad-line)}
+.ds-btn--danger:hover{--btn-bg:var(--bad-soft);--btn-fg:#FFD0D0}
+.ds-btn--gold{--btn-bg:transparent;--btn-fg:var(--gold-hi);--btn-bd:var(--gold-line)}
+.ds-btn--gold:hover{--btn-bg:var(--gold-soft)}
+.ds-btn--sm{min-height:var(--ctl-sm);font-size:var(--fs-12);padding:0 var(--s-3);border-radius:var(--r-sm)}
+.ds-btn--lg{min-height:var(--ctl-lg);font-size:var(--fs-14);border-radius:var(--r-lg)}
+.ds-btn--block{display:flex;width:100%}
+.ds-btn.is-loading{color:transparent!important;pointer-events:none;position:relative}
+.ds-btn.is-loading::after{
+  content:'';position:absolute;width:16px;height:16px;border-radius:50%;
+  border:2px solid currentColor;border-top-color:transparent;
+  color:var(--btn-fg);animation:ds-spin .7s linear infinite;
+}
+.ds-btn--primary.is-loading::after{color:var(--int-ink)}
+@keyframes ds-spin{to{transform:rotate(360deg)}}
+
+/* legacy aliases: the markup already on screen */
+.cta,.okb,.rbtn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--ctl-md);padding:0 var(--ctl-pad-x);border-radius:var(--r-md);border:1px solid var(--int);background:var(--int);color:var(--int-ink);font-family:inherit;font-size:var(--fs-13);font-weight:var(--fw-semi);line-height:1;cursor:pointer;text-decoration:none;box-shadow:none;transition:background var(--dur-2) var(--ease),transform var(--dur-1) var(--ease)}
+.cta:hover,.okb:hover,.rbtn:hover{background:var(--int-hi);border-color:var(--int-hi)}
+.cta:active,.okb:active,.rbtn:active{background:var(--int-2);border-color:var(--int-2);transform:scale(.985)}
+.cta:focus-visible,.okb:focus-visible,.rbtn:focus-visible{outline:none;box-shadow:var(--focus)}
+.cta[disabled],.okb[disabled],.rbtn[disabled]{background:rgba(255,255,255,.04);border-color:var(--line-soft);color:var(--faint);cursor:not-allowed}
+.cta{display:flex;width:100%}
+.rbtn{min-height:var(--ctl-sm);font-size:var(--fs-12);padding:0 var(--s-3);border-radius:var(--r-sm)}
+.nob{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--ctl-md);padding:0 var(--ctl-pad-x);border-radius:var(--r-md);border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-family:inherit;font-size:var(--fs-13);font-weight:var(--fw-semi);line-height:1;cursor:pointer;transition:background var(--dur-2) var(--ease)}
+.nob:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.nob:focus-visible{outline:none;box-shadow:var(--focus)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--ctl-sm);padding:0 var(--s-3);border-radius:var(--r-sm);border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-family:inherit;font-size:var(--fs-12);font-weight:var(--fw-medium);line-height:1;text-decoration:none;cursor:pointer;transition:background var(--dur-2) var(--ease),color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease)}
+.pill:hover{background:rgba(255,255,255,.05);color:var(--ink);border-color:var(--line-3)}
+.pill:focus-visible{outline:none;box-shadow:var(--focus)}
+.pill.on,.pill[aria-pressed="true"]{border-color:var(--int-line);color:var(--int-hi);background:var(--int-soft)}
+
+/* --------------------------------------------------------------------------
+   2. CARDS
+   .ds-card                 base surface
+   .ds-card--tight          less padding, for rows inside
+   .ds-card--flush          no padding (lists that own their row padding)
+   .ds-card--hero           one per screen, slightly larger radius
+   .ds-card--link           card that is entirely a link
+   -------------------------------------------------------------------------- */
+.ds-card{
+  background:var(--n-800);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:var(--s-4);
+  box-shadow:none;
+}
+.ds-card--tight{padding:var(--s-3) var(--s-4)}
+.ds-card--flush{padding:0;overflow:hidden}
+.ds-card--hero{border-radius:var(--r-xl);padding:var(--s-5)}
+.ds-card--link{display:block;color:inherit;text-decoration:none;transition:border-color var(--dur-2) var(--ease),background var(--dur-2) var(--ease)}
+.ds-card--link:hover{border-color:var(--line-2);background:var(--n-750)}
+.ds-card--link:focus-visible{outline:none;box-shadow:var(--focus)}
+.card{background:var(--n-800);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4);box-shadow:none}
+.card.tight{padding:var(--s-3) var(--s-4)}
+
+/* section head inside a card */
+.ds-cardhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-bottom:var(--s-2)}
+.ds-title{font-size:var(--fs-13);font-weight:var(--fw-semi);color:var(--ink);letter-spacing:0}
+.ds-meta{font-size:var(--fs-11);color:var(--muted)}
+
+/* --------------------------------------------------------------------------
+   3. FIELDS
+   .ds-field                wrapper: label + control + hint/error
+   .ds-field__label
+   .ds-input                text input, textarea, select
+   .ds-field.is-error       red hairline + message
+   .ds-field.is-disabled
+   -------------------------------------------------------------------------- */
+.ds-field{display:flex;flex-direction:column;gap:6px}
+.ds-field__label{font-size:var(--fs-11);font-weight:var(--fw-medium);color:var(--ink-2)}
+.ds-input{
+  width:100%;min-height:var(--ctl-md);box-sizing:border-box;
+  padding:0 var(--s-3);border-radius:var(--r-md);
+  border:1px solid var(--line-2);background:var(--n-850);color:var(--ink);
+  font-family:inherit;font-size:var(--fs-13);text-align:start;
+  transition:border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+.ds-input::placeholder{color:var(--faint)}
+.ds-input:hover{border-color:var(--line-3)}
+.ds-input:focus{outline:none;border-color:var(--int-line);box-shadow:var(--focus)}
+.ds-input[disabled],.ds-input:disabled{background:rgba(255,255,255,.03);color:var(--faint);cursor:not-allowed}
+textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);resize:vertical}
+.ds-field__hint{font-size:var(--fs-10);color:var(--muted)}
+.ds-field__error{font-size:var(--fs-10);color:#FFB4B4;display:none}
+.ds-field.is-error .ds-input{border-color:var(--bad-line)}
+.ds-field.is-error .ds-input:focus{box-shadow:var(--focus-bad)}
+.ds-field.is-error .ds-field__error{display:block}
+.srch,input.srch{width:100%;min-height:var(--ctl-md);box-sizing:border-box;padding:0 var(--s-3);border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--n-850);color:var(--ink);font-family:inherit;font-size:var(--fs-13);text-align:start;transition:border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease)}
+.srch::placeholder{color:var(--faint)}
+.srch:focus{outline:none;border-color:var(--int-line);box-shadow:var(--focus)}
+
+/* --------------------------------------------------------------------------
+   4. BADGES / STATUS
+   .ds-badge                neutral
+   .ds-badge--ok/--warn/--bad/--info/--gold
+   .ds-dot                  a 6px status dot before text
+   -------------------------------------------------------------------------- */
+.ds-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:var(--r-xs);border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink-2);font-size:var(--fs-10);font-weight:var(--fw-semi);white-space:nowrap}
+.ds-badge--ok{border-color:var(--ok-line);background:var(--ok-soft);color:#7FE3B4}
+.ds-badge--warn{border-color:var(--warn-line);background:var(--warn-soft);color:#FFD08A}
+.ds-badge--bad{border-color:var(--bad-line);background:var(--bad-soft);color:#FFB4B4}
+.ds-badge--info{border-color:var(--info-line);background:var(--info-soft);color:#9DC0FF}
+.ds-badge--gold{border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold-hi)}
+.ds-dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:currentColor;flex:none}
+.sbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:var(--r-xs);border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink-2);font-size:var(--fs-10);font-weight:var(--fw-semi);white-space:nowrap}
+.sbadge.on{border-color:var(--ok-line);background:var(--ok-soft);color:#7FE3B4}
+.sbadge.pend{border-color:var(--info-line);background:var(--info-soft);color:#9DC0FF}
+.sbadge.off{border-color:var(--line-2);background:rgba(255,255,255,.04);color:var(--muted)}
+
+/* --------------------------------------------------------------------------
+   5. NAVIGATION
+   .ds-nav                  bottom bar, flat, hairline top, no blur
+   .ds-nav a                one tab
+   .ds-nav a.on             active: orange icon + label + 2px bar
+   -------------------------------------------------------------------------- */
+.ds-nav{
+  position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:var(--z-nav);
+  display:flex;align-items:stretch;
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  background:var(--n-950);border-top:1px solid var(--line);
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.ds-nav a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0 4px;color:var(--faint);text-decoration:none;font-size:var(--fs-10);font-weight:var(--fw-medium);transition:color var(--dur-2) var(--ease)}
+.ds-nav a .ico{display:flex;font-size:21px;line-height:1}
+.ds-nav a:hover{color:var(--ink-2)}
+.ds-nav a.on{color:var(--int);font-weight:var(--fw-semi)}
+.ds-nav a.on::before{content:'';position:absolute;top:-1px;inset-inline-start:50%;transform:translateX(50%);width:22px;height:2px;border-radius:2px;background:var(--int)}
+.ds-nav a:focus-visible{outline:none;box-shadow:var(--focus);border-radius:var(--r-sm)}
+
+/* legacy nav keeps the same geometry, minus the glow and the gradient block */
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:var(--z-nav);display:flex;align-items:stretch;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--n-950);border-top:1px solid var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0 4px;color:var(--faint);text-decoration:none;font-size:var(--fs-10);font-weight:var(--fw-medium);border-radius:0;transition:color var(--dur-2) var(--ease)}
+.nav a .ico{display:flex;font-size:21px;line-height:1}
+.nav a.on{color:var(--int);font-weight:var(--fw-semi)}
+.nav a.on::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:22px;height:2px;border-radius:2px;background:var(--int);box-shadow:none;z-index:1}
+.nav a.on .ico{color:var(--int);background:none;box-shadow:none;filter:none}
+.nav a .isvg{width:1em;height:1em}
+
+/* --------------------------------------------------------------------------
+   6. HEADER
+   .ds-head                 flat top bar, hairline bottom, no arch of light
+   -------------------------------------------------------------------------- */
+.ds-head{position:sticky;top:0;z-index:var(--z-head);display:flex;align-items:center;gap:var(--s-3);padding:calc(10px + env(safe-area-inset-top)) var(--s-4) 10px;background:rgba(5,8,15,.97);border-bottom:1px solid var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ds-head__title{flex:1;font-size:var(--fs-15);font-weight:var(--fw-semi);color:var(--ink)}
+.ds-head__sub{font-size:var(--fs-10);color:var(--muted);font-weight:var(--fw-regular)}
+
+/* --------------------------------------------------------------------------
+   7. FEEDBACK
+   .ds-alert  --info/--ok/--warn/--bad     inline message
+   .ds-empty                               empty state
+   .ds-skeleton                            loading block
+   .ds-toast                               transient message
+   -------------------------------------------------------------------------- */
+.ds-alert{display:flex;gap:var(--s-2);align-items:flex-start;padding:var(--s-3) var(--s-4);border-radius:var(--r-md);border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:var(--fs-12);color:var(--ink-2);line-height:var(--lh-base)}
+.ds-alert--info{border-color:var(--info-line);background:var(--info-soft);color:#CFE2FF}
+.ds-alert--ok{border-color:var(--ok-line);background:var(--ok-soft);color:#CFF5E2}
+.ds-alert--warn{border-color:var(--warn-line);background:var(--warn-soft);color:#FFE6BC}
+.ds-alert--bad{border-color:var(--bad-line);background:var(--bad-soft);color:#FFD0D0}
+.ds-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--s-6) var(--s-4);text-align:center;color:var(--muted);font-size:var(--fs-12)}
+.ds-empty__t{color:var(--ink-2);font-weight:var(--fw-semi);font-size:var(--fs-13)}
+.ds-skeleton{background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.09),rgba(255,255,255,.05));background-size:200% 100%;border-radius:var(--r-xs);animation:ds-shimmer 1.3s linear infinite}
+@keyframes ds-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.ds-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:var(--z-toast);max-width:min(420px,calc(100vw - 32px));padding:10px 14px;border-radius:var(--r-md);background:var(--n-700);border:1px solid var(--line-2);color:var(--ink);font-size:var(--fs-12);box-shadow:var(--sh-2)}
+
+/* --------------------------------------------------------------------------
+   8. DATA DISPLAY
+   .ds-stat        one number + label
+   .ds-row         list row with a divider
+   .ds-progress    thin rail
+   .ds-avatar      initial tile
+   .ds-legend      series legend, doubles as a toggle
+   -------------------------------------------------------------------------- */
+.ds-stat{display:flex;flex-direction:column;gap:2px}
+.ds-stat__v{font-size:var(--fs-28);font-weight:var(--fw-bold);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ds-stat__l{font-size:var(--fs-12);color:var(--ink-2)}
+.ds-stat__s{font-size:var(--fs-10);color:var(--muted)}
+.ds-row{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) 0}
+.ds-row+.ds-row{border-top:1px solid var(--line-soft)}
+.ds-progress{height:2px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;display:block}
+.ds-progress i{display:block;height:100%;border-radius:2px;background:var(--int)}
+.ds-progress i.ok{background:var(--ok)}
+.ds-progress i.bad{background:var(--bad)}
+.ds-avatar{width:34px;height:34px;flex:none;border-radius:var(--r-sm);display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--ink-2);font-size:var(--fs-13);font-weight:var(--fw-semi)}
+.ds-legend{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-10);color:var(--muted);background:none;border:0;padding:2px 0;font-family:inherit;cursor:pointer}
+.ds-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--int)}
+.ds-legend.on{color:var(--ink-2)}
+
+/* --------------------------------------------------------------------------
+   9. ICONS
+   .ds-ic             inline svg from icons.js, sized by font-size
+   .ds-ic--sm/--lg
+   .isvg / .ico / .icf are produced by icons.js itself
+   -------------------------------------------------------------------------- */
+.ds-ic{display:inline-flex;width:1em;height:1em;font-size:20px;line-height:1;flex:none}
+.ds-ic svg{width:1em;height:1em;display:block}
+.ds-ic--sm{font-size:16px}
+.ds-ic--lg{font-size:24px}
+.isvg{width:1em;height:1em;display:inline-block;vertical-align:-.14em}
+
+/* --------------------------------------------------------------------------
+   10. LEGACY SURFACE CLEANUP
+   The old design layer painted glows, gradients and gold hairlines on shared
+   classes. These rules flatten them so the system reads as one surface.
+   -------------------------------------------------------------------------- */
+.card{box-shadow:none!important}
+.card::before,.card::after{display:none!important}
+.top::before,.ctop::before{display:none!important}
+.top,.ctop{background:rgba(5,8,15,.97)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.htitle .u{display:none!important}
+.htitle .ico{color:var(--int)!important;filter:none!important}
+.bell>svg{background:rgba(255,255,255,.04)!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink-2)!important}
+.bell i{background:var(--int)!important;color:var(--int-ink)!important;box-shadow:none!important}
+.accb{background:rgba(255,255,255,.05)!important;color:var(--ink)!important;border:1px solid var(--line-2)!important;box-shadow:none!important}
+.brand b,.ctop .cb b{background:none!important;-webkit-text-fill-color:var(--gold)!important;color:var(--gold)!important}
