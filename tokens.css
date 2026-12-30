@@ -1,0 +1,167 @@
+/* ==========================================================================
+   NRV — tokens.css
+   The single source of truth for colour, space, size, radius, shadow and type.
+   Loaded first, before style.css / design.css / ds.css. Nothing else in the app
+   should hard-code a hex value, a radius or a font size.
+   Identity: dark navy surface, orange for actions (--int), gold used sparingly
+   (--gold), one neutral scale for everything structural.
+   ========================================================================== */
+
+:root{
+  /* ---------- colour: navy scale (surface ladder) ---------- */
+  --n-950:#04070D;
+  --n-900:#05080F;
+  --n-850:#070C17;
+  --n-800:#0A1220;   /* card surface */
+  --n-750:#0C1728;
+  --n-700:#101C31;
+  --n-600:#15243C;
+  --n-500:#1C2E4C;
+  --n-400:#2A3F63;
+
+  /* ---------- colour: ink ---------- */
+  --ink:#EEF3FB;     /* primary text */
+  --ink-2:#C6D1E2;   /* secondary text */
+  --muted:#8C99AF;   /* meta, captions */
+  --faint:#5E6B81;   /* placeholders, disabled text */
+
+  /* ---------- colour: hairlines (neutral, never glowing) ---------- */
+  --line-soft:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.12);
+  --line-3:rgba(255,255,255,.18);
+
+  /* ---------- colour: accents ----------
+     --int  : the interactive colour. Every primary action uses it.
+     --gold : identity only. Badges, the wordmark, one highlight per screen.
+     Legacy names (--orange, --accent) point at --int so existing rules keep
+     resolving, and they resolve to the interactive colour, not to gold:
+     gold has to be asked for by name (var(--gold)) so it can never spread
+     back across a screen by accident. */
+  --int:#FF8A1F;
+  --int-rgb:255,138,31;
+  --int-2:#E5761A;
+  --int-hi:#FFB061;
+  --int-ink:#1A0E02;
+  --int-soft:rgba(255,138,31,.12);
+  --int-line:rgba(255,138,31,.42);
+
+  --gold:#D4AF37;
+  --gold-rgb:212,175,55;
+  --gold-2:#B8912C;
+  --gold-hi:#E5C158;
+  --gold-ink:#2A1F03;
+  --gold-soft:rgba(212,175,55,.10);
+  --gold-line:rgba(212,175,55,.34);
+
+  --accent:var(--int);
+  --accent-rgb:var(--int-rgb);
+  --accent-2:var(--int-2);
+  --accent-2-rgb:229,118,26;
+  --accent-hi:var(--int-hi);
+  --accent-ink:var(--int-ink);
+  --orange:var(--int);
+  --orange2:var(--int-2);
+  --or-10:var(--int-soft);
+  --or-18:rgba(255,138,31,.18);
+  --or-30:rgba(255,138,31,.30);
+
+  /* ---------- colour: semantic ---------- */
+  --ok:#39D98A;
+  --ok-soft:rgba(57,217,138,.12);
+  --ok-line:rgba(57,217,138,.32);
+  --warn:#F5B942;
+  --warn-soft:rgba(245,185,66,.12);
+  --warn-line:rgba(245,185,66,.32);
+  --bad:#FF5C5C;
+  --bad-soft:rgba(255,92,92,.12);
+  --bad-line:rgba(255,92,92,.32);
+  --info:#4EA8FF;
+  --info-soft:rgba(78,168,255,.12);
+  --info-line:rgba(78,168,255,.30);
+
+  /* ---------- type ---------- */
+  --font-ar:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
+  --font-num:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
+  --fs-10:10.5px;
+  --fs-11:11.5px;
+  --fs-12:12.5px;
+  --fs-13:13.5px;
+  --fs-14:14.5px;
+  --fs-15:15px;
+  --fs-17:17px;
+  --fs-20:20px;
+  --fs-24:24px;
+  --fs-28:28px;
+  --fs-34:34px;
+  --lh-tight:1.25;
+  --lh-base:1.6;
+  --lh-loose:1.8;
+  --fw-regular:400;
+  --fw-medium:500;
+  --fw-semi:600;
+  --fw-bold:700;
+  /* legacy type names */
+  --t-10:10.5px; --t-11:11.5px; --t-12:12.5px; --t-13:13.5px;
+  --t-15:15px; --t-17:17px; --t-20:20px; --t-24:24px; --t-30:30px;
+
+  /* ---------- space (4px base) ---------- */
+  --s-0:0;
+  --s-1:4px;
+  --s-2:8px;
+  --s-3:12px;
+  --s-4:16px;
+  --s-5:20px;
+  --s-6:24px;
+  --s-7:32px;
+  --s-8:40px;
+  --s-9:48px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px;
+
+  /* ---------- controls ---------- */
+  --ctl-xs:30px;
+  --ctl-sm:36px;
+  --ctl-md:44px;
+  --ctl-lg:52px;
+  --ctl-pad-x:16px;
+
+  /* ---------- radius ---------- */
+  --r-xs:8px;
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:18px;
+  --r-xl:24px;
+  --r-pill:999px;
+  --r:18px; --r2:14px;   /* legacy names */
+
+  /* ---------- elevation (flat by design: no glow, no bloom) ---------- */
+  --sh-0:none;
+  --sh-1:0 1px 2px rgba(0,0,0,.30);
+  --sh-2:0 8px 24px -14px rgba(0,0,0,.65);
+  --sh-3:0 18px 44px -24px rgba(0,0,0,.75);
+  --focus:0 0 0 2px rgba(255,138,31,.42);
+  --focus-bad:0 0 0 2px rgba(255,92,92,.42);
+
+  /* ---------- motion ---------- */
+  --dur-1:120ms;
+  --dur-2:180ms;
+  --dur-3:280ms;
+  --ease:cubic-bezier(.22,.8,.28,1);
+  --fast:120ms; --mid:180ms; --slow:280ms;   /* legacy names */
+
+  /* ---------- aliases kept for rules written earlier ---------- */
+  --nrv-card:var(--n-800);
+  --nrv-border:var(--line);
+  --nrv-radius:var(--r-lg);
+
+  /* ---------- layering ---------- */
+  --z-nav:20;
+  --z-head:30;
+  --z-sheet:60;
+  --z-toast:80;
+}
+
+/* No data-accent switch any more. The direction is settled: orange is the one
+   interactive colour, gold is identity only. A stray attribute must never be
+   able to repaint every action gold, so the variant is gone rather than kept
+   as a hidden trap. */
