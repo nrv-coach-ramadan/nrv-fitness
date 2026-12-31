@@ -1,6 +1,5 @@
 /* NRV v30 — small Supabase client for the new interface.
-   Auth: username becomes username@nrv-demo.test (same convention as the current app),
-   so existing accounts work unchanged. */
+   New accounts use their real email; legacy mobile logins retain the demo-email mapping. */
 
 const SB = {
   url: 'https://tdckamtjtvwxvxbfjcqh.supabase.co',
@@ -74,21 +73,41 @@ async function api(path, opt){
 }
 
 async function signIn(user, pass){
-  const r = await raw('/auth/v1/token?grant_type=password', {m:'POST', b:{email: emailOf(user), password: pass}, token: SB.key});
+  const login = String(user || '').trim();
+  const email = login.indexOf('@') > 0 ? login.toLowerCase() : emailOf(login);
+  const r = await raw('/auth/v1/token?grant_type=password', {m:'POST', b:{email: email, password: pass}, token: SB.key});
   if(!r.ok || !r.j || !r.j.access_token) return {ok:false, err: r.s === 400 ? 'بيانات الدخول غلط' : (r.s === 0 ? 'النت بطيء أو واقف — جرّب تاني' : 'حاول تاني')};
   sessSave(r.j); return {ok:true};
 }
 
-async function signUp(user, pass, name){
-  const r = await raw('/auth/v1/signup', {m:'POST', b:{email: emailOf(user), password: pass, data:{display_name:(name||user).slice(0,40)}}, token: SB.key});
+async function signUp(user, pass, name, email){
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const r = await raw('/auth/v1/signup', {m:'POST', b:{
+    email: cleanEmail,
+    password: pass,
+    data:{display_name:(name||user).slice(0,40), phone:String(user||'').trim(), username:normUser(user)}
+  }, token: SB.key});
   if(!r.ok){
     const m = (r.j && (r.j.msg || r.j.message || r.j.error_description)) || '';
-    if(r.s === 422 || /already/i.test(m)) return {ok:false, err:'الرقم ده متسجل قبل كده — جرّب تدخل بيه'};
+    if(r.s === 422 || /already/i.test(m)) return {ok:false, err:'البريد الإلكتروني أو رقم الموبايل مسجل قبل كده'};
     if(r.s === 429) return {ok:false, err:'محاولات كتير في وقت قصير — استنى دقيقة وجرّب'};
     return {ok:false, err:'مش قادر أعمل الحساب (' + (r.s || '') + ')'};
   }
   if(r.j && r.j.access_token){ sessSave(r.j); return {ok:true}; }
-  return signIn(user, pass);
+  return {ok:true, needsConfirmation:true};
+}
+
+async function sendRecovery(email, redirectTo){
+  const url = '/auth/v1/recover?redirect_to=' + encodeURIComponent(redirectTo);
+  const r = await raw(url, {m:'POST', b:{email:String(email||'').trim().toLowerCase()}, token:SB.key});
+  if(!r.ok) return {ok:false, err:r.s === 429 ? 'طلبات كتير — استنى شوية وحاول تاني' : 'مش قادر أبعت رابط الاستعادة دلوقتي'};
+  return {ok:true};
+}
+
+async function updatePassword(password, accessToken){
+  const r = await raw('/auth/v1/user', {m:'PUT', b:{password:password}, token:accessToken});
+  if(!r.ok) return {ok:false, err:r.s === 401 ? 'رابط الاستعادة انتهت صلاحيته — اطلب رابط جديد' : 'تعذر تغيير كلمة السر — اطلب رابط استعادة جديد'};
+  return {ok:true};
 }
 
 async function signOut(){

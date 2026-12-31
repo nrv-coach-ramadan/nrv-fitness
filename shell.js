@@ -1353,30 +1353,79 @@ function nav(){
 }
 
 /* ---------- gate (sign in / sign up) ---------- */
-let gate = {mode:'in', u:'', p:'', n:'', err:'', busy:false};
+let gate = {mode:'in', u:'', p:'', n:'', email:'', err:'', notice:'', busy:false};
+let AUTH_RECOVERY = new URLSearchParams(location.search).get('auth') === 'reset';
+let recoveryMsg = '', recoveryBusy = false;
+
 function screenGate(){
-  const isReg = gate.mode === 'reg';
+  const isReg = gate.mode === 'reg', isRecover = gate.mode === 'recover';
+  const inputStyle = 'width:100%;margin-top:6px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1424;color:var(--ink);font:inherit;padding:0 14px';
   return `<div class="body" style="justify-content:center;padding-top:40px">
     <div style="text-align:center;margin-bottom:8px">
       <div style="font-size:40px;font-weight:600;color:var(--orange);letter-spacing:1px">NRV</div>
       <div style="font-size:9px;letter-spacing:5px;color:var(--muted);margin-top:2px">FITNESS</div>
-      <div style="font-size:19px;font-weight:600;margin-top:18px">${isReg?'إنشاء حساب جديد':'تسجيل الدخول'}</div>
-      <div class="muted" style="margin-top:4px">${isReg?'ابدأ رحلتك نحو جسم أقوى':'أهلاً بيك تاني'}</div>
+      <div style="font-size:19px;font-weight:600;margin-top:18px">${isReg?'إنشاء حساب جديد':(isRecover?'استعادة كلمة السر':'تسجيل الدخول')}</div>
+      <div class="muted" style="margin-top:4px">${isReg?'ابدأ رحلتك نحو جسم أقوى':(isRecover?'اكتب بريدك الإلكتروني المسجل عندنا':'أهلاً بيك تاني')}</div>
     </div>
     <div class="card">
       ${isReg?`<label style="display:block;margin-bottom:10px"><span class="muted">الاسم بالكامل</span>
-        <input id="g-n" value="${esc(gate.n)}" autocomplete="name" style="width:100%;margin-top:6px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1424;color:var(--ink);font:inherit;padding:0 14px"></label>`:''}
-      <label style="display:block;margin-bottom:10px"><span class="muted">رقم الموبايل</span>
-        <input id="g-u" value="${esc(gate.u)}" inputmode="tel" dir="ltr" autocomplete="username" style="width:100%;margin-top:6px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1424;color:var(--ink);font:inherit;padding:0 14px"></label>
-      <label style="display:block"><span class="muted">كلمة السر</span>
-        <input id="g-p" type="password" dir="ltr" value="${esc(gate.p)}" autocomplete="${isReg?'new-password':'current-password'}" style="width:100%;margin-top:6px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1424;color:var(--ink);font:inherit;padding:0 14px"></label>
+        <input id="g-n" value="${esc(gate.n)}" autocomplete="name" style="${inputStyle}"></label>`:''}
+      ${!isRecover?`<label style="display:block;margin-bottom:10px"><span class="muted">${isReg?'رقم الموبايل':'البريد الإلكتروني أو رقم الموبايل'}</span>
+        <input id="g-u" value="${esc(gate.u)}" inputmode="${isReg?'tel':'email'}" dir="ltr" autocomplete="${isReg?'tel':'username'}" placeholder="${isReg?'01XXXXXXXXX':'البريد أو رقم الموبايل'}" style="${inputStyle}"></label>`:''}
+      ${isReg||isRecover?`<label style="display:block;margin-bottom:10px"><span class="muted">البريد الإلكتروني <b style="color:var(--orange)">*</b></span>
+        <input id="g-email" type="email" value="${esc(gate.email)}" dir="ltr" autocomplete="email" placeholder="name@example.com" style="${inputStyle}">
+        <span class="muted" style="display:block;font-size:11px;margin-top:5px">${isReg?'مطلوب لاستعادة كلمة السر، استخدم بريدًا حقيقيًا تقدر تفتحه.':'هنبعت رابط الاستعادة على البريد ده.'}</span></label>`:''}
+      ${!isRecover?`<label style="display:block"><span class="muted">كلمة السر</span>
+        <input id="g-p" type="password" dir="ltr" value="${esc(gate.p)}" autocomplete="${isReg?'new-password':'current-password'}" style="${inputStyle}"></label>`:''}
       ${gate.err?`<div style="color:#ff7a72;font-size:12px;margin-top:10px">${esc(gate.err)}</div>`:''}
-      <button class="cta" id="g-go" style="margin-top:16px" ${gate.busy?'disabled':''}>${gate.busy?'...':(isReg?'إنشاء الحساب':'دخول')}</button>
+      ${gate.notice?`<div style="color:var(--ok);font-size:12px;margin-top:10px;line-height:1.6">${esc(gate.notice)}</div>`:''}
+      <button class="cta" id="g-go" style="margin-top:16px" ${gate.busy?'disabled':''}>${gate.busy?'...':(isReg?'إنشاء الحساب':(isRecover?'إرسال رابط الاستعادة':'دخول'))}</button>
+      ${!isReg&&!isRecover?`<div style="text-align:center;margin-top:10px"><button class="pill" id="g-forgot" style="border:0;background:transparent;color:var(--orange)">نسيت كلمة السر؟</button></div>`:''}
       <div style="text-align:center;margin-top:12px">
-        <button class="pill" id="g-switch" style="border:0;background:transparent;color:var(--orange)">${isReg?'عندك حساب؟ سجّل دخول':'حساب جديد؟ سجّل من هنا'}</button>
+        <button class="pill" id="g-switch" style="border:0;background:transparent;color:var(--orange)">${isReg?'عندك حساب؟ سجّل دخول':(isRecover?'العودة لتسجيل الدخول':'حساب جديد؟ سجّل من هنا')}</button>
       </div>
     </div>
   </div>`;
+}
+
+function screenReset(){
+  return `<div class="body" style="justify-content:center;padding-top:40px">
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:40px;font-weight:600;color:var(--orange);letter-spacing:1px">NRV</div>
+      <div style="font-size:9px;letter-spacing:5px;color:var(--muted);margin-top:2px">FITNESS</div>
+      <div style="font-size:19px;font-weight:600;margin-top:18px">تعيين كلمة سر جديدة</div>
+      <div class="muted" style="margin-top:4px">اختار كلمة سر جديدة لحسابك</div>
+    </div>
+    <div class="card">
+      <label style="display:block;margin-bottom:12px"><span class="muted">كلمة السر الجديدة</span>
+        <input id="g-newpass" type="password" dir="ltr" autocomplete="new-password" style="width:100%;margin-top:6px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1424;color:var(--ink);font:inherit;padding:0 14px"></label>
+      <label style="display:block"><span class="muted">تأكيد كلمة السر</span>
+        <input id="g-newpass2" type="password" dir="ltr" autocomplete="new-password" style="width:100%;margin-top:6px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1424;color:var(--ink);font:inherit;padding:0 14px"></label>
+      ${recoveryMsg?`<div class="muted" style="margin-top:10px">${esc(recoveryMsg)}</div>`:''}
+      <button class="cta" id="g-reset" style="margin-top:16px" ${recoveryBusy?'disabled':''}>${recoveryBusy?'...':'حفظ كلمة السر الجديدة'}</button>
+    </div>
+  </div>`;
+}
+
+function bindReset(){
+  const btn=document.getElementById('g-reset');
+  if(!btn) return;
+  btn.onclick=async()=>{
+    const p=(document.getElementById('g-newpass').value||'');
+    const p2=(document.getElementById('g-newpass2').value||'');
+    if(p.length<8){recoveryMsg='كلمة السر لازم تكون 8 أحرف على الأقل';render();return;}
+    if(p!==p2){recoveryMsg='كلمتا السر مش متطابقتين';render();return;}
+    const params=new URLSearchParams((location.hash||'').replace(/^#/,'')), token=params.get('access_token');
+    if(!token||params.get('type')!=='recovery'){recoveryMsg='رابط الاستعادة غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.';render();return;}
+    recoveryBusy=true;recoveryMsg='';render();
+    const r=await updatePassword(p,token);
+    recoveryBusy=false;
+    if(!r.ok){recoveryMsg=r.err;render();return;}
+    AUTH_RECOVERY=false;
+    history.replaceState(null,'',location.pathname);
+    gate.mode='in';gate.u='';gate.p='';gate.email='';gate.err='';gate.notice='تم تغيير كلمة السر بنجاح. سجّل دخولك بكلمة السر الجديدة.';
+    render();
+  };
 }
 
 /* ---------- progress ---------- */
@@ -3418,6 +3467,7 @@ function screenLocked(st){
 }
 function renderBase(){
   const app = document.getElementById('app');
+  if(AUTH_RECOVERY){ app.innerHTML = screenReset(); bindReset(); return; }
   if(!SB.sess || ACC.adding){ app.innerHTML = screenGate(); bindGate(); return; }
   if(!D.ready){ app.innerHTML = header('NRV','') + `<div class="body"><div class="card"><div class="muted">جاري التحميل...</div></div></div>`; return; }
   if(!D.me){ app.innerHTML = header('NRV','') + `<div class="body"><div class="card"><div class="h2">مش قادر أجيب بيانات حسابك</div><div class="muted" style="margin-top:6px">اتأكد من النت وجرّب تاني.</div></div><button class="cta" id="reload-app">تحديث</button></div>`; const rb = document.getElementById('reload-app'); if(rb) rb.onclick = () => location.reload(); return; }
@@ -3778,19 +3828,45 @@ function bindCoach(){
 }
 
 function bindGate(){
-  const sw = document.getElementById('g-switch');
-  if(sw) sw.onclick = () => { gate.mode = gate.mode==='in'?'reg':'in'; gate.err=''; render(); };
-  const go = document.getElementById('g-go');
-  if(go) go.onclick = async () => {
-    gate.u = (document.getElementById('g-u').value||'').trim();
-    gate.p = document.getElementById('g-p').value||'';
-    const nEl = document.getElementById('g-n'); gate.n = nEl ? nEl.value.trim() : '';
-    if(gate.u.length < 3 || gate.p.length < 8){ gate.err='رقم الموبايل 3 أرقام على الأقل، وكلمة السر 8 حروف على الأقل'; render(); return; }
-    gate.busy = true; gate.err=''; render();
-    const r = gate.mode==='in' ? await signIn(gate.u, gate.p) : await signUp(gate.u, gate.p, gate.n);
-    gate.busy = false;
-    if(!r.ok){ gate.err = r.err; render(); return; }
-    ACC.adding = false;
+  const sw=document.getElementById('g-switch');
+  if(sw) sw.onclick=()=>{
+    gate.mode=gate.mode==='reg'?'in':'in'===gate.mode?'reg':'in';
+    gate.err='';gate.notice='';render();
+  };
+  const forgot=document.getElementById('g-forgot');
+  if(forgot) forgot.onclick=()=>{gate.mode='recover';gate.email='';gate.err='';gate.notice='';render();};
+  const go=document.getElementById('g-go');
+  if(go) go.onclick=async()=>{
+    const mode=gate.mode;
+    const emailEl=document.getElementById('g-email');
+    if(emailEl) gate.email=(emailEl.value||'').trim().toLowerCase();
+    const uEl=document.getElementById('g-u');
+    if(uEl) gate.u=(uEl.value||'').trim();
+    const pEl=document.getElementById('g-p');
+    if(pEl) gate.p=pEl.value||'';
+    const nEl=document.getElementById('g-n');
+    if(nEl) gate.n=nEl.value.trim();
+    if(mode==='recover'){
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gate.email)){gate.err='اكتب بريد إلكتروني صحيح';render();return;}
+      gate.busy=true;gate.err='';gate.notice='';render();
+      const r=await sendRecovery(gate.email,location.origin+location.pathname+'?auth=reset');
+      gate.busy=false;
+      if(!r.ok){gate.err=r.err;render();return;}
+      gate.notice='لو البريد مرتبط بحساب، هيوصلك رابط استعادة عليه. راجع صندوق الوارد والرسائل غير المرغوب فيها.';
+      render();return;
+    }
+    if(gate.u.length<3||gate.p.length<8){gate.err='اكتب رقم الموبايل أو البريد، وكلمة السر 8 أحرف على الأقل';render();return;}
+    if(mode==='reg'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gate.email)){gate.err='البريد الإلكتروني مطلوب ولازم يكون صحيح';render();return;}
+    gate.busy=true;gate.err='';gate.notice='';render();
+    const r=mode==='in'?await signIn(gate.u,gate.p):await signUp(gate.u,gate.p,gate.n,gate.email);
+    gate.busy=false;
+    if(!r.ok){gate.err=r.err;render();return;}
+    if(r.needsConfirmation){
+      gate.mode='in';gate.u=gate.email;gate.p='';
+      gate.notice='تم إنشاء الحساب. افتح رسالة تأكيد البريد الإلكتروني، وبعد التأكيد سجّل دخولك بالبريد وكلمة السر.';
+      render();return;
+    }
+    ACC.adding=false;
     await boot();
   };
 }
@@ -3809,7 +3885,13 @@ async function boot(){
   render();
 }
 
-addEventListener('hashchange', () => { if(state.sess){ state.sess=null; clearInterval(tmr); } const h=(location.hash||'#/home').slice(2) || 'home'; const p=h.split('/'); state.tab = p[0] || 'home'; state.arg = p[1] || ''; CO.msg=''; CO.ed = CO.pre ? {ex:CO.pre.day, meal:null} : {ex:null,meal:null}; render(); });
+addEventListener('hashchange', () => {
+  if(AUTH_RECOVERY){ render(); return; }
+  if(state.sess){ state.sess=null; clearInterval(tmr); }
+  const h=(location.hash||'#/home').slice(2)||'home',p=h.split('/');
+  state.tab=p[0]||'home';state.arg=p[1]||'';
+  CO.msg='';CO.ed=CO.pre?{ex:CO.pre.day,meal:null}:{ex:null,meal:null};render();
+});
 if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 assetLoad().then(() => { try{ render(); }catch(e){} });
 boot();
