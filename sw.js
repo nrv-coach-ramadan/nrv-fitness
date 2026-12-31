@@ -1,7 +1,7 @@
 /* NRV service worker — v178
    بيخزّن ملفات التطبيق الثابتة بس. أي طلب API أو Supabase أو أصل خارجي بيمشي على الشبكة ومش بيتخزن خالص. */
-const C = 'nrv-v30-179';
-const A = ['./','index.html','style.css','theme.css','sb.js','i18n.js','foods.js','exlib-data.js','exlib-more.js','exlib-more2.js','shell.js','assets.js','energy.js','inbody_adjust.js','assets-manifest.json','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C = 'nrv-v31-180';
+const A = ['./','index.html','style.css?v=180','tokens.css?v=180','design.css?v=180','ds.css?v=180','theme.css','sb.js','i18n.js','foods.js','exlib-data.js','exlib-more.js','exlib-more2.js','shell.js','assets.js','energy.js','inbody_adjust.js','assets-manifest.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 const STATIC_RE = /\.(?:css|js|json|webmanifest|png|svg|webp|woff2|html)$/i;
 const allowed = u => {
   const url = new URL(u, self.location.origin);
