@@ -241,13 +241,13 @@ function fuToday(){ return D.chk.find(r=>r.day===TODAY()) || null; }
 function fuGet(k){ const t=fuToday(); const m={ex:'exercise',nu:'nutrition',wa:'water_l',note:'note'}[k]; return FU[k]!==null ? FU[k] : (t && t[m]!=null ? t[m] : ''); }
 function chips(k, opts){ const v=String(fuGet(k)); return `<div class="fchips">${opts.map(o=>`<button data-fu="${k}" data-v="${o[0]}" class="${String(o[0])===v?'on':''}">${o[1]}</button>`).join('')}</div>`; }
 function followCard(){
-  return `<div class="card"><div class="h2"><span class="ico">${IC.prog}</span>متابعة النهارده</div>
-    <div class="muted" style="margin-top:8px">التمرين</div>${chips('ex',[['done','اتمرنت'],['skipped','ما اتمرنتش'],['rest','يوم راحة']])}
-    <div class="muted" style="margin-top:8px">الأكل</div>${chips('nu',[['yes','ماشي'],['part','جزئيا'],['no','ما مشيتش']])}
-    <div class="muted" style="margin-top:8px">المياه (لتر)</div>${chips('wa',[['0.5','0.5'],['1','1'],['1.5','1.5'],['2','2'],['2.5','2.5'],['3','3+']])}
-    <input id="fu-note" class="fnote" maxlength="300" placeholder="ملاحظة للكابتن (اختياري)" value="${esc(fuGet('note'))}">
-    <button class="cta" id="fu-save" style="margin-top:10px">حفظ متابعة النهارده</button>
-    ${FU.msg?`<div class="fmsg">${esc(FU.msg)}</div>`:''}</div>`;
+  return '<section class="hv-card hv-follow"><h3 class="hv-fhead">متابعة يومك</h3>' +
+    '<div class="hv-flbl">حالة التمرين</div>' + chips('ex',[['done','اتمرنت'],['skipped','ما اتمرنتش'],['rest','راحة']]) +
+    '<div class="hv-flbl">التزامك بالأكل</div>' + chips('nu',[['yes','ملتزم'],['part','جزئيًا'],['no','مش ملتزم']]) +
+    '<div class="hv-flbl">شرب المياه (لتر)</div>' + chips('wa',[['0.5','0.5'],['1','1'],['1.5','1.5'],['2','2'],['2.5','2.5'],['3','3+']]) +
+    '<input id="fu-note" class="hv-note" maxlength="300" placeholder="ملاحظة للكابتن (اختياري)" value="' + esc(fuGet('note')) + '">' +
+    '<button class="hv-primary" id="fu-save" type="button">حفظ متابعة اليوم</button>' +
+    (FU.msg ? '<div class="fmsg">' + esc(FU.msg) + '</div>' : '') + '</section>';
 }
 async function fuSave(){
   const n = document.getElementById('fu-note'); if(n) FU.note = n.value;
@@ -1349,7 +1349,7 @@ function header(title, ico){
   </header>`;
 }
 function nav(){
-  return `<nav class="nav">${TABS.map(t=>`<a href="#/${t.k}" class="${t.k===state.tab?'on':''}"><span class="ico">${t.ic}</span>${t.t}</a>`).join('')}</nav>`;
+  return `<nav class="nav${state.tab==='home' && !state.sess ? ' nav-hv' : ''}">${TABS.map(t=>`<a href="#/${t.k}" class="${t.k===state.tab?'on':''}"><span class="ico">${t.ic}</span>${t.t}</a>`).join('')}</nav>`;
 }
 
 /* ---------- gate (sign in / sign up) ---------- */
@@ -1485,25 +1485,58 @@ function screenProg(){
 }
 
 /* ---------- other screens ---------- */
+function homeHeader(){
+  const nb = (D.me && D.sub && (D.sub.status === 'pending_review' || D.sub.status === 'rejected')) ? 1 : 0;
+  return '<header class="hv-top">' +
+    '<div class="hv-brand"><div class="hv-mark">' + IC.train + '</div><div><div class="hv-name">NRV</div><div class="hv-sub">FITNESS</div></div></div>' +
+    '<div class="hv-acts"><span class="hv-icon" aria-hidden="true">' + IC.bell + (nb ? '<i class="hv-dot"></i>' : '') + '</span>' + accAvatar() + '</div>' +
+  '</header>';
+}
+
 function screenHome(){
   const s = stats();
-  const today = D.progs[0];
-  const dayName = today ? (today.name && (today.name.ar || today.name)) : '';
-  return `<div class="body">
-    <div class="card">
-      <div class="muted">برنامجك الأسبوعي</div>
-      <div class="between" style="margin-top:4px">
-        <div><div class="num">${D.progs.length} <small>${D.progs.length === 1 ? 'يوم تدريب' : 'أيام تدريب'}</small></div><div class="muted">${D.progs.length?'برنامجك جاهز':'المدرب لسه بيجهزه'}</div></div>
-        <div style="text-align:left"><div class="muted">التزامك</div><div class="num" style="color:var(--orange)">${s.adherence == null ? '—' : s.adherence + '%'}</div></div>
-      </div>
-    </div>
-    ${(D.me && !isStaff(D.me.role) && !D.intake) ? `<a class="card" href="#/start" style="text-decoration:none;border-color:rgba(255,138,31,.5)"><div class="h2"><span class="ico">${IC.acc}</span>كمّل بياناتك</div><div class="muted" style="margin-top:4px">الطول والوزن والهدف — عشان الكابتن يجهز برنامجك.</div></a>` : ''}
-    ${today?`<div class="heroimg"><b>تمرين النهارده: ${esc(dayName)}</b><span class="tage">1</span></div>`
-      : `<div class="card"><div class="h2"><span class="ico">${IC.train}</span>مفيش برنامج لسه</div><div class="muted" style="margin-top:6px">الكابتن هيضيف برنامجك قريب.</div></div>`}
-    ${dayCard()}
-    ${followCard()}
-    <a class="cta" href="#/train" style="text-decoration:none">شوف تمرين اليوم <span class="ico">${IC.train}</span></a>
-  </div>`;
+  const name = String((D.me || {}).display_name || '').trim().split(/\s+/)[0] || 'بطل';
+  const today = D.progs[0] || null;
+  const ex = today && Array.isArray(today.ex) ? today.ex : [];
+  const first = ex[0] || null;
+  const dayName = today ? ((today.name && (today.name.ar || today.name)) || today.title || 'تمرين اليوم') : '';
+  const pct = s.adherence == null ? 0 : Math.max(0, Math.min(100, s.adherence));
+  const offset = (163.4 * (1 - pct / 100)).toFixed(1);
+  const mealRows = (Array.isArray(D.meals) ? D.meals : []).slice(0, 3).map(function(m, i){
+    const t = mealTot(m);
+    const nm = (m.n && (m.n.ar || m.n)) || ('الوجبة ' + (i + 1));
+    const items = (m.items || []).map(function(it){ const f = FOOD_BY[it.f]; return f ? f.ar : ''; }).filter(Boolean).slice(0, 3).join('، ');
+    return '<div class="hv-meal"><div class="hv-thumb m' + (i % 3) + '">' + (i === 0 ? IC.food : (i === 1 ? '🥗' : '🍽️')) + '</div>' +
+      '<div class="hv-md"><b>' + esc(nm) + '</b><span>' + esc(items || m.time || 'تفاصيل وجبتك في التغذية') + '</span></div>' +
+      '<div class="hv-kcal">' + Math.round(t.k) + ' kcal</div></div>';
+  }).join('');
+  const intake = (D.me && !isStaff(D.me.role) && !D.intake) ? '<a class="hv-card hv-linkcard" href="#/start"><b>كمّل بياناتك الشخصية</b><span>الطول والوزن والهدف — عشان الكابتن يظبط خطتك بدقة.</span></a>' : '';
+  const workout = today ? '<section class="hv-card">' +
+      '<div class="hv-wrow"><div class="hv-art">' + (first ? (progImg(first) || IC.train) : IC.train) + '</div>' +
+      '<div class="hv-winfo"><b>' + esc(dayName) + '</b><span>' + (today.rest ? 'يوم راحة واستشفاء' : (ex.length ? (ex.length + ' تمارين في خطتك') : 'برنامجك جاهز للمراجعة')) + '</span>' +
+      '<div class="hv-meta"><span>◉ ' + (today.rest ? 'راحة' : (ex.length + ' تمارين')) + '</span><span>NRV Training</span></div></div></div>' +
+      '<a class="hv-primary" href="#/train">' + (today.rest ? 'عرض برنامجك' : 'ابدأ تمرين اليوم') + ' ' + IC.chev + '</a></section>' :
+      '<section class="hv-card"><div class="hv-wrow"><div class="hv-art">' + IC.train + '</div><div class="hv-winfo"><b>برنامجك بيتجهز</b><span>الكابتن هيضيف جدولك التدريبي قريب.</span></div></div><a class="hv-primary" href="#/train">استكشف التمارين ' + IC.chev + '</a></section>';
+  return '<div class="hv-wrap">' +
+    '<section class="hv-greet"><div class="hv-eyebrow">YOUR FITNESS JOURNEY</div><h1>أهلاً يا ' + esc(name) + ' 👋</h1><div class="hv-sub2">جاهز تحقق خطوة جديدة النهارده؟</div></section>' +
+    '<section class="hv-hero"><div class="hv-hero-top"><span class="hv-tag">ملخص نشاطك</span><span class="hv-week">آخر 14 يوم</span></div>' +
+      '<h2>استمر — كل خطوة بتفرق</h2><p>' + (s.complete ? 'أنت بتبني عادة صحية، حافظ على استمراريتك.' : 'ابدأ بتسجيل أول متابعة ليظهر تقدمك هنا.') + '</p>' +
+      '<div class="hv-hero-b"><div class="hv-hstat"><strong>' + (s.adherence == null ? '—' : s.adherence + '%') + '</strong><span>معدل الالتزام</span></div>' +
+      '<div class="hv-ring" role="img" aria-label="الالتزام ' + (s.adherence == null ? 'غير متاح' : s.adherence + ' بالمئة') + '"><svg viewBox="0 0 68 68" aria-hidden="true"><circle class="track" cx="34" cy="34" r="26"></circle><circle class="value" cx="34" cy="34" r="26" style="stroke-dashoffset:' + offset + '"></circle></svg><b>' + (s.adherence == null ? '—' : s.adherence + '%') + '</b></div></div></section>' +
+    '<div class="hv-shead"><h3>ملخص الأسبوع</h3><a class="hv-link" href="#/prog">عرض التقدم ' + IC.chev + '</a></div>' +
+    '<section class="hv-stats">' +
+      '<div class="hv-scard"><div class="hv-sic orange">' + IC.train + '</div><strong>' + s.done + '<span class="hv-unit">تمرين</span></strong><small>تمارين مكتملة</small></div>' +
+      '<div class="hv-scard"><div class="hv-sic blue">' + IC.food + '</div><strong>' + s.meals + '<span class="hv-unit">/ 7</span></strong><small>أيام متابعة الأكل</small></div>' +
+      '<div class="hv-scard"><div class="hv-sic green">💧</div><strong>' + s.water + '<span class="hv-unit">/ 7</span></strong><small>أيام شرب المياه</small></div>' +
+    '</section>' +
+    intake +
+    '<div class="hv-shead"><h3>تمرينك القادم</h3><a class="hv-link" href="#/train">كل التمارين ' + IC.chev + '</a></div>' + workout +
+    '<div class="hv-shead"><h3>وجبات خطتك</h3><a class="hv-link" href="#/food">التغذية ' + IC.chev + '</a></div>' +
+    (mealRows ? '<section class="hv-meals">' + mealRows + '</section>' : '<section class="hv-card"><div class="hv-winfo"><b>لسه مفيش وجبات مضافة</b><span>لما الكابتن يضيف خطتك الغذائية هتظهر هنا.</span></div><a class="hv-primary" href="#/food">افتح التغذية ' + IC.chev + '</a></section>') +
+    '<section class="hv-tip"><div class="hv-tipic">✦</div><div><b>خطوة صغيرة كل يوم</b><p>سجّل تمرينك وأكلك ومياهك بانتظام عشان تتابع تقدمك بوضوح.</p></div></section>' +
+    '<div class="hv-follow">' + followCard() + '</div>' +
+    (DAY_CARD_ON ? '<div style="margin-top:14px">' + dayCard() + '</div>' : '') +
+  '</div>';
 }
 
 const FOOD_BY = {}; (typeof FOODS!=='undefined'?FOODS:[]).forEach(f=>FOOD_BY[f.id]=f);
@@ -3433,11 +3466,12 @@ function renderBase(){
     bind(); return;
   }
   const s = state.sess ? ['تسجيل التمرين', IC.train, screenLog] : (SCREENS[state.tab] || SCREENS.home);
-  app.innerHTML = header(s[0], s[1]) + s[2]() + nav();
+  const isHome = !state.sess && state.tab === 'home';
+  app.innerHTML = (isHome ? homeHeader() : header(s[0], s[1])) + s[2]() + nav();
   bind();
 }
 
-const NRV_BUILD = 'v179';
+const NRV_BUILD = 'v180';
 /* ---------- accounts on this device: one saved session per account, switch without a password ---------- */
 const ACC = {open:false, busy:'', slow:false, lastId:''};
 const ACCK = 'nrv30.accounts';
