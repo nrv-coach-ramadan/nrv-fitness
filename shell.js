@@ -1,39 +1,15 @@
 /* NRV v30 — new interface (Option B). Shell + real data for the client screens. */
 
-const IC = (function(){
-  const n = (name, size) => (window.nrvIcon ? window.nrvIcon(name, size) : '');
-  return {
-    home: n('home', 22), food: n('utensils', 22), train: n('dumbbell', 22),
-    prog: n('chart', 22), acc: n('user', 22), bell: n('bell', 19),
-    cam: n('camera', 20), chev: n('chev', 16)
-  };
-})();
-
-
-/* ---- small icon helper for the rebuilt screens (same 24 grid, 1.8 stroke) ---- */
-const ICO_P = {
-  mic:'<rect x="9" y="2.8" width="6" height="10.4" rx="3"/><path d="M5.4 11a6.6 6.6 0 0 0 13.2 0M12 17.6V21M9 21h6"/>',
-  dumbbell:'<path d="M4 9v6M7 6.8v10.4M17 6.8v10.4M20 9v6M7 12h10"/>',
-  utensils:'<path d="M7 3v8a2 2 0 0 0 4 0V3"/><path d="M9 11v10"/><path d="M16.5 3c-1.4 2-2 4-2 6 0 1.5.7 2.4 1.9 2.4s1.9-.9 1.9-2.4c0-2-.6-4-1.8-6z"/><path d="M16.4 11.4V21"/>',
-  droplet:'<path d="M12 3.2s6 6.3 6 10.1A6 6 0 0 1 6 13.3C6 9.5 12 3.2 12 3.2z"/>',
-  sprout:'<path d="M12 21v-7.4"/><path d="M12 13.6c0-3-2-5-5-5H5c0 3 2 5 5 5z"/><path d="M12 11.6c0-3 2-5 5-5h2c0 3-2 5-5 5z"/>',
-  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
-  chart:'<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',
-  trophy:'<path d="M8 4h8v4.2a4 4 0 0 1-8 0z"/><path d="M8 5H5v1.8A3.2 3.2 0 0 0 8.2 10M16 5h3v1.8A3.2 3.2 0 0 1 15.8 10"/><path d="M12 12.2V16M9 20.5h6"/>',
-  crown:'<path d="M3 8.5l3.6 2.9L12 5l5.4 6.4L21 8.5v8.6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
-  award:'<circle cx="12" cy="14.5" r="4.8"/><path d="M9.2 10L7 3h10l-2.2 7"/>',
-  book_open:'<path d="M3.5 5.6A2 2 0 0 1 5.5 4H11v16H5.5a2 2 0 0 0-2 1.6z"/><path d="M20.5 5.6A2 2 0 0 0 18.5 4H13v16h5.5a2 2 0 0 1 2 1.6z"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
-  receipt:'<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12h6"/>',
-  check:'<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>',
-  ruler:'<path d="M3.5 14.5l11-11 6 6-11 11z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/>',
-  spark:'<path d="M13 3l1.8 5.2L20 10l-5.2 1.8L13 17l-1.8-5.2L6 10l5.2-1.8z"/>',
-  scale:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.4 12.6a3.6 3.6 0 0 1 7.2 0"/><path d="M12 12.6l2-2"/>'
+const IC = {
+  home:  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+  food:  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 4 0V3"/><path d="M9 11v10"/><path d="M16 3c-1.5 2-2 4-2 6 0 1.5.8 2.5 2 2.5S18 10.5 18 9c0-2-.5-4-2-6z"/><path d="M16 11.5V21"/></svg>',
+  train: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6"/><path d="M6 12h12"/></svg>',
+  prog:  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>',
+  acc:   '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg>',
+  bell:  '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 13 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>',
+  cam:   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>',
+  chev:  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>'
 };
-function ICO(n, size){
-  if (window.nrvIcon) return window.nrvIcon(n, size || 18);
-  return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO_P[n] || '') + '</svg>';
-}
 
 const TABS = [
   {k:'home',  t:'الرئيسية', ic:IC.home},
@@ -51,7 +27,10 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 const ymd = d => { if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d; const x = (d instanceof Date) ? d : new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
 function daysBack(n){ const out=[]; for(let i=n-1;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); out.push(ymd(d)); } return out; }
 const FU_FOOD = {yes:1, part:.5, no:0};
-function dayVal(r){ if(!r||!r.exercise||!r.nutrition) return null; const f=FU_FOOD[r.nutrition]; if(f==null) return null;
+function dayVal(r){ if(!r) return null; const f=FU_FOOD[r.nutrition]; const hasEx=!!r.exercise, hasNu=(f!=null);
+  if(!hasEx && !hasNu) return null;
+  if(!hasNu) return (r.exercise==='rest'||r.exercise==='done') ? 100 : 0;
+  if(!hasEx) return f*100;
   return r.exercise==='rest' ? f*100 : ((r.exercise==='done'?1:0)+f)/2*100; }
 
 
@@ -714,11 +693,11 @@ function arN(s){
   return s.replace(/\s+/g, ' ').trim();
 }
 const QW = {حداشر:11, اتناشر:12, تلاتاشر:13, اربعتاشر:14, خمستاشر:15, ستاشر:16, سبعتاشر:17, تمنتاشر:18, تسعتاشر:19, عشرين:20, تلتميه:300, واحد:1, واحده:1, اتنين:2, اثنين:2, تلاته:3, ثلاثه:3, اربعه:4, اربع:4, خمسه:5, خمس:5, سته:6, ست:6, سبعه:7, سبع:7, تمانيه:8, تسعه:9, عشره:10, نص:0.5, نصف:0.5, ربع:0.25};
-const PL = {حتتين:['قطعه',2], حتتان:['قطعه',2], سندوتشين:['سندوتش',2], طبقين:['طبق',2], كوبيتين:['كوبايه',2], توستتين:['توست',2], بيضتين:['بيضه',2], بفتين:['رغيف',2], بفتان:['رغيف',2], رغيفين:['رغيف',2], عيشين:['رغيف',2], كوبيتين:['كوبايه',2], ملعقتين:['معلقه',2], معلقتين:['معلقه',2], رغيفين:['رغيف',2], بيضتين:['بيضه',2], كوبايتين:['كوبايه',2], معلقتين:['معلقه',2], حبتين:['حبه',2], قطعتين:['قطعه',2], علبتين:['علبه',2], حفنتين:['حفنه',2], شريحتين:['شريحه',2], سكوبين:['سكوب',2], سيخين:['سيخ',2]};
+const PL = {باكيتين:['باكيت',2], بوكسين:['بوكس',2], حتتين:['قطعه',2], حتتان:['قطعه',2], سندوتشين:['سندوتش',2], طبقين:['طبق',2], كوبيتين:['كوبايه',2], توستتين:['توست',2], بيضتين:['بيضه',2], بفتين:['رغيف',2], بفتان:['رغيف',2], رغيفين:['رغيف',2], عيشين:['رغيف',2], كوبيتين:['كوبايه',2], ملعقتين:['معلقه',2], معلقتين:['معلقه',2], رغيفين:['رغيف',2], بيضتين:['بيضه',2], كوبايتين:['كوبايه',2], معلقتين:['معلقه',2], حبتين:['حبه',2], قطعتين:['قطعه',2], علبتين:['علبه',2], حفنتين:['حفنه',2], شريحتين:['شريحه',2], سكوبين:['سكوب',2], سيخين:['سيخ',2]};
 const G_UNIT = {جم:1, جرام:1, جرامات:1, غرام:1, غرامات:1, كجم:1000, كيلو:1000, كيلوجرام:1000};
 /* a described portion size has one fixed weight, so "طبق كبير" always counts the same */
 const SIZE_W = {كبير:400, كبيره:400, متوسط:250, متوسطه:250, وسط:250, عادي:250, عاديه:250, صغير:150, صغيره:150};
-const UG = {كوبصغير:150, كوب_صغير:150, معلقهصغيره:5, معلقه_صغيره:5, سندوتش:190, ساندوتش:190, حته:100, حتة:100, حزمه:50, حزمة:50, رغيف:90, ارغفه:90, كوبايه:240, كوب:240, كوبايات:240, اكواب:240, معلقه:15, ملعقه:15, معالق:15, ملاعق:15, طبق:250, اطباق:250, صحن:250, صدر:120, فيليه:120, قرص:30, فخده:110, صفار:17, بياضه:33, بيضه:50, بيضات:50, حبه:100, حبات:100, شريحه:30, شرائح:30, علبه:170, سكوب:30, حفنه:30, قطعه:100, قطع:100, عدد:100, سيخ:60, فنجان:120, كيس:30, مكعب:30, فص:3};
+const UG = {كنز:330, كان:330, كوبصغير:150, كوب_صغير:150, معلقهصغيره:5, معلقه_صغيره:5, سندوتش:190, ساندوتش:190, حته:100, حتة:100, حزمه:50, حزمة:50, رغيف:90, ارغفه:90, كوبايه:240, كوب:240, كوبايات:240, اكواب:240, معلقه:15, ملعقه:15, معالق:15, ملاعق:15, طبق:250, اطباق:250, صحن:250, صدر:120, فيليه:120, قرص:30, فخده:110, صفار:17, بياضه:33, بيضه:50, بيضات:50, حبه:100, حبات:100, شريحه:30, شرائح:30, علبه:170, سكوب:30, حفنه:30, قطعه:100, قطع:100, عدد:100, سيخ:60, فنجان:120, كيس:30, مكعب:30, فص:3};
 let FL_IDX = null;
 /* "الفطار" / "العيش" / "الجبنة": the definite article is glued on in spoken Arabic,
    and the library names come without it, so both sides get it stripped. */
@@ -799,6 +778,18 @@ const FL_METHOD = {مسلوق:'مسلوق', مسلوقه:'مسلوق', مسلو�
    word (بيتزا must not match تين). */
 function flMatchAt(toks, i){
   const M = flMap();
+  /* "صوص X": X هو اللي يحدد الصوص. لو X مش معروف، الصنف كله يبقى مش متأكد منه
+     باسم "صوص X" — مكانش يصح نسميه مايونيز ونسيب X لوحده. */
+  if(SAUCE_W[toks[i]]){
+    const nx = toks[i + 1] || '';
+    const id = SAUCE_BASE[nx] || SAUCE_BASE[flDeAl(nx)];
+    if(id && FOOD_BY[id]) return {f:FOOD_BY[id], n:2, plural:false, key:toks[i] + ' ' + nx};
+    const unknownNext = nx && !FL_STOP[nx] && !SAUCE_W[nx] && !FL_NUM.test(nx) && nx.length >= 3
+      && !M[nx] && QW[nx] == null && UG[nx] == null && !PL[nx] && G_UNIT[nx] == null && SIZE_W[nx] == null;
+    if(unknownNext) return {f:null, phrase:'صوص ' + nx, n:2};
+    if(FOOD_BY['mayo']) return {f:FOOD_BY['mayo'], n:1, plural:false, key:toks[i]};   /* "صوص" لوحده = مايونيز */
+    return null;
+  }
   const max = Math.min(FL_MAXW, toks.length - i);
   let hit = null;
   for(let n = max; n >= 1 && !hit; n--){
@@ -812,7 +803,10 @@ function flMatchAt(toks, i){
     const t = toks[i];
     const rest = t.startsWith('بال') ? t.slice(3) : (t[0] === 'ب' ? t.slice(1) : '');
     if(rest && rest.length >= 3){
-      if(M[rest]) hit = {f:M[rest], n:1, plural:false, key:rest};
+      /* "بتشيز كيك" = ب + تشيز كيك: جرّب الكلمتين مع بعض قبل الكلمة لوحدها */
+      const two = toks[i + 1] ? rest + ' ' + toks[i + 1] : '';
+      if(two && M[two]) hit = {f:M[two], n:2, plural:false, key:two};
+      else if(M[rest]) hit = {f:M[rest], n:1, plural:false, key:rest};
       else for(const c of flSing(rest)){ if(M[c.t]){ hit = {f:M[c.t], n:1, plural:c.plural, key:c.t}; break; } }
     }
   }
@@ -824,6 +818,9 @@ function flMatchAt(toks, i){
     }
   }
   if(!hit) return null;
+  /* "بطاطس كبير" معناها بطاطس مقلية بحجم، مش مسلوقة — المسلوقة تتكتب باسمها */
+  if(hit.f && hit.f.id === 'pot_boil' && FOOD_BY['fries'] && SIZE_W[toks[i + hit.n] || ''] != null)
+    return {f:FOOD_BY['fries'], n:hit.n, plural:hit.plural, key:hit.key};
   const meth = FL_METHOD[toks[i + hit.n] || ''];
   if(meth){
     const k2 = hit.key + ' ' + meth;
@@ -858,10 +855,15 @@ function flQtyToks(before, tok, food){
     }
   }
   if(gramAmt != null && gramMul) return {q:q, unit:'جم', g:Math.round(gramAmt * gramMul), raw:Math.round(gramAmt * gramMul)};
-  /* a described plate: "طبق كبير كشري" */
-  let size = null;
-  for(const t of all){ if(SIZE_W[t] != null){ size = SIZE_W[t]; break; } }
+  /* a size word: "باكيت بطاطس صغير" / "كوباية شاي كبيرة" */
+  const FSZ = (food && FOOD_SIZES[food.id]) ? FOOD_SIZES[food.id] : null;
+  let size = null, sizeW = null;
+  for(const t of all){
+    if(FSZ && FSZ[t] != null){ sizeW = FSZ[t]; break; }
+    if(SIZE_W[t] != null){ size = SIZE_W[t]; break; }
+  }
   const u2 = UNIT_ALIAS[unit] || unit;
+  if(sizeW) return {q:q, unit:'جم', g:Math.round(q * sizeW), raw:Math.round(q * sizeW)};
   if(size && (!unit || /طبق|صحن/.test(u2))) return {q:q, unit:'جم', g:Math.round(q * size), raw:Math.round(q * size)};
   let g;
   if(u2 && food && food.u && arN(food.u).indexOf(u2) >= 0 && food.g) g = food.g;
@@ -903,15 +905,59 @@ const FL_SLOT = {فاطر:'فطار', فطر:'فطار', فطور:'فطار', ف
   عشا:'عشا', عشاء:'عشا', عشايا:'عشا', عشيه:'عشا', تعشيت:'عشا', عشيت:'عشا', تعشينا:'عشا',
   سناك:'سناك', سناكس:'سناك', وجبه:'وجبة'};
 const FL_SYN = {عيش:'baladi', خبز:'baladi', عيشه:'baladi', جبنه:'cheese_white', جبن:'cheese_white',
-  فول:'fava', مدمس:'fava', مايونيز:'mayo', ماينيز:'mayo', مايو:'mayo', صوص:'mayo', صوصه:'mayo', كاتشب:'ketchup', كتشب:'ketchup',
+  فول:'fava', مدمس:'fava', مايونيز:'mayo', ماينيز:'mayo', مايو:'mayo', كاتشب:'ketchup', كتشب:'ketchup',
   مسترده:'mustard', خل:'vinegar', مربي:'jam', شطه:'hotsauce', شطة:'hotsauce', هريسه:'hotsauce', زيت:'oil', سمنه:'ghee',
-  عسل:'honey', سكر:'sugar', سقعه:'cola', ساقعه:'cola', حاجه_ساقعه:'cola', حاجه_سقعه:'cola', مياه:'water', مايه:'water', رز:'rice_ck', مكرونه:'pasta_ck', بطاطس:'pot', بطاطا:'swp', فراخ:'chk_ck', دجاج:'chk_ck',
+  عسل:'honey', سكر:'sugar', سقعه:'cola', ساقعه:'cola', حاجه_ساقعه:'cola', حاجه_سقعه:'cola', ساقعه:'cola', ساقعة:'cola', ساقع:'cola', مياه:'water', مايه:'water', رز:'rice_ck', مكرونه:'pasta_ck', بطاطس:'pot', بطاطا:'swp', فراخ:'chk_ck', دجاج:'chk_ck',
   لحمة:'beef_ck', لحمة:'beef_ck', سمك:'til_ck', تونه:'tuna', بيض:'egg_bl', بيضه:'egg_bl', زبادي:'gyog', لبن:'milk',
   عدس:'lent', حمص:'chick', شوفان:'oats_ck', خيار:'cuc', طماطم:'tom', سلطه:'salad_baladi', جزر:'carrot', خس:'lettuce'};
+/* الصوص: "صوص باربكيو" صنف واحد بسعراته، مش "صوص" (مايونيز) + كلمة غريبة تحته.
+   الكلمات دي بتفتح باب الصوص، والاسم اللي بعدها هو اللي بيحدد أي صوص. */
+const SAUCE_W = {صوص:1, صوصه:1, صوصات:1, سوس:1};
+const SAUCE_BASE = {باربكيو:'bbq_sauce', باريكيو:'bbq_sauce', باربيكيو:'bbq_sauce', بربكيو:'bbq_sauce', bbq:'bbq_sauce',
+  رانش:'ranch', رانشه:'ranch', تشيز:'cheese_sauce', جبنه:'cheese_sauce', جبن:'cheese_sauce', شيدر:'cheese_sauce',
+  طحينه:'eg_tahina_sauce', مايونيز:'mayo', ماينيز:'mayo', مايو:'mayo', كاتشب:'ketchup', كتشب:'ketchup',
+  مسترده:'mustard', مسطرده:'mustard', حار:'hotsauce', شطه:'hotsauce', هريسه:'hotsauce'};
 const FL_NUM = /^\d+([.,]\d+)?$/;
 const FL_NEG = {بدون:1, بلا:1, غير:1};
 const FL_STOP = {بفطر:1, بفطرش:1, بتفطر:1, بغدي:1, بتغدي:1, بعشا:1, بتعشي:1, فطره:1, غدوه:1, عشوه:1, حاجه:1, حاجة:1, حاجات:1, حاجتين:1, بره:1, برة:1, برا:1, الشارع:1, خارج:1, خدت:1, خد:1, اخدت:1, جبت:1, طلبت:1, اشتريت:1, نهارده:1, انهارده:1, النهارده:1, اليوم:1, دلوقتي:1, حالا:1, تاني:1, كلت:1, اكلت:1, اكل:1, بياكل:1, ياكل:1, اكلنا:1, شربت:1, بشرب:1, شرب:1, شربنا:1, صايم:1, صايمه:1, صيام:1,
-  فطرت:1, فطرنا:1, اتغديت:1, تغديت:1, غديت:1, اتغدينا:1, تعشيت:1, عشيت:1, تعشينا:1, فاطر:1, فطر:1, فطور:1, فطاري:1, غداء:1, غدايا:1, عشاء:1, عشايا:1, عشيه:1, سناكس:1, عليهم:1, وعليهم:1, عليا:1, معاهم:1, ومعاهم:1, وجبتي:1, وجباتي:1, بدون:1, بلا:1, غير:1, جرام:1, جم:1, جرامات:1, غرام:1, كيلو:1, و:1, مع:1, في:1, على:1, من:1, كان:1, كانت:1, اكلت:1, اكل:1, شربت:1, النهارده:1, انهارده:1, الصبح:1, الظهر:1, بالليل:1, وبعدين:1, كمان:1, تقريبا:1, حوالي:1, انا:1, اني:1, بس:1, شويه:1, حبه:1, برضه:1, تاني:1, عامل:1, عملت:1, وجبه:1, وجبتين:1, فطار:1, غدا:1, عشا:1, سناك:1, بردو:1, وكمان:1};
+  فطرت:1, فطرنا:1, اتغديت:1, تغديت:1, غديت:1, اتغدينا:1, تعشيت:1, عشيت:1, تعشينا:1, فاطر:1, فطر:1, فطور:1, فطاري:1, غداء:1, غدايا:1, عشاء:1, عشايا:1, عشيه:1, سناكس:1, عليهم:1, وعليهم:1, عليا:1, معاهم:1, ومعاهم:1, وجبتي:1, وجباتي:1, بدون:1, بلا:1, غير:1, جرام:1, جم:1, جرامات:1, غرام:1, كيلو:1, و:1, مع:1, في:1, على:1, من:1, كان:1, كانت:1, اكلت:1, اكل:1, شربت:1, النهارده:1, انهارده:1, الصبح:1, الظهر:1, بالليل:1, وبعدين:1, كمان:1, تقريبا:1, حوالي:1, انا:1, اني:1, بس:1, شويه:1, حبه:1, برضه:1, تاني:1, عامل:1, عملت:1, وجبه:1, وجبتين:1, فطار:1, غدا:1, عشا:1, سناك:1, بردو:1, وكمان:1, عليه:1, عليها:1, عليهم:1, علي:1, وعليه:1, وعليها:1, وعلي:1, فيه:1, فيها:1, فيهم:1, منه:1, منها:1, معاه:1, معاها:1, معاهم:1, زي:1, يعني:1, بصراحه:1, ساده:1, سادة:1, صبح:1, ظهر:1, ليل:1, باكيت:1, بوكس:1, كومبو:1, ميل:1, رمضان:1, بتاع:1, بتاعت:1, بتاعة:1, امي:1, امى:1, ماما:1, بابا:1, حطيت:1, حطيتله:1, كنتاكي:1, ماكدونالدز:1, هارديز:1, دومينوز:1, بافلو:1, برونتو:1, كووك:1, مؤمن:1, مومن:1, الطازج:1, تازج:1, فرايد:1, حليت:1, تحليت:1, حلي:1, دبل:1, سنجل:1, تريبل:1, سوبر:1, جامبو:1, ميجا:1, سبيشل:1, اكسترا:1, اضافي:1, اضافيه:1, كراميل:1, فانيليا:1, لوتس:1,  مضاف:1, اضافه:1, بالاضافه:1};
+/* «صغير/وسط/كبير/باكيت/كنز» = حجم. الوزن بيختلف حسب الصنف،
+   فكل صنف ليه جدول أحجامه بدل رقم واحد لكل الأكل. */
+const FOOD_SIZES = {
+  fries:{صغير:100, صغيره:100, وسط:150, متوسط:150, متوسطه:150, كبير:200, كبيره:200},
+  cola:{كنز:330, كان:330, صغير:330, صغيره:330, وسط:500, متوسط:500, كبير:750, كبيره:750},
+  cola_diet:{كنز:330, كان:330, صغير:330, صغيره:330, وسط:500, متوسط:500, كبير:750, كبيره:750},
+  broasted:{صغير:110, صغيره:110, وسط:150, متوسط:150, كبير:200, كبيره:200},
+  broasted_meal:{صغير:520, صغيره:520, وسط:790, متوسط:790, متوسطه:790, كبير:1050, كبيره:1050},
+  pizza_slice:{صغير:90, صغيره:90, وسط:110, متوسط:110, كبير:150, كبيره:150},
+  shawarma_chk:{صغير:150, صغيره:150, وسط:200, متوسط:200, كبير:260, كبيره:260},
+  burger_beef:{صغير:90, صغيره:90, وسط:110, متوسط:110, كبير:160, كبيره:160},
+  crunchy_chk:{صغير:170, صغيره:170, وسط:205, متوسط:205, كبير:250, كبيره:250},
+  hawawshi:{صغير:150, صغيره:150, وسط:190, كبير:240, كبيره:240},
+  tea:{صغير:150, صغيره:150, وسط:240, متوسط:240, كبير:350, كبيره:350},
+  tea_milk:{صغير:150, صغيره:150, وسط:240, متوسط:240, كبير:350, كبيره:350},
+  coffee:{صغير:80, صغيره:80, وسط:120, متوسط:120, كبير:180, كبيره:180},
+  nescafe_milk:{صغير:150, صغيره:150, وسط:200, متوسط:200, كبير:280, كبيره:280},
+  cheesecake:{صغير:90, صغيره:90, وسط:125, متوسط:125, كبير:170, كبيره:170},
+  mango_juice:{صغير:240, صغيره:240, وسط:330, كبير:400, كبيره:400},
+  orange_juice:{صغير:240, صغيره:240, وسط:330, كبير:400, كبيره:400},
+  cane_juice:{صغير:240, صغيره:240, وسط:330, كبير:400, كبيره:400},
+  latte:{صغير:240, صغيره:240, وسط:350, كبير:470, كبيره:470},
+  latte_skim:{صغير:240, صغيره:240, وسط:350, كبير:470, كبيره:470},
+  cappuccino:{صغير:180, صغيره:180, وسط:240, كبير:350, كبيره:350},
+  flat_white:{صغير:180, صغيره:180, وسط:240, كبير:300, كبيره:300},
+  mocha:{صغير:240, صغيره:240, وسط:350, كبير:470, كبيره:470},
+  caramel_macchiato:{صغير:240, صغيره:240, وسط:350, كبير:470, كبيره:470},
+  americano:{صغير:180, صغيره:180, وسط:240, كبير:350, كبيره:350},
+  iced_coffee:{صغير:300, صغيره:300, وسط:400, كبير:500, كبيره:500},
+  frappe:{صغير:300, صغيره:300, وسط:400, كبير:500, كبيره:500},
+  cold_brew:{صغير:240, صغيره:240, وسط:350, كبير:470, كبيره:470},
+  hot_chocolate:{صغير:180, صغيره:180, وسط:240, كبير:350, كبيره:350},
+  sahlab:{صغير:180, صغيره:180, وسط:240, كبير:350, كبيره:350},
+  milkshake:{صغير:240, صغيره:240, وسط:300, كبير:400, كبيره:400},
+  smoothie:{صغير:240, صغيره:240, وسط:300, كبير:400, كبيره:400},
+  mojito:{صغير:240, صغيره:240, وسط:330, كبير:400, كبيره:400}
+};
 const GENERIC_COUNT = {قطعه:1, قطع:1, حبه:1, حبات:1, عدد:1, رغيف:1, ارغفه:1, بيضه:1, بيضات:1, شرائح:1, شريحه:1, قرص:1, سكوب:1};
 function flClean(t){
   const d = flDeAl(t);
@@ -940,24 +986,37 @@ function flParse(text){
     const qtyBefore = [];
     for(let k = i - 1; k >= prevEnd && qtyBefore.length < 3; k--){
       const t = toks[k];
-      if(PL[t] || QW[t] != null || UG[t] != null || G_UNIT[t] != null || SIZE_W[t] != null || FL_NUM.test(t)) qtyBefore.unshift(t); else break;
+      if(PL[t] || QW[t] != null || UG[t] != null || G_UNIT[t] != null || SIZE_W[t] != null || FL_NUM.test(t)) qtyBefore.unshift(t);
+      else if(FL_STOP[t] || FL_STOP[flDeAl(t)]) continue;   /* "باكيتين بطاطس": وصف الوجبة مبيقطعش الكمية */
+      else break;
     }
     const q = flQtyToks(qtyBefore, toks[i], m.f);
     const hasQty = qtyBefore.some(t => PL[t] || QW[t] != null || FL_NUM.test(t) || G_UNIT[t] != null || SIZE_W[t] != null || UG[t] != null);
     const after = toks.slice(i + m.n, i + m.n + 2);
-    let qty, unit = q.unit, grams, explicit = !!(q.raw || hasQty);
+    const FSZ = FOOD_SIZES[m.f.id] || null;
+    let qty, unit = q.unit, grams, explicit = !!(q.raw || hasQty), afterUsed = 0;
     if(q.raw){
       grams = q.raw; qty = grams; unit = 'جم';
     } else if(FL_NUM.test(after[0] || '') && /^(جرام|جم|جرامات|غرام)$/.test(after[1] || '')){
-      grams = Math.max(1, Math.round(parseFloat(after[0].replace(',', '.')))); qty = grams; unit = 'جم'; explicit = true;
+      grams = Math.max(1, Math.round(parseFloat(after[0].replace(',', '.')))); qty = grams; unit = 'جم'; explicit = true; afterUsed = 2;
     } else if(FL_NUM.test(after[0] || '') && !hasQty){
-      qty = parseFloat(after[0].replace(',', '.')); grams = Math.max(1, Math.round(qty * q.g)); explicit = true;
+      qty = parseFloat(after[0].replace(',', '.')); grams = Math.max(1, Math.round(qty * q.g)); explicit = true; afterUsed = 1;
+      /* "بروست ٣ قطع": القطعة بتاعة الصنف، متسيبش الرقم يتكرر على الصنف اللي بعده */
+      if(after[1] && (UG[after[1]] != null || PL[after[1]] || GENERIC_COUNT[after[1]])) afterUsed = 2;
     } else {
       qty = (m.plural && !hasQty) ? 3 : q.q;
-      grams = Math.max(1, Math.round(qty * q.g));
-      /* "رغيف بلدي" / "كوباية شاي": the unit is inside the matched phrase */
-      const head = String(m.key || '').split(' ')[0];
-      if(UG[head] != null || PL[head] || QW[head] != null) explicit = true;
+      /* الحجم بعد الصنف: "باكيت بطاطس صغير" / "كولا دايت كبير" */
+      const sizeTok = after.find(t => (FSZ && FSZ[t] != null) || SIZE_W[t] != null);
+      if(sizeTok){
+        const sg = (FSZ && FSZ[sizeTok] != null) ? FSZ[sizeTok] : SIZE_W[sizeTok];
+        grams = Math.max(1, Math.round(qty * sg)); unit = 'جم'; explicit = true;
+        afterUsed = after.indexOf(sizeTok) + 1;
+      } else {
+        grams = Math.max(1, Math.round(qty * q.g));
+        /* "رغيف بلدي" / "كوباية شاي": the unit is inside the matched phrase */
+        const head = String(m.key || '').split(' ')[0];
+        if(UG[head] != null || PL[head] || QW[head] != null) explicit = true;
+      }
     }
     const r = grams / 100;
     /* لو الصنف أصلاً فيه دهون تحضير (طبق جاهز أو دهنه عالي) مفيش زرار زيت — منع احتساب الدهون مرتين */
@@ -968,35 +1027,96 @@ function flParse(text){
       per:{k:m.f.k, p:m.f.p, c:m.f.c, f:m.f.f}});
     const loose = toks.slice(prevEnd, i).filter(flClean);
     if(loose.length) unknown.push({name:loose.join(' '), kcal:null});
-    prevEnd = i + m.n;
+    prevEnd = i + m.n + afterUsed;
     i = prevEnd;
   }
   const tail = toks.slice(prevEnd).filter(flClean);
   if(tail.length) unknown.push({name:tail.join(' '), kcal:null});
-  return {items:items, unknown:unknown};
+  /* a name made only of connectors ("عليها"، "مع"، "و") is not a food — drop it,
+     and drop repeats so the same word is not asked about twice */
+  const clean = [];
+  unknown.forEach(u => {
+    const nm = String(u.name || '').split(' ').filter(w => w && w.length >= 2
+      && !FL_STOP[w] && !FL_STOP[flDeAl(w)] && !FL_EN_STOP[w] && QW[w] == null && !PL[w]
+      && UG[w] == null && G_UNIT[w] == null && SIZE_W[w] == null && !FL_NUM.test(w)).join(' ');
+    if(!nm) return;
+    if(clean.some(x => x.name === nm)) return;
+    clean.push({name:nm, kcal:u.kcal});
+  });
+  /* قاعدة الكوتش: كل أكل في الجملة يطلع بسعرات. لو الكلمة مش في المكتبة،
+     بناخد أقرب صنف منطقي من نفس النوع ونعلّمه «تقدير» بدل ما نسيب سطر من غير سعر.
+     ولو مفيش أي حاجة قريبة، الكلمة غالبًا اسم مطعم أو وصف مش أكل — بتتشال. */
+  clean.forEach(u => {
+    if(u.kcal != null && u.kcal !== '') return;      /* المستخدم كتب سعراته بنفسه */
+    const s = flSuggest(u.name);
+    const f = s && s[0];
+    if(!f) return;
+    const g = Math.max(1, Math.round(+f.g || 100)), r = g / 100;
+    items.push({id:f.id, name:u.name + ' ≈ ' + f.ar, unit:'جم', qty:g, grams:g, est:true, approx:true, approxFrom:f.ar,
+      kcal:Math.round((+f.k || 0) * r), p:+((+f.p || 0) * r).toFixed(1), c:+((+f.c || 0) * r).toFixed(1), f:+((+f.f || 0) * r).toFixed(1),
+      per:{k:+f.k || 0, p:+f.p || 0, c:+f.c || 0, f:+f.f || 0}});
+  });
+  return {items:items, unknown:[]};
 }
-/* when a word is not in the library, offer the nearest three foods instead of asking for calories */
+/* when a word is not in the library, offer the nearest three foods instead of asking for calories.
+   Similarity is word-against-word: an exact word, then one word inside the other, then a shared
+   first four letters. A three-letter coincidence is not similarity — that is what used to suggest
+   «بروكلي» and «بروتين واي» for «بروست». If nothing resembles the word, fall back to its family
+   (chicken/fast food, bread, sweets, drinks, sauces, dairy) so the three numbers still make sense. */
+const FL_FAMILY = [
+  [/فراخ|بروست|كرسبي|كريسبي|دجاج|شاورما|كبده|لحمه|لحم|برجر|كفته|سمك|تونة|ستيك/, ['broasted','broasted_meal','crunchy_chk','shawarma_chk','chk_ck','burger_beef']],
+  [/بيتزا|مكرون|رز|كشري|عيش|ساندوتش|سندوتش|فول|طعمي|حواوشي|بطاطس|توست|فينو/, ['pizza_slice','eg_koshari','sandwich_foul','hawawshi','fries','baladi']],
+  [/حلو|كيك|تشيزكيك|كراميل|بسكوت|شوكولات|كنافه|بسبوس|ايس/, ['cheesecake','sweets','biscuit']],
+  [/عصير|شاي|قهوه|نسكافيه|كولا|بيبسي|مياه|مايه|مشروب|ساقع|سقعه/, ['cola','orange_juice','mango_juice','tea','coffee']],
+  [/صوص|رانش|كاتشب|مايونيز|طحينه|باربكيو/, ['bbq_sauce','ranch','cheese_sauce','mayo','ketchup']],
+  [/جبنه|جبن|لبن|زبادي/, ['cheese_white','milk','gyog']]
+];
+function flSimWord(q, w){
+  if(!q || !w) return 0;
+  if(q === w) return 4;
+  const m = Math.min(q.length, w.length);
+  if(m >= 3 && (w.indexOf(q) >= 0 || q.indexOf(w) >= 0)) return m >= 4 ? 3 : 2;
+  let i = 0;
+  while(i < q.length && i < w.length && q[i] === w[i]) i++;
+  return i >= 4 ? 2 : 0;
+}
 function flSuggest(name){
   const q = arN(name);
-  const toks = q.split(' ').filter(t => t.length >= 3);
+  const qs = q.split(' ').filter(t => t.length >= 3 && !FL_STOP[t] && !FL_EN_STOP[t])
+    .map(t => (t.length > 4 && t.slice(0, 3) === 'بال') ? t.slice(3) : t);
+  if(!qs.length) return [];
   const out = [];
   (typeof FOODS !== 'undefined' ? FOODS : []).forEach(f => {
-    const hay = arN((f.ar || '') + ' ' + (f.al || '') + ' ' + String(f.en || '').toLowerCase());
+    const hay = arN((f.ar || '') + ' ' + (f.al || '') + ' ' + String(f.en || '').toLowerCase()).split(' ').filter(Boolean);
     let sc = 0;
-    toks.forEach(t => { if(hay.indexOf(t) >= 0) sc += 3; else if(t.length >= 4 && hay.indexOf(t.slice(0, 3)) >= 0) sc += 1; });
+    qs.forEach(t => { let best = 0; hay.forEach(w => { const v = flSimWord(t, w); if(v > best) best = v; }); sc += best; });
     if(sc > 0) out.push({f:f, sc:sc});
   });
-  return out.sort((a, b) => b.sc - a.sc).slice(0, 3).map(x => x.f);
+  if(!out.length){
+    for(const fam of FL_FAMILY){
+      if(fam[0].test(q)) return fam[1].map(id => FOOD_BY[id]).filter(Boolean).slice(0, 3);
+    }
+    return [];
+  }
+  return out.sort((a, b) => (b.sc - a.sc) || (String(a.f.ar || '').length - String(b.f.ar || '').length)).slice(0, 3).map(x => x.f);
 }
 function flUnresolved(){
   return (FL.unknown || []).filter(u => u.kcal == null || u.kcal === '' || !(+u.kcal > 0)).length;
+}
+function flUnresNames(){
+  return (FL.unknown || []).filter(u => u.kcal == null || u.kcal === '' || !(+u.kcal > 0))
+    .map(u => u.name).filter(Boolean).join('، ');
+}
+function flWarnText(){
+  const n = flUnresolved();
+  return n ? ('فيه ' + n + ' صنف مش متأكد منه (' + flUnresNames() + ') — الإجمالي ناقص لحد ما تختار من الاقتراحات أو تكتب سعراته.') : '';
 }
 function flRefreshTotals(){
   const t = flTotals(), unres = flUnresolved();
   const tk = document.getElementById('fl-totk'); if(tk) tk.textContent = Math.round(t.k);
   const tm = document.getElementById('fl-totm'); if(tm) tm.textContent = 'بروتين ' + Math.round(t.p) + ' · كارب ' + Math.round(t.c) + ' · دهون ' + Math.round(t.f);
   const w = document.getElementById('fl-warn');
-  if(w){ w.style.display = unres ? '' : 'none'; w.textContent = unres ? ('فيه ' + unres + ' صنف مش متأكد منه — الإجمالي اللي فوق ناقص، لحد ما تكتب سعراته أو تمسحه.') : ''; }
+  if(w){ w.style.display = unres ? '' : 'none'; w.textContent = unres ? flWarnText() : ''; }
   const b = document.getElementById('fl-save'); if(b) b.disabled = !!unres || !!FL.busy;
 }
 
@@ -1088,73 +1208,51 @@ function flCard(){
   const it = FL.items || [], un = FL.unknown || [], t = flTotals(), editing = FL.items !== null;
   const today = (D.foodlogs || []).filter(r => r.day === TODAY());
   const vHint = (!voiceSupported() || inAppBrowser())
-    ? `<div class="fl-hint">${inAppBrowser() ? 'انت فاتح التطبيق من متصفح جوه تطبيق تاني (واتساب/انستجرام/فيسبوك) — المايك مش هيشتغل هنا. افتح اللينك من كروم واسمح للميكروفون، أو اكتب بدل الصوت.' : 'المتصفح ده مش بيدعم تحويل الصوت — اكتب بدل الصوت.'}</div>`
+    ? `<div style="font-size:11px;margin:0 0 8px;color:var(--orange)">${inAppBrowser() ? 'انت فاتح التطبيق من متصفح جوه تطبيق تاني (واتساب/انستجرام/فيسبوك) — المايك مش هيشتغل هنا. افتح اللينك من كروم واسمح للميكروفون، أو اكتب بدل الصوت.' : 'المتصفح ده مش بيدعم تحويل الصوت — اكتب بدل الصوت.'}</div>`
     : '';
-  const seg = (x, i) => `<div class="seg" role="group" aria-label="حجم الحصة">
-      <button type="button" class="seg-b" onclick="flScale(${i},0.7)">صغير</button>
-      <button type="button" class="seg-b" onclick="flScale(${i},1)">متوسط</button>
-      <button type="button" class="seg-b" onclick="flScale(${i},1.4)">كبير</button>
-    </div>`;
-  const fatSeg = (x, i) => (x.addFat === false) ? '' : `<div class="seg seg-2" role="group" aria-label="طريقة الطهي">
-      <button type="button" class="seg-b${x.oilG === 5 ? ' on' : ''}" onclick="flOil(${i},5)">بالزيت</button>
-      <button type="button" class="seg-b${x.oilG === 3 ? ' on' : ''}" onclick="flOil(${i},3)">بالسمنة</button>
-    </div>`;
-  return `<div class="card fl-card">
-    <div class="fl-head">
-      <div class="h2"><span class="ico">${IC.food}</span>سجّل أكل</div>
-      <div class="muted fl-sub">اكتب بالعامية اللي أكلته، والتطبيق يحسبه — مفيش خصم قبل ما تأكد.</div>
-    </div>
+  return `<div class="card">
+    <div class="h2"><span class="ico">🍽️</span>سجّل أكل</div>
+    <div class="muted" style="margin:4px 0 8px;font-size:12px">اكتب بالعامية اللي أكلته، والتطبيق يحسبه. مفيش خصم قبل ما تأكد.</div>
     ${vHint}
-    <div class="fl-input">
-      <input id="fl-t" class="srch fl-field" value="${esc(FL.text || '')}" placeholder="رغيفين فول وبيضة وكوباية شاي بلبن">
-      <button class="fl-mic${FL.listening ? ' on' : ''}" id="fl-mic" aria-label="تسجيل صوتي"${FL.busy ? ' disabled' : ''}>${FL.listening ? 'إيقاف' : '<span class="ic">' + ICO('mic') + '</span>'}</button>
-    </div>
-    <div class="fl-actions">
-      <button class="cta fl-go" id="fl-go"${FL.busy ? ' disabled' : ''}>حلّل</button>
-      ${FL.listening ? `<button class="nob" id="fl-voicecancel">إلغاء التسجيل</button>` : (FL.text ? `<button class="nob" id="fl-clear">مسح</button>` : '')}
+    <input id="fl-t" class="srch" value="${esc(FL.text || '')}" placeholder="مثال: رغيفين فول وبيضة وكوباية شاي بلبن">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="cta" id="fl-go" style="flex:1"${FL.busy?' disabled':''}>حلّل</button>
+      <button class="okb" id="fl-mic" style="flex:none;padding:0 16px"${FL.busy?' disabled':''}>${FL.listening ? 'إيقاف' : '🎤'}</button>
+      ${FL.listening
+        ? `<button class="nob" id="fl-voicecancel" style="flex:none">إلغاء التسجيل</button>`
+        : (FL.text ? `<button class="nob" id="fl-clear" style="flex:none">مسح</button>` : '')}
     </div>
     ${FL.voiceNote ? `<div class="fmsg">${esc(FL.voiceNote)}</div>` : ''}
-    ${FL.msg ? `<div class="fmsg">${esc(FL.msg)}</div>` : ''}
-    ${editing && (it.length || un.length) && FL.slot ? `<div class="fl-note">الوجبة: <b>${esc(FL.slot)}</b> — الكلمات دي بتتفسر كوقت وجبة مش صنف</div>` : ''}
-    ${FL.note ? `<div class="fl-note">ملاحظة على اليوم: <b>${esc(FL.note)}</b></div>` : ''}
-    ${editing && (it.length || un.length) ? `<div class="fl-result">
-      <div class="fl-result-h">اللي فهمته من كلامك</div>
-      ${it.map((x, i) => `<div class="fl-item">
-        <div class="fl-i-main">
-          <div class="fl-i-name">${esc(x.name)}</div>
-          <div class="fl-i-sub">${esc(String(x.qty))} ${esc(x.unit)}${x.est ? ' · حصة تقديرية، عدّلها' : ''}</div>
-        </div>
-        <div class="fl-i-right">
-          <div class="fl-i-kcal"><b id="flk-${i}">${x.kcal}</b><span>سعرة</span></div>
-          <input data-flg="${i}" class="srch fl-i-grams" inputmode="numeric" value="${x.grams}" aria-label="جرامات">
-          <button class="xbtn fl-i-x" data-flrm="${i}" aria-label="مسح">✕</button>
-        </div>
-        <div class="fl-i-ctl">${seg(x, i)}${fatSeg(x, i)}</div>
-      </div>`).join('')}
-      ${un.map((u, i) => `<div class="fl-item fl-item-unk">
-        <div class="fl-i-main">
-          <div class="fl-i-name">${esc(u.name)}</div>
-          <div class="fl-i-sub warn">مش متأكد من ده — اختار الأقرب أو اكتب سعراته</div>
-        </div>
-        <div class="fl-i-right">
-          <input data-flunk="${i}" class="srch fl-i-grams" inputmode="numeric" placeholder="سعرة" value="${u.kcal == null ? '' : u.kcal}" aria-label="سعرات">
-          <button class="xbtn fl-i-x" data-flurm="${i}" aria-label="مسح">✕</button>
-        </div>
-        <div class="fl-i-ctl"><div class="fl-sug">${flSuggest(u.name).map(f => `<button class="chip2" data-flsug="${i}:${esc(f.id)}">${esc(f.ar)}</button>`).join('')}</div></div>
-      </div>`).join('')}
-      <div class="fl-total">
-        <div class="fl-total-n"><b id="fl-totk">${Math.round(t.k)}</b><span>سعرة</span></div>
-        <div class="fl-total-m" id="fl-totm">بروتين ${Math.round(t.p)} · كارب ${Math.round(t.c)} · دهون ${Math.round(t.f)}</div>
-      </div>
-      <div class="fmsg" id="fl-warn" style="${flUnresolved() ? '' : 'display:none'}">${flUnresolved() ? 'فيه ' + flUnresolved() + ' صنف مش متأكد منه — الإجمالي اللي فوق ناقص، لحد ما تكتب سعراته أو تمسحه.' : ''}</div>
-      <div class="rvbtns"><button class="okb" id="fl-save"${(FL.busy || flUnresolved()) ? ' disabled' : ''}>أكد وخصم</button><button class="nob" id="fl-cancel">إلغاء</button></div>
+    ${FL.msg?`<div class="fmsg">${esc(FL.msg)}</div>`:''}
+    ${editing && (it.length || un.length) && FL.slot ? `<div class="muted" style="font-size:11px;margin-top:10px">الوجبة: <b>${esc(FL.slot)}</b> — الكلمات دي بتتفسر كوقت وجبة مش صنف</div>` : ''}
+    ${FL.note ? `<div class="muted" style="font-size:11px;margin-top:6px">ملاحظة على اليوم: <b>${esc(FL.note)}</b></div>` : ''}
+    ${editing && (it.length || un.length) ? `<div style="margin-top:12px">
+      ${it.map((x, i) => `<div class="exrow" style="gap:8px;align-items:flex-start">
+        <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(x.name)}</div>
+          <div class="muted" style="font-size:11px">${esc(String(x.qty))} ${esc(x.unit)} — ${x.est ? 'حسبتلك حصة عادية، عدّلها لو مختلفة' : 'عدّل الجرامات لو التقدير مش دقيق'}</div>
+          ${x.approx ? `<div class="muted" style="font-size:10px;color:var(--orange)">تقدير على أساس «${esc(x.approxFrom || '')}» — عدّل الجرامات أو امسحه لو مش مظبوط</div>` : ''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px">
+            <button class="pill" style="font-size:10px;padding:3px 8px" onclick="flScale(${i},0.7)">صغير</button>
+            <button class="pill" style="font-size:10px;padding:3px 8px" onclick="flScale(${i},1)">متوسط</button>
+            <button class="pill" style="font-size:10px;padding:3px 8px" onclick="flScale(${i},1.4)">كبير</button>
+            ${(x.addFat !== false) ? `<button class="pill" style="font-size:10px;padding:3px 8px" onclick="flOil(${i},5)">${x.oilG ? '✓ ' : ''}بالزيت</button>
+            <button class="pill" style="font-size:10px;padding:3px 8px" onclick="flOil(${i},3)">${x.oilG === 3 ? '✓ ' : ''}بالسمنة</button>` : ''}
+          </div></div>
+        <input data-flg="${i}" class="srch" style="width:64px" inputmode="numeric" value="${x.grams}">
+        <div style="text-align:left"><b id="flk-${i}">${x.kcal}</b><div class="muted" style="font-size:10px">سعرة</div></div>
+        <button class="xbtn" data-flrm="${i}">✕</button></div>`).join('')}
+      ${un.map((u, i) => `<div class="exrow" style="gap:8px;align-items:center">
+        <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(u.name)}</div>
+          <div class="muted" style="font-size:11px;color:var(--orange)">مش متأكد من ده — اختار الأقرب من تحت أو اكتب سعراته</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${flSuggest(u.name).map(f => `<button class="pill" data-flsug="${i}:${esc(f.id)}" style="font-size:11px;padding:4px 8px">${esc(f.ar)} · ${Math.round((+f.k || 0) * ((+f.g || 100) / 100))} سعرة</button>`).join('')}</div></div>
+        <input data-flunk="${i}" class="srch" style="width:74px" inputmode="numeric" placeholder="سعرة" value="${u.kcal == null ? '' : u.kcal}">
+        <button class="xbtn" data-flurm="${i}">✕</button></div>`).join('')}
+      <div class="mrow" style="margin-top:10px"><span>الإجمالي</span><b id="fl-totk">${Math.round(t.k)}</b><span class="muted">سعرة</span><em id="fl-totm">بروتين ${Math.round(t.p)} · كارب ${Math.round(t.c)} · دهون ${Math.round(t.f)}</em></div>
+      <div class="fmsg" id="fl-warn" style="${flUnresolved()?'':'display:none'}">${flUnresolved() ? flWarnText() : ''}</div>
+      <div class="rvbtns"><button class="okb" id="fl-save"${(FL.busy||flUnresolved())?' disabled':''}>أكد وخصم</button><button class="nob" id="fl-cancel">إلغاء</button></div>
     </div>` : ''}
-    ${today.length ? `<div class="fl-log">
-      <div class="fl-result-h">سجلت النهارده</div>
-      ${today.map(r => `<div class="fl-logrow"><div class="fl-i-main"><div class="fl-i-name">${esc(r.name)}</div><div class="fl-i-sub">${r.grams ? esc(String(r.grams)) + ' جم' : 'إدخال يدوي'}</div></div>
-        <div class="fl-i-kcal"><b>${Math.round(r.kcal)}</b><span>سعرة</span></div>
-        ${FL.del === r.id ? `<button class="xbtn" data-fldelyes="${esc(r.id)}" style="width:auto;padding:0 8px;color:#ff7b7b">امسح</button><button class="xbtn" data-fldelno="1" style="width:auto;padding:0 8px">لأ</button>` : `<button class="xbtn" data-fldel="${esc(r.id)}">✕</button>`}</div>`).join('')}
-    </div>` : ''}
+    ${today.length ? `<div style="margin-top:12px"><div class="muted" style="font-size:11px;margin-bottom:4px">سجلت النهارده</div>
+      ${today.map(r => `<div class="exrow" style="gap:8px"><div style="flex:1;min-width:0"><div>${esc(r.name)}</div><div class="muted" style="font-size:11px">${r.grams ? esc(String(r.grams)) + ' جم' : 'إدخال يدوي'}</div></div><div style="text-align:left"><b>${Math.round(r.kcal)}</b><div class="muted" style="font-size:10px">سعرة</div></div>${FL.del === r.id ? `<button class="xbtn" data-fldelyes="${esc(r.id)}" style="width:auto;padding:0 8px;color:#ff7b7b">امسح</button><button class="xbtn" data-fldelno="1" style="width:auto;padding:0 8px">لأ</button>` : `<button class="xbtn" data-fldel="${esc(r.id)}">✕</button>`}</div>`).join('')}</div>` : ''}
   </div>`;
 }
 function foodCoachCard(id){
@@ -1251,9 +1349,7 @@ function header(title, ico){
   </header>`;
 }
 function nav(){
-  const hv = (state.tab === 'home');
-  const MAP = {home:'navHome', food:'navFood', train:'navTrain', prog:'navProg', acc:'navAcc'};
-  return `<nav class="nav${hv ? ' nav-hv' : ''}">${TABS.map(t=>`<a href="#/${t.k}" class="${t.k===state.tab?'on':''}"><span class="ico">${hv ? hvIc(MAP[t.k]) : t.ic}</span>${t.t}</a>`).join('')}</nav>`;
+  return `<nav class="nav">${TABS.map(t=>`<a href="#/${t.k}" class="${t.k===state.tab?'on':''}"><span class="ico">${t.ic}</span>${t.t}</a>`).join('')}</nav>`;
 }
 
 /* ---------- gate (sign in / sign up) ---------- */
@@ -1262,7 +1358,7 @@ function screenGate(){
   const isReg = gate.mode === 'reg';
   return `<div class="body" style="justify-content:center;padding-top:40px">
     <div style="text-align:center;margin-bottom:8px">
-      <div style="font-size:40px;font-weight:600;color:var(--gold);letter-spacing:1px">NRV</div>
+      <div style="font-size:40px;font-weight:600;color:var(--orange);letter-spacing:1px">NRV</div>
       <div style="font-size:9px;letter-spacing:5px;color:var(--muted);margin-top:2px">FITNESS</div>
       <div style="font-size:19px;font-weight:600;margin-top:18px">${isReg?'إنشاء حساب جديد':'تسجيل الدخول'}</div>
       <div class="muted" style="margin-top:4px">${isReg?'ابدأ رحلتك نحو جسم أقوى':'أهلاً بيك تاني'}</div>
@@ -1285,53 +1381,39 @@ function screenGate(){
 
 /* ---------- progress ---------- */
 function chart(series){
-  const w=340,h=190,padT=24,padB=34,padL=36,padR=14;
-  const vals = series && series.length ? series : [{w:0}];
-  const ws = vals.map(v => (v.w!=null ? +v.w : (+v.weight||0)));
-  const min = Math.min(...ws) - 0.7, max = Math.max(...ws) + 0.7;
+  const w=340,h=150,padT=30,padB=26;
+  const vals = series.length ? series : [{w:0}];
+  const min = Math.min(...vals.map(v=>v.w)) - 0.6, max = Math.max(...vals.map(v=>v.w)) + 0.6;
   const n = vals.length;
-  const iw = w - padL - padR, ih = h - padT - padB;
-  /* RTL reading: newest point on the left, time flowing right to left */
-  const X = i => padL + (n===1 ? iw/2 : iw * i / (n-1));
-  const Y = v => padT + ((max - v) / ((max-min)||1)) * ih;
-  const ys = ws.map(Y), xs = ws.map((_,i)=>X(i));
-  const line = xs.map((x,i)=>(i?'L':'M')+x.toFixed(1)+' '+ys[i].toFixed(1)).join(' ');
-  const area = n>1 ? line+` L${xs[n-1].toFixed(1)} ${(h-padB).toFixed(1)} L${xs[0].toFixed(1)} ${(h-padB).toFixed(1)} Z` : '';
-  const gy = [0,1,2,3].map(i=> padT + i*ih/3);
-  const shortDay = v => { const d = String((v && (v.day || v.at || v.d)) || ''); const m = d.match(/(\d{4})-(\d{2})-(\d{2})/); return m ? (+m[3])+'/'+(+m[2]) : ''; };
+  const xs = n===1 ? [w/2] : vals.map((_,i)=> 300 - (i*(264/(n-1))));
+  const ys = vals.map(v => padT + ((max - v.w) / ((max-min)||1)) * (h-padT-padB));
+  const d = xs.map((x,i)=>(i?'L':'M')+x.toFixed(1)+' '+ys[i].toFixed(1)).join(' ');
+  const area = n>1 ? d+` L${xs[n-1].toFixed(1)} ${h-padB} L${xs[0].toFixed(1)} ${h-padB} Z` : '';
+  const grid = [0,1,2,3].map(i=> padT + i*(h-padT-padB)/3);
   return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="تطور الوزن">
-    <defs>
-      <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" style="stop-color:var(--accent)" stop-opacity=".34"/>
-        <stop offset="60%" style="stop-color:var(--accent)" stop-opacity=".10"/>
-        <stop offset="100%" style="stop-color:var(--accent)" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <text x="${w-padR}" y="11" font-size="9.5" fill="#8C99AF" text-anchor="end">كجم</text>
-    ${gy.map((y,i)=>`<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w-padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
-      ${(i===0) ? '' : `<text x="${padL-8}" y="${(y+3.5).toFixed(1)}" font-size="9.5" fill="#8C99AF" text-anchor="end" direction="ltr">${(max - i*(max-min)/3).toFixed(1)}</text>`}`).join('')}
-    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h-padB}" stroke="rgba(233,192,122,.18)" stroke-width="1"/>
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff8a1f" stop-opacity=".30"/><stop offset="100%" stop-color="#ff8a1f" stop-opacity="0"/></linearGradient></defs>
+    ${grid.map((y,i)=>`<line x1="24" y1="${y.toFixed(1)}" x2="${w-6}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.07)"/>
+      <text x="18" y="${(y+3.5).toFixed(1)}" font-size="10" fill="#93a0b8" text-anchor="end">${(max - i*(max-min)/3).toFixed(1)}</text>`).join('')}
     ${area?`<path d="${area}" fill="url(#ga)"/>`:''}
-    ${n>1?`<path d="${line}" fill="none" style="stroke:var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`:''}
-    ${xs.map((x,i)=>`<circle cx="${x.toFixed(1)}" cy="${ys[i].toFixed(1)}" r="${i===0?4.6:3.4}" fill="#0A1220" style="stroke:var(--accent)" stroke-width="2"/>
-      ${i===0?`<circle cx="${x.toFixed(1)}" cy="${ys[i].toFixed(1)}" r="9" style="fill:rgba(var(--accent-rgb),.16)"/>`:''}`).join('')}
-    ${xs.map((x,i)=>{ const d = shortDay(vals[i]); return d?`<text x="${x.toFixed(1)}" y="${h-12}" font-size="9" fill="#7E8BA1" text-anchor="middle">${d}</text>`:''; }).join('')}
-    ${n?`<rect x="${(xs[n-1]-25).toFixed(1)}" y="${(ys[n-1]-30).toFixed(1)}" rx="9" width="50" height="21" style="fill:var(--accent)"/>
-      <text x="${xs[n-1].toFixed(1)}" y="${(ys[n-1]-15.5).toFixed(1)}" font-size="11.5" font-weight="600" text-anchor="middle" fill="#231303">${ws[n-1]}</text>`:''}
+    ${n>1?`<path d="${d}" fill="none" stroke="#ff8a1f" stroke-width="2.5" stroke-linecap="round"/>`:''}
+    ${xs.map((x,i)=>`<circle cx="${x.toFixed(1)}" cy="${ys[i].toFixed(1)}" r="3.6" fill="#0d1626" stroke="#ff8a1f" stroke-width="2"/>`).join('')}
+    ${xs.map((x,i)=>{ const last=i===n-1, bw=last?62:54, bh=last?22:18;
+      return `<rect x="${(x-bw/2).toFixed(1)}" y="${(ys[i]-bh-10).toFixed(1)}" rx="${last?8:6}" width="${bw}" height="${bh}" fill="${last?'#ff8a1f':'#101a2e'}" stroke="${last?'none':'rgba(255,255,255,.10)'}"/>
+      <text x="${x.toFixed(1)}" y="${(ys[i]-bh-10+(last?15:13)).toFixed(1)}" font-size="11" font-weight="600" text-anchor="middle" fill="${last?'#20140a':'#eef3fb'}">${vals[i].w}</text>`; }).join('')}
   </svg>`;
 }
 
 function ibSummary(){
   const m = (D.meas || []).find(x => x.fat_pct != null || x.muscle_kg != null || x.visceral_fat != null || x.bmr != null || x.inbody_score != null);
   if(!m) return '';
-  const cell = (l, v, u) => `<div class="m"><span class="muted">${l}</span><b>${v != null ? '<span dir="ltr" style="unicode-bidi:isolate">' + v + (u || '') + '</span>' : '—'}</b></div>`;
+  const cell = (l, v, u) => `<div class="m"><span class="muted">${l}</span><b>${v != null ? v + (u || '') : '—'}</b></div>`;
   return `<div class="card">
     <div class="h2"><span class="ico">${IC.cam}</span>آخر تقرير InBody${m.day ? ' — ' + esc(m.day) : ''}</div>
     <div class="meas" style="margin-top:12px">
       ${cell('دهون', m.fat_pct, '%')}<div class="vr"></div>${cell('عضل', m.muscle_kg, ' كجم')}<div class="vr"></div>${cell('دهون حشوية', m.visceral_fat)}
     </div>
     <div class="meas" style="margin-top:10px">
-      ${cell('BMR', m.bmr, ' kcal')}<div class="vr"></div>${cell('تقييم InBody', m.inbody_score, '/100')}
+      ${cell('BMR', m.bmr, ' kcal')}<div class="vr"></div>${cell('تقييم InBody', m.inbody_score, ' /100')}
     </div>
   </div>`;
 }
@@ -1371,199 +1453,110 @@ function isFemaleClient(){
 function screenProg(){
   const s = stats();
   const name = ((D.me || {}).display_name || '').split(' ')[0];
-  const ring = s.adherence == null ? `<div class="ring" style="--p:0"><div class="in"><b>—</b><span>الالتزام</span></div></div>`
-    : `<div class="ring" style="--p:${s.adherence}"><div class="in"><b>${s.adherence}%</b><span>الالتزام</span></div></div>`;
-  const w = s.weight.slice(0, 6).reverse();
-  const lastW = w.length ? w[w.length-1].w : null;
-  const prevW = w.length > 1 ? w[w.length-2].w : null;
-  const delta = (lastW != null && prevW != null) ? (lastW - prevW) : null;
+  const ring = s.adherence == null ? `<div class="ring" style="--p:0"><div class="in"><b>—</b><span>الالتزام</span><span>آخر أسبوعين</span></div></div>`
+    : `<div class="ring" style="--p:${s.adherence}"><div class="in"><b>${s.adherence}%</b><span>الالتزام</span><span>آخر أسبوعين</span></div></div>`;
   return `<div class="body">
-    <div class="pr-top">
-      <div class="pr-hello">
-        <div class="pr-hi">أحسنت يا ${esc(name || 'بطل')}!</div>
-        <div class="muted">${s.adherence == null ? 'لسه مفيش متابعة مسجلة' : (s.adherence >= 80 ? 'التزامك ممتاز، كمّل كده' : 'خليك مكمل، كل يوم بيفرق')}</div>
-        <div class="pr-mini">
-          <div><b>${s.meals}<small>/${s.mealsMax}</small></b><span>وجبات مسجلة</span></div>
-          <div><b>${s.done}<small>/${s.planned || '—'}</small></b><span>تمرين مكتمل</span></div>
+    <div class="card"><div class="row" style="align-items:center;gap:14px">${ring}
+      <div style="flex:1">
+        <div style="font-size:17px;font-weight:600">أحسنت يا ${esc(name || 'بطل')}!</div>
+        <div class="muted" style="margin:2px 0 12px">${s.adherence == null ? 'لسه مفيش متابعة مسجلة' : (s.adherence >= 80 ? '💪 التزامك ممتاز' : 'خليك مكمل، كل يوم بيفرق')}</div>
+        <div class="row" style="gap:0">
+          <div class="stat"><b>${s.meals} / ${s.mealsMax}</b><span>وجبات مسجلة</span></div>
+          <div class="vr"></div>
+          <div class="stat"><b>${s.done} / ${s.planned || '—'}</b><span>تمرين مكتمل</span></div>
         </div>
-      </div>
-      ${ring}
-    </div>
-    <div class="card pr-chart">
-      <div class="pr-chart-h">
-        <div>
-          <div class="pr-chart-k">تطور الوزن</div>
-          <div class="pr-chart-v">${lastW != null ? lastW : '—'}<small>كجم</small>${delta != null ? `<em class="${delta <= 0 ? 'down' : 'up'}">${delta > 0 ? '+' : ''}${delta.toFixed(1)}</em>` : ''}</div>
-        </div>
-        <button class="pill"><span class="ic">${ICO('chart')}</span>آخر ${Math.max(w.length,1)} قياس</button>
-      </div>
-      ${w.length ? chart(w) : `<div class="empty" style="padding:24px 0">مفيش قياسات لسه</div>`}
+      </div></div></div>
+    <div class="card">
+      <div class="between"><div class="h2"><span class="ico">${IC.prog}</span>تطور الوزن</div>
+        <button class="pill"><span class="ico">${IC.chev}</span>آخر ${Math.max(s.weight.length,1)} قياس</button></div>
+      ${s.weight.length ? chart(s.weight.slice().reverse().slice(-6)) : `<div class="empty" style="padding:24px 0">مفيش قياسات لسه</div>`}
     </div>
     ${ibSummary()}
     ${measSummary()}
     ${measCard()}
-    <div class="card pr-badges"><div class="h2"><span class="ico">${ICO('trophy')}</span>شارات الإنجاز</div>
-      <div class="badges" style="margin-top:14px">
-        <div class="badge"><div class="b"><span class="ic">${ICO('crown')}</span></div><b>NRV Elite</b><span>(3000 نقطة)</span></div>
-        <div class="badge"><div class="b"><span class="ic">${ICO('award')}</span></div><b>تحقيق الهدف</b><span>(14 يوم)</span></div>
-        <div class="badge"><div class="b"><span class="ic">${ICO('droplet')}</span></div><b>Water Master</b><span>(${s.water}/7 أيام)</span></div>
-        <div class="badge"><div class="b"><span class="ic">${ICO('dumbbell')}</span></div><b>First Workout</b><span>${s.done ? 'اتعمل' : '(أول تمرين)'}</span></div>
+    <div class="card"><div class="h2"><span class="ico">🏆</span>شارات الإنجاز</div>
+      <div class="badges" style="margin-top:12px">
+        <div class="badge"><div class="b">👑</div><b>NRV Elite</b><span>(3000 نقطة)</span></div>
+        <div class="badge"><div class="b">🎖️</div><b>تحقيق الهدف</b><span>(14 يوم)</span></div>
+        <div class="badge"><div class="b">💧</div><b>Water Master</b><span>(${s.water}/7 أيام)</span></div>
+        <div class="badge"><div class="b">🏋️</div><b>First Workout</b><span>${s.done ? 'اتعمل ✓' : '(أول تمرين)'}</span></div>
       </div></div>
   </div>`;
 }
 
 /* ---------- other screens ---------- */
-/* ---------- home: the coach's reference screen (v188) ----------
-   Icons are the reference file's own paths, so the screen looks identical
-   instead of "inspired by" it. */
-function hvIc(k){
-  /* the reference file's own icon paths, kept inside the function so the
-     icon set travels with the screen wherever it is rendered */
-  const P = {
-    bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
-    user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/>',
-    flame:'<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-4 3-6 0 3 2 4 2 4s2-3 0-7Z"/>',
-    muscle:'<path d="M4 8h3v8H4zM17 8h3v8h-3zM7 11h10M2 10v4M22 10v4"/>',
-    steps:'<path d="M4 17 9 12l3 3 8-9M15 6h5v5"/>',
-    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    star:'<path d="m12 3 2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8Z"/>',
-    bulb:'<path d="M9 18h6M10 22h4M8 14c-1.3-1-2-2.4-2-4a6 6 0 1 1 12 0c0 1.6-.7 3-2 4-.8.7-1 1.2-1 2h-6c0-.8-.2-1.3-1-2Z"/>',
-    navHome:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
-    navFood:'<path d="M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 8-8 11Z"/><path d="M12 8v8"/>',
-    navTrain:'<path d="M4 9v6M8 6v12M16 6v12M20 9v6M8 12h8"/>',
-    navProg:'<path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/>',
-    navAcc:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/>',
-    workout:'<path d="M8 27v10M14 22v20M20 27v10M44 27v10M50 22v20M56 27v10M20 32h24"/><path d="M27 20c-3 3-4 7-4 12s1 9 4 12M37 20c3 3 4 7 4 12s-1 9-4 12"/>'
-  };
-  const big = (k === 'workout');
-  return '<svg viewBox="0 0 ' + (big ? '64 64' : '24 24') + '" fill="none" stroke="currentColor"'
-    + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[k] || '') + '</svg>';
-}
-let HV_TT = null;
-function hvToast(m){
-  const el = document.getElementById('hv-toast'); if(!el) return;
-  el.textContent = m; el.classList.add('show');
-  clearTimeout(HV_TT); HV_TT = setTimeout(() => el.classList.remove('show'), 2200);
-}
-function hvNum(n){ const v = Math.round(+n || 0); return v.toLocaleString('en-US'); }
-function hvMark(){ return '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 24V8l11 12V8h5v16L10 12v12H5Z" fill="#17100A"/><path d="M22 8h5l-5 16h-4l-2-6" stroke="#17100A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
-
-function homeTop(){
-  const nb = (D.me && !isStaff(D.me.role) && D.sub && (D.sub.status === 'pending_review' || D.sub.status === 'rejected')) ? 1 : 0;
-  return `<header class="hv-top">
-    <div class="hv-brand">
-      <div class="hv-mark" aria-hidden="true">${hvMark()}</div>
-      <div><div class="hv-name">NRV FITNESS</div><div class="hv-sub">YOUR PERSONAL COACH</div></div>
-    </div>
-    <div class="hv-acts">
-      <button type="button" class="hv-icon" id="hv-bell" aria-label="الإشعارات">${hvIc('bell')}${nb ? '<i class="hv-dot"></i>' : ''}</button>
-      ${accAvatar()}
-    </div>
-  </header>`;
-}
-
 function screenHome(){
   const s = stats();
-  const adh = s.adherence;
   const today = D.progs[0];
   const dayName = today ? (today.name && (today.name.ar || today.name)) : '';
-  const meals = Array.isArray(D.meals) ? D.meals : [];
-  const eaten = eatenGet();
-  let gotK = 0, gotP = 0;
-  meals.forEach(m => { if(eaten[m.id]){ const t = mealTot(m); gotK += t.k; gotP += t.p; } });
-  (D.foodlogs || []).filter(r => r.day === TODAY()).forEach(r => { gotK += (+r.kcal || 0); gotP += (+r.protein || 0); });
-  const chk = (D.chk || []).find(r => r.day === TODAY());
-  const water = (chk && chk.water_l != null) ? +chk.water_l : (Number(fuGet('wa')) || 0);
-  const dt = new Date(TODAY() + 'T12:00:00');
-  const dateLine = isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
-  const nm = String((D.me && (D.me.display_name || D.me.username)) || '').trim().split(/\s+/)[0] || 'بطل';
-  const pct = adh == null ? 0 : Math.max(0, Math.min(100, adh));
-  const dash = (163.4 * (1 - pct / 100)).toFixed(1);
-  const ex = (today && Array.isArray(today.ex)) ? today.ex : [];
-  const sets = ex.reduce((a, e) => a + (Number(String(e.sets || '').replace(/[^\d]/g, '')) || 0), 0);
-  const MEAL_IC = ['sun', 'plate', 'sprout'];
-
-  const stat = (cls, ic, val, lbl, unit) => `<article class="hv-scard">
-      <div class="hv-sic ${cls}">${hvIc(ic)}</div>
-      <strong>${val}${unit ? `<span class="hv-unit">${unit}</span>` : ''}</strong>
-      <small>${lbl}</small>
-    </article>`;
-
-  const mealRows = meals.slice(0, 3).map((m, i) => {
-    const t = mealTot(m);
-    const items = (m.items || []).map(it => { const f = FOOD_BY[it.f]; return f ? f.ar : (it.f || ''); }).filter(Boolean).slice(0, 3).join(' · ');
-    return `<article class="hv-meal">
-      <div class="hv-thumb m${i}">${nrvIcon(MEAL_IC[i] || 'plate', 21)}</div>
-      <div class="hv-md"><b>${esc((m.n && (m.n.ar || m.n)) || 'وجبة')}</b><span>${esc(items || (m.time ? 'الساعة ' + m.time : 'مفيش أصناف لسه'))}</span></div>
-      <div class="hv-kcal">${hvNum(t.k)} kcal</div>
-    </article>`;
-  }).join('');
-
-  const workoutCard = today ? `<section class="hv-card">
-      <div class="hv-wrow">
-        <div class="hv-art">${hvIc('workout')}</div>
-        <div class="hv-winfo">
-          <b>${esc(dayName || 'تمرين النهارده')}</b>
-          <span>${ex.length ? esc(ex.slice(0, 3).map(e => (e.name && (e.name.ar || e.name)) || '').filter(Boolean).join(' · ')) : 'التمرين لسه مش متحدد'}</span>
-          <div class="hv-meta">
-            <span>${hvIc('clock')} ${ex.length} تمرين</span>
-            <span>${hvIc('star')} ${sets ? sets + ' مجموعة' : 'مش متحدد'}</span>
-          </div>
-        </div>
+  return `<div class="body">
+    <div class="card">
+      <div class="muted">برنامجك الأسبوعي</div>
+      <div class="between" style="margin-top:4px">
+        <div><div class="num">${D.progs.length} <small>${D.progs.length === 1 ? 'يوم تدريب' : 'أيام تدريب'}</small></div><div class="muted">${D.progs.length?'برنامجك جاهز':'المدرب لسه بيجهزه'}</div></div>
+        <div style="text-align:left"><div class="muted">التزامك</div><div class="num" style="color:var(--orange)">${s.adherence == null ? '—' : s.adherence + '%'}</div></div>
       </div>
-      <a class="hv-primary" href="#/train">ابدأ التمرين <span aria-hidden="true">←</span></a>
-    </section>` : `<section class="hv-card"><div class="hv-winfo"><b>مفيش برنامج لسه</b><span>الكابتن هيضيف برنامجك قريب.</span></div></section>`;
+    </div>
+    ${(D.me && !isStaff(D.me.role) && !D.intake) ? `<a class="card" href="#/start" style="text-decoration:none;border-color:rgba(255,138,31,.5)"><div class="h2"><span class="ico">${IC.acc}</span>كمّل بياناتك</div><div class="muted" style="margin-top:4px">الطول والوزن والهدف — عشان الكابتن يجهز برنامجك.</div></a>` : ''}
+    ${today?`<div class="heroimg"><b>تمرين النهارده: ${esc(dayName)}</b><span class="tage">1</span></div>`
+      : `<div class="card"><div class="h2"><span class="ico">${IC.train}</span>مفيش برنامج لسه</div><div class="muted" style="margin-top:6px">الكابتن هيضيف برنامجك قريب.</div></div>`}
+    ${dayCard()}
+    ${followCard()}
+    <a class="cta" href="#/train" style="text-decoration:none">شوف تمرين اليوم <span class="ico">${IC.train}</span></a>
+  </div>`;
+}
 
-  return `<div class="body hv-wrap">
-    <section class="hv-greet">
-      <div class="hv-eyebrow">${esc(dateLine)}</div>
-      <h1>أهلاً بيك يا ${esc(nm)} <span aria-hidden="true">👋</span></h1>
-      <div class="hv-sub2">جاهز تحقق تقدم جديد النهارده؟</div>
-    </section>
+const FOOD_BY = {}; (typeof FOODS!=='undefined'?FOODS:[]).forEach(f=>FOOD_BY[f.id]=f);
+function mealTot(m){ const t={k:0,p:0,c:0,f:0}; (m.items||[]).forEach(it=>{ const f=FOOD_BY[it.f]; if(!f) return; const r=(+it.g||0)/100; t.k+=f.k*r; t.p+=f.p*r; t.c+=f.c*r; t.f+=f.f*r; }); return t; }
+function eatenKey(){ return 'nrv30.eaten.'+(D.me?D.me.id:'')+'.'+TODAY(); }
+function eatenGet(){ try{ return JSON.parse(localStorage.getItem(eatenKey())||'{}'); }catch(e){ return {}; } }
+function eatenSet(o){ try{ localStorage.setItem(eatenKey(), JSON.stringify(o)); }catch(e){} }
+function bar(lbl,ic,a,b,col){ const p=b?Math.min(100,Math.round(a/b*100)):0; return `<div class="mc"><div class="between"><span class="muted">${lbl}</span><span>${ic}</span></div><div class="mnum"><b>${Math.round(a)}</b> / ${Math.round(b)} g</div><div class="mbar"><i style="width:${p}%;background:${col}"></i></div><div class="muted" style="font-size:10px;text-align:center">${p}%</div></div>`; }
 
-    <section class="hv-hero">
-      <div class="hv-hero-top"><span class="hv-tag">ملخص رحلتك</span><span class="hv-week">الأسبوع الحالي</span></div>
-      <h2>أنت أقرب لهدفك مما تتخيل.</h2>
-      <p>استمر على خطتك، وكل خطوة بتفرق.</p>
-      <div class="hv-hero-b">
-        <div class="hv-hstat"><strong>${adh == null ? '—' : adh + '%'}</strong><span>نسبة الالتزام هذا الأسبوع</span></div>
-        <div class="hv-ring">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="track" cx="32" cy="32" r="26"/><circle class="value" cx="32" cy="32" r="26" style="stroke-dashoffset:${dash}"/></svg>
-          <b>${adh == null ? '—' : adh + '%'}</b>
-        </div>
-      </div>
-    </section>
-
-    <div class="hv-shead"><h3>أرقامك النهارده</h3><a class="hv-link" href="#/prog">التفاصيل ←</a></div>
-    <section class="hv-stats">
-      ${stat('orange', 'flame', hvNum(gotK), 'سعرة مستهلكة')}
-      ${stat('blue', 'muscle', hvNum(gotP), 'بروتين', 'جم')}
-      ${stat('green', 'steps', String(water || '—'), 'مياه النهارده', 'لتر')}
-    </section>
-
-    <div class="hv-shead"><h3>تمرينك القادم</h3><a class="hv-link" href="#/train">جدول التمارين ←</a></div>
-    ${workoutCard}
-
-    <div class="hv-shead"><h3>خطة أكلك</h3><a class="hv-link" href="#/food">كل الوجبات ←</a></div>
-    <section class="hv-meals">${mealRows || `<div class="hv-meal"><div class="hv-md"><b>مفيش خطة أكل لسه</b><span>الكابتن هيجهزها قريب.</span></div></div>`}</section>
-
-    <aside class="hv-tip">
-      <div class="hv-tipic">${hvIc('bulb')}</div>
-      <div><b>نصيحة الكوتش</b><p>اهتم تشرب مياه على مدار اليوم، ومتستناش تحس بالعطش. الترطيب الكويس بيساعدك تحافظ على أدائك.</p></div>
-    </aside>
-
-    ${(D.me && !isStaff(D.me.role) && !D.intake) ? `<a class="hv-card hv-linkcard" href="#/start"><b>كمّل بياناتك</b><span>الطول والوزن والهدف — عشان الكابتن يجهز برنامجك.</span></a>` : ''}
-
-    <div class="hv-shead"><h3>متابعة النهارده</h3></div>
-    <section class="hv-card hv-follow">
-      <div class="hv-flbl">التمرين</div>${chips('ex', [['done','اتمرنت'],['skipped','ما اتمرنتش'],['rest','يوم راحة']])}
-      <div class="hv-flbl">الأكل</div>${chips('nu', [['yes','ماشي'],['part','جزئيا'],['no','ما مشيتش']])}
-      <div class="hv-flbl">المياه (لتر)</div>${chips('wa', [['0.5','0.5'],['1','1'],['1.5','1.5'],['2','2'],['2.5','2.5'],['3','3+']])}
-      <input id="fu-note" class="hv-note" maxlength="300" placeholder="ملاحظة للكابتن (اختياري)" value="${esc(fuGet('note'))}">
-      <button class="hv-primary" id="fu-save">حفظ متابعة النهارده</button>
-      ${FU.msg ? `<div class="fmsg">${esc(FU.msg)}</div>` : ''}
-    </section>
-    <div class="hv-toast" id="hv-toast" role="status"></div>
+/* ---------- خطة النهاردة: العميل يقول هيعمل إيه، والتطبيق يحسب له يومه ---------- */
+function planGet(){ try{ return JSON.parse(localStorage.getItem('nrv_plan_'+TODAY()) || 'null'); }catch(e){ return null; } }
+function planDraftGet(){ try{ return localStorage.getItem('nrv_plan_draft_'+TODAY()) || ''; }catch(e){ return ''; } }
+function planDraftSave(v){ try{ localStorage.setItem('nrv_plan_draft_'+TODAY(), String(v||'')); }catch(e){} }
+function planSet(v){ try{ localStorage.setItem('nrv_plan_'+TODAY(), JSON.stringify(v)); }catch(e){} }
+function planCalc(text){
+  const r = flParse(String(text || ''));
+  const t = {k:0,p:0,c:0,f:0}; let n = 0;
+  (r.items || []).forEach(it => { const f = FOOD_BY[it.id]; if(!f || !it.grams) return; n++; t.k += fK(f,it.grams); t.p += fP(f,it.grams); t.c += fC(f,it.grams); t.f += fF(f,it.grams); });
+  return {t:t, matched:n, unknown:(r.unknown || []).length};
+}
+function planSave(btn){
+  const box = document.getElementById('plan-txt'); if(!box) return;
+  const text = box.value.trim();
+  planSet({text:text, at:new Date().toISOString()}); planDraftSave('');
+  render();
+}
+function planClear(){ planSet(null); render(); }
+function planCard(){
+  const p = planGet(); const text = p && p.text ? p.text : planDraftGet();
+  const nt = D.nutrition || null;
+  if(!nt) return '';
+  const tgt = {k:Math.round(nt.kcal), p:Math.round(nt.protein_g||0), c:Math.round(nt.carbs_g||0), f:Math.round(nt.fat_g||0)};
+  const c = text ? planCalc(text) : null;
+  const d = k => c ? Math.round(c.t[k]) : 0;
+  const row = (lbl, got, want, unit) => {
+    const diff = got - want, pctv = want ? Math.min(100, Math.round(got / want * 100)) : 0;
+    const col = Math.abs(diff) <= want*0.08 ? '#9be3b0' : (diff < 0 ? '#F6C76B' : '#ff9a9a');
+    return `<div class="mrow"><span>${lbl}</span><b style="color:${col}">${got}</b><span class="muted">/ ${want} ${unit}</span><em style="color:${col}">${diff>=0?'+':'−'}${Math.abs(diff)}</em><div class="bar" style="flex-basis:100%"><i style="width:${pctv}%;background:${col}"></i></div></div>`;
+  };
+  return `<div class="card">
+    <div class="h2"><span class="ico">🗓️</span>خطة النهاردة</div>
+    <div class="muted" style="font-size:11px;margin:2px 0 8px">اكتب هتاكل إيه النهاردة (أو عدّل اختياراتك) — التطبيق يحسب السعرات والماكروز ويقارنها بهدفك.</div>
+    <textarea id="plan-txt" class="srch" rows="3" oninput="planDraftSave(this.value)" placeholder="مثال: ٣ بيضات وفول وربع رغيف، فرخة ٢٠٠ جم، رز ١٥٠ جم، زبادي">${esc(text)}</textarea>
+    <div class="rvbtns" style="margin-top:8px"><button class="okb" onclick="planSave(this)">احسب خطة النهاردة</button>${text?`<button class="nob" onclick="planClear()">مسح</button>`:''}</div>
+    ${c ? `<div style="margin-top:10px">
+      ${row('سعرات', d('k'), tgt.k, 'سعرة')}
+      ${row('بروتين', d('p'), tgt.p, 'جم')}
+      ${row('كارب', d('c'), tgt.c, 'جم')}
+      ${row('دهون', d('f'), tgt.f, 'جم')}
+      ${c.unknown ? `<div class="empty" style="font-size:11px;color:var(--orange)">فيه ${c.unknown} حاجة مش متأكد منها — اكتبها بصيغة أوضح (مثلاً: رز ١٥٠ جم) وأنا أحسبها.</div>` : ''}
+      ${c.matched ? `<div class="empty" style="font-size:11px">محسوب من ${c.matched} صنف في المكتبة.</div>` : ''}
+      <div class="empty" style="font-size:10px">ده حساب خطة، مش تسجيل أكل. اللي بتأكله فعلاً سجّله تحت عشان الالتزام يتحسب صح.</div>
+    </div>` : ''}
   </div>`;
 }
 function screenFood(){
@@ -1571,82 +1564,60 @@ function screenFood(){
   const eaten = eatenGet(), tot={k:0,p:0,c:0,f:0}, got={k:0,p:0,c:0,f:0};
   const rows = meals.map(m=>{ const t=mealTot(m); ['k','p','c','f'].forEach(x=>{ tot[x]+=t[x]; if(eaten[m.id]) got[x]+=t[x]; }); return {m,t}; });
   (D.foodlogs||[]).filter(r=>r.day===TODAY()).forEach(r=>{ got.k+=(+r.kcal||0); got.p+=(+r.protein||0); got.c+=(+r.carbs||0); got.f+=(+r.fat||0); });
-  const nt = D.nutrition || null;
-  const budget = meals.length ? tot : {k:(nt?nt.kcal:0),p:(nt?nt.protein_g:0),c:(nt?nt.carbs_g:0),f:(nt?nt.fat_g:0)};
-  const pct = budget.k ? Math.min(100, Math.round(got.k/budget.k*100)) : 0;
-  const left = Math.round(budget.k - got.k);
-  const over = Math.round(got.k - budget.k);
+  const pct = tot.k ? Math.min(100,Math.round(got.k/tot.k*100)) : 0;
+  const over = Math.round(got.k - tot.k);
   const today = D.chk.find(r=>r.day===TODAY()); const water = today && today.water_l!=null ? +today.water_l : 0;
   const wp = Math.min(100,Math.round(water/3*100));
-  const macro = (lbl,ic,a,b,col) => { const p=b?Math.min(100,Math.round(a/b*100)):0; return `<div class="nut-m">
-      <div class="nut-m-h"><span class="ic">${ICO(ic)}</span><span>${lbl}</span></div>
-      <div class="nut-m-v"><b>${Math.round(a)}</b><small>/ ${Math.round(b)} جم</small></div>
-      <div class="mbar"><i style="width:${p}%;background:${col};color:${col}"></i></div>
-    </div>`; };
-  const ringCard = `<div class="card nut-hero">
-    <div class="nut-ring-wrap">
-      <div class="kring" style="--p:${pct}">
-        <div>
-          <b>${Math.round(got.k)}</b>
-          <div class="kring-of">/ ${Math.round(budget.k) || '—'}</div>
-          <div class="kring-lbl">سعرة حرارية</div>
-        </div>
-      </div>
-      <div class="nut-left">
-        <div class="nut-left-n">${over > 0 ? '+' + over : left}</div>
-        <div class="nut-left-l">${over > 0 ? 'سعرة زيادة' : 'سعرة متبقية'}</div>
+  const nt = D.nutrition || null;
+  const tgt = nt ? Math.round(nt.kcal) : 0;
+  const targetCard = (!meals.length && tgt) ? `<div class="card tight"><div class="foodtop">
+      <div class="kring" style="--p:${Math.min(100, Math.round(got.k / tgt * 100))}"><div><div class="muted" style="font-size:10px">🔥</div><b>${Math.round(got.k)}</b><div class="muted" style="font-size:10px">/ ${tgt}</div><div class="muted" style="font-size:9px">سعرة حرارية</div></div></div>
+      <div class="krem"><b>${Math.max(0, Math.round(tgt - got.k))}</b><span class="muted">سعرة متبقية</span></div></div>
+      <div class="mrow" style="margin-top:10px">
+        <span>بروتين</span><b>${Math.round(got.p)} / ${nt.protein_g}</b><span class="muted">جم</span>
+        <span>كارب</span><b>${Math.round(got.c)} / ${nt.carbs_g}</b><span class="muted">جم</span>
+        <span>دهون</span><b>${Math.round(got.f)} / ${nt.fat_g}</b><span class="muted">جم</span>
       </div>
     </div>
-    <div class="nut-macros">
-      ${macro('بروتين','dumbbell',got.p,budget.p,'var(--accent)')}
-      ${macro('كارب','sprout',got.c,budget.c,'#4EA8FF')}
-      ${macro('دهون','droplet',got.f,budget.f,'#39D98A')}
-    </div>
-    ${over > 0 ? `<div class="nut-over">تعديت هدف النهاردة بـ ${over} سعرة — راجع اللي سجلته.</div>` : ''}
-  </div>`;
+    ${Math.round(got.k) > tgt ? `<div class="card tight"><div style="color:#ff7b7b;font-weight:600">⚠️ تعديت هدف النهاردة بـ ${Math.round(got.k - tgt)} سعرة</div></div>` : ''}` : '';
   return `<div class="body">
     ${flCard()}
-    ${ringCard}
-    ${meals.length ? `<div class="sec-h"><span class="ic">${ICO('utensils')}</span>وجبات اليوم</div>
+    ${targetCard}
+    ${meals.length ? `<div class="card tight"><div class="foodtop">
+      <div class="kring" style="--p:${pct}"><div><div class="muted" style="font-size:10px">🔥</div><b>${Math.round(got.k)}</b><div class="muted" style="font-size:10px">/ ${Math.round(tot.k)}</div><div class="muted" style="font-size:9px">سعرة حرارية</div></div></div>
+      <div class="krem"><b>${Math.max(0,Math.round(tot.k-got.k))}</b><span class="muted">سعرة متبقية</span></div></div></div>
+    ${over>0?`<div class="card tight"><div style="color:#ff7b7b;font-weight:600">⚠️ تعديت هدف النهاردة بـ ${over} سعرة</div><div class="muted" style="font-size:11px;margin-top:2px">المسجل ${Math.round(got.k)} من ${Math.round(tot.k)} سعرة. راجع اللي سجلته وامسح أي حاجة غلط.</div></div>`:''}
+    <div class="mrow">${bar('البروتين','💪',got.p,tot.p,'var(--orange)')}${bar('الكربوهيدرات','🌾',got.c,tot.c,'#3aa0ff')}${bar('الدهون','💧',got.f,tot.f,'#38b26d')}</div>
+    <div class="card tight"><div class="between"><span style="font-weight:600">💧 المياه</span><span class="muted">${water.toFixed(1)} / 3.0 لتر</span></div><div class="mbar" style="margin-top:8px"><i style="width:${wp}%;background:#3aa0ff"></i></div></div>
+    <div class="h2" style="margin-top:4px"><span class="ico">${IC.food}</span>وجبات اليوم</div>
     ${planCard()}
     <div class="mgrid">${rows.map(({m,t})=>`<button class="meal${eaten[m.id]?' on':''}" data-meal="${esc(m.id)}"><span class="mtag">${esc((m.n&&(m.n.ar||m.n))||'وجبة')}</span><b>${Math.round(t.k)}</b><span class="muted" style="font-size:10px">سعرة حرارية</span><span class="muted" style="font-size:10px">بروتين ${Math.round(t.p)} · كارب ${Math.round(t.c)} · دهون ${Math.round(t.f)}</span><span class="mt">${esc(m.time||'')}${eaten[m.id]?' ✓':''}</span><span class="mi">${(m.items||[]).map(it=>{const f=FOOD_BY[it.f];return f?esc(f.ar)+' '+it.g+'جم':''}).filter(Boolean).join('، ')}</span></button>`).join('')}</div>
     <div class="muted" style="font-size:11px;text-align:center">اضغط على الوجبة لما تاكلها. القيم تقريبية، والتأشير محفوظ على جهازك بس.</div>`
     : `<div class="card"><div class="muted" style="font-size:12px">الكابتن لسه ما حطش وجبات في خطتك — سجّل أكلت إيه فوق والسعرات بتتحسب من اللي بتكتبه.</div></div>`}
-    <div class="card tight water-card">
-      <div class="between"><span class="wc-t"><span class="ic">${ICO('droplet')}</span>المياه</span><span class="muted">${water.toFixed(1)} / 3.0 لتر</span></div>
-      <div class="mbar" style="margin-top:10px"><i style="width:${wp}%;background:#4EA8FF;color:#4EA8FF"></i></div>
-    </div>
   </div>`;
 }
 
 function dayLabel(d,i){ return (d.name && (d.name.ar || d.name)) || ('اليوم '+(i+1)); }
 function screenTrain(){
   const days = D.progs;
-  const libEntry = `<a class="card tight lcentry" href="#/lib" style="text-decoration:none"><span class="lc-ic"><span class="ic">${ICO('book_open')}</span></span><div class="ar"><div style="font-weight:600">مكتبة التمارين</div><div class="muted" style="font-size:11px">${libAll().length} تمرين بالصور والخطوات</div></div><span class="ico" style="color:var(--accent)">${IC.chev}</span></a>`;
+  const libEntry = `<a class="card tight lcentry" href="#/lib" style="text-decoration:none"><span style="font-size:22px">📚</span><div class="ar"><div style="font-weight:600">مكتبة التمارين</div><div class="muted" style="font-size:11px">${libAll().length} تمرين بالصور والخطوات</div></div><span class="ico" style="color:var(--orange)">${IC.chev}</span></a>`;
   if(!days.length) return `<div class="body">${libEntry}<div class="card"><div class="h2"><span class="ico">${IC.train}</span>مفيش برنامج لسه</div><div class="muted" style="margin-top:6px">الكابتن هيضيف برنامجك قريب.</div></div></div>`;
   const wk = days.filter(d=>!d.rest).length, rests = days.length - wk;
   const di = Math.min(state.day||0, days.length-1), d0 = days[di];
   const ex = d0.ex || [];
-  const doneWk = Math.min(D.chk.filter(r=>r.exercise==='done'&&r.day>=daysBack(7)[0]).length, wk);
   return `<div class="body">
-    <div class="tr-top">
-      <div class="tr-top-t">
-        <div class="tr-kick">برنامجك الأسبوعي</div>
-        <div class="tr-count"><b>${doneWk}</b><small>/ ${wk}</small><span>تمرين الأسبوع</span></div>
-      </div>
-      <a class="pill" href="#/lib" style="text-decoration:none"><span class="ic">${ICO('book_open')}</span>المكتبة</a>
-    </div>
-    <div class="dchips tr-days">${days.map((d,i)=>`<button class="dchip${i===di?' on':''}" data-day="${i}"><b>${esc(dayLabel(d,i))}</b>${d.rest?'<span>راحة</span>':'<span>'+(d.ex||[]).length+' تمرين</span>'}</button>`).join('')}</div>
-    ${(d0.title||d0.sub)?`<div class="tr-daytitle"><div class="tr-dt">${esc(d0.title||dayLabel(d0,di))}</div><div class="muted">${esc(d0.sub||'')}${rests?' · '+rests+' يوم راحة في الأسبوع':''}</div></div>`:''}
-    ${d0.rest ? `<div class="card tr-rest"><div class="tr-rest-ic"><span class="ic">${ICO('sun')}</span></div><div><div style="font-weight:600">النهارده راحة</div><div class="muted">اشرب مية وانام كويس.</div></div></div>` :
-    ex.length ? `<div class="tr-list">${ex.map((e,i)=>`<div class="excard">
-      <div class="ph">${progImg(e)||`<span class="ic" style="color:var(--muted)">${ICO('dumbbell')}</span>`}</div>
-      <div class="ex-body">
-        <div class="ex-name">${esc(e.name && (e.name.ar || e.name) || '')}</div>
-        <div class="ex-sets"><b>${esc(e.sets||'—')}</b><span>مجموعات</span><b>${esc(e.reps||'—')}</b><span>عدة</span><b>${esc(e.rest||'—')}</b><span>ث راحة</span></div>
-        <div class="ex-note">${esc((e.note && (e.note.ar || e.note)) || '')}</div>
-      </div>
-      <div class="tage">${i+1}</div></div>`).join('')}</div>` : `<div class="card"><div class="empty">مفيش تمارين في اليوم ده لسه</div></div>`}
+    ${libEntry}
+    <div class="card tight"><div class="between"><div><div style="font-weight:600">برنامجك الأسبوعي</div><div class="muted" style="margin-top:2px">${wk} أيام تدريب${rests?' - '+rests+' يوم راحة':''}</div></div>
+      <div style="text-align:left"><div class="muted">الأسبوع الحالي</div><div class="num" style="color:var(--orange)">${Math.min(D.chk.filter(r=>r.exercise==='done'&&r.day>=daysBack(7)[0]).length,wk)} / ${wk}</div></div></div></div>
+    <div class="dchips">${days.map((d,i)=>`<button class="dchip${i===di?' on':''}" data-day="${i}"><b>${esc(dayLabel(d,i))}</b>${d.rest?'<span>(راحة)</span>':''}</button>`).join('')}</div>
+    ${(d0.title||d0.sub)?`<div class="card tight dtitle"><div style="font-weight:600;font-size:16px">${esc(d0.title||dayLabel(d0,di))}</div><div class="muted" style="margin-top:2px">${esc(d0.sub||'')}</div></div>`:''}
+    ${d0.rest ? `<div class="card"><div class="muted">النهارده راحة. اشرب مية وانام كويس.</div></div>` :
+    ex.length ? ex.map((e,i)=>`<div class="excard">
+      <div class="ph">${progImg(e)||'<span style="display:grid;place-items:center;height:100%;font-size:22px">💪</span>'}</div>
+      <div><div style="font-weight:600">${esc(e.name && (e.name.ar || e.name) || '')}</div>
+        <div class="muted">${esc((e.note && (e.note.ar || e.note)) || '')}</div>
+        <div class="stats"><div><b>${esc(e.sets||'')}</b>مجموعات</div><div><b>${esc(e.reps||'')}</b>عدة</div><div><b>${esc(e.rest||'')} ث</b>راحة</div></div></div>
+      <div class="tage">${i+1}</div></div>`).join('') : `<div class="card"><div class="muted">مفيش تمارين في اليوم ده لسه.</div></div>`}
     ${d0.rest?'':`<button class="cta" id="startw">ابدأ تمرين اليوم <span class="ico">${IC.train}</span></button>`}
   </div>`;
 }
@@ -2310,7 +2281,7 @@ const GROUPS = ['صدر','ظهر','أكتاف','باي','تراي','أرجل','�
 const LVL = {beg:'مبتدئ', mid:'متوسط', pro:'متقدم', adv:'متقدم جدًا'};
 const LIB = {q:'', g:'', mode:'gym', n:40};
 const libAll = () => (typeof EXP !== 'undefined' && Array.isArray(EXP)) ? EXP : [];
-const isHome = e => !!(e && e._home);
+const isHome = e => !!(e && e._home && String(e._home).toLowerCase() !== 'none');
 const mapOf = e => BM[e.group] ? `<img class="libmap" src="ex/${BM[e.group]}.webp" alt="">` : '';
 const dots = lv => { const n = lv === 'beg' ? 1 : lv === 'mid' ? 2 : 3; return `<i class="dots">${[1,2,3].map(i=>`<s class="${i<=n?'f':''}"></s>`).join('')}</i>`; };
 function libList(){
@@ -2440,17 +2411,27 @@ const SCREENS = {
 
 function screenCoachFoodLib(){
   const q = (CO.fq || '').trim().toLowerCase();
-  const list = FOODS.filter(f => !q || (f.ar||'').toLowerCase().includes(q) || (f.en||'').toLowerCase().includes(q));
+  const grpOf = f => f.grp || (f.out ? 'out' : 'home');
+  const list = FOODS.filter(f => (!CO.fout || grpOf(f) === CO.fout)
+    && (!q || (f.ar||'').toLowerCase().includes(q) || (f.en||'').toLowerCase().includes(q)));
   const picking = !!CO.fpick;
   const back = picking ? `<button class="pill" data-cancelfpick="1">→ رجوع للبرنامج</button>` : `<a class="pill" href="#/home" style="text-decoration:none">→ لوحة التحكم</a>`;
   return `<div class="body">
     <div class="card tight"><div class="between">${back}<div style="font-weight:600">مكتبة الأكل</div></div>
       <div class="muted" style="font-size:11px;margin-top:6px">${picking?'اختار صنف واكتب الجرام عشان ينزل في وجبة العميل':'السعرات لكل 100 جرام صافي'} · <span id="fcount">${list.length}</span> صنف</div></div>
-    <div class="card tight"><input id="fq" class="srch" value="${esc(CO.fq||'')}" placeholder="ابحث عن صنف.. (فول، رز، فراخ)"></div>
+    <div class="card tight">
+      <div class="gchips" style="margin:0 0 8px">
+        <button class="gchip${!CO.fout?' on':''}" data-fout="0">الكل</button>
+        <button class="gchip${CO.fout==='home'?' on':''}" data-fout="home">🏠 أكل البيت</button>
+        <button class="gchip${CO.fout==='out'?' on':''}" data-fout="out">🍔 أكل برّه</button>
+        <button class="gchip${CO.fout==='snack'?' on':''}" data-fout="snack">🛒 سوبر ماركت</button>
+        <button class="gchip${CO.fout==='cafe'?' on':''}" data-fout="cafe">☕ كافيه</button>
+      </div>
+      <input id="fq" class="srch" value="${esc(CO.fq||'')}" placeholder="ابحث عن صنف.. (فول، رز، فراخ)"></div>
     <div class="flist big">${list.slice(0,(CO.fn||40)).map(f=>{
       const pr = priceOf(f.id), ed = CO.fprice === f.id;
       return `<div class="fitem" data-n="${esc(((f.ar||"")+" "+(f.en||"")).toLowerCase())}">
-        <button class="frow" data-fpick="${esc(f.id)}">${assetEntry('food',f.id)?`<span class="fthumb">${assetImg(assetEntry('food',f.id),{alt:f.ar,sizes:'48px'})}</span>`:''}<span class="fn">${esc(f.ar)}<em>${esc(f.en)}</em></span><span class="fk">${f.k} سعرة<em>لكل 100جم</em>${f.u?`<em>${esc(f.u)} ≈ ${f.g} جم</em>`:''}</span></button>
+        <button class="frow" data-fpick="${esc(f.id)}">${assetEntry('food',f.id)?`<span class="fthumb">${assetImg(assetEntry('food',f.id),{alt:f.ar,sizes:'48px'})}</span>`:''}<span class="fn">${(f.grp||(f.out?'out':'home'))!=='home'?`<span class="pill" style="font-size:9px;padding:1px 6px;margin-inline-end:4px">${{out:'برّه',snack:'سناك',cafe:'كافيه'}[f.grp||'out']||''}</span>`:''}${esc(f.ar)}<em>${esc(f.en)}</em></span><span class="fk">${f.k} سعرة<em>لكل 100جم</em>${f.u?`<em>${esc(f.u)} ≈ ${f.g} جم</em>`:''}</span></button>
                 <div class="fmac">بروتين ${f.p} · كارب ${f.c} · دهون ${f.f} <em>لكل 100 جم</em></div>
         <div class="fcalc"><input class="srch" inputmode="decimal" placeholder="اكتب الجرام" oninput="fCalc('${esc(f.id)}',this.value)"><div class="fcout" id="fo-${esc(f.id)}">—</div></div>
         <div class="fprow"><button class="pchip" data-fprice="${esc(f.id)}">${pr!=null ? esc(priceLabel(f.id,pr)) : 'بدون سعر — حدّده'}</button></div>
@@ -2653,17 +2634,16 @@ function weekPts(){
   });
 }
 function coachChart(){
-  const pts = weekPts(), W = 340, H = 176, padR = 10, padT = 20, padB = 26, padL = 34;
+  const pts = weekPts(), W = 340, H = 168, padR = 10, padT = 10, padB = 26, padL = 32;
   const iw = W - padR - padL, ih = H - padT - padB;
   const X = i => padL + iw - (iw * i / (pts.length - 1 || 1));
   const Y = v => padT + ih - (ih * v / 100);
   const path = k => { let s = '', open = false; pts.forEach((p, i) => { if(p[k] == null){ open = false; return; } s += (open ? ' L' : ' M') + X(i).toFixed(1) + ' ' + Y(p[k]).toFixed(1); open = true; }); return s; };
-  const grid = [0,25,50,75,100].map(v => `<line x1="${padL}" x2="${W-padR}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.06)" stroke-width="1"/><text x="${padL-6}" y="${Y(v)+3.4}" fill="#8C99AF" font-size="9" text-anchor="end" direction="ltr">${v}%</text>`).join('');
-  const axis = `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="rgba(233,192,122,.18)" stroke-width="1"/>`;
+  const grid = [0,25,50,75,100].map(v => `<line x1="${padL}" x2="${W-padR}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="2" y="${Y(v)+3.5}" fill="#93a0b8" font-size="9">${v}%</text>`).join('');
   const dots = k => pts.map((p, i) => p[k] == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(p[k]).toFixed(1)}" r="2.6" fill="${k === 't' ? '#ff8a1f' : '#8fa3c8'}"/>`).join('');
   const labels = pts.map((p, i) => `<text x="${X(i).toFixed(1)}" y="${H-8}" fill="#93a0b8" font-size="8.5" text-anchor="middle">${p.lbl}</text>`).join('');
   const none = pts.every(p => p.t == null && p.f == null);
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${grid}${axis}
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${grid}
     <path d="${path('t')}" fill="none" stroke="#ff8a1f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${dots('t')}
     <path d="${path('f')}" fill="none" stroke="#8fa3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots('f')}
     ${labels}</svg>${none ? '<div class="empty" style="padding:2px 0">مفيش متابعة مسجلة آخر 7 أيام</div>' : ''}`;
@@ -2762,7 +2742,7 @@ function reportRow(c){
   const gap = lastChk ? Math.floor((new Date(today + 'T00:00:00') - new Date(lastChk.day + 'T00:00:00')) / 864e5) : null;
   const a = activeSub(c.id), e = endOf(a);
   const left = e ? Math.ceil((e - Date.now()) / 864e5) : null;
-  const ex = chk ? (chk.exercise === 'done' ? 'اتمرن' : chk.exercise === 'partial' ? 'جزئي' : chk.exercise === 'rest' ? 'راحة' : '—') : '—';
+  const ex = chk ? (chk.exercise === 'done' ? 'اتمرن' : chk.exercise === 'partial' ? 'جزئي' : chk.exercise === 'rest' ? 'راحة' : (chk.exercise === 'skipped' || chk.exercise === 'none') ? 'ما اتمرنش' : '—') : '—';
   const foodTxt = food.n ? (Math.round(food.kcal) + (target ? ' / ' + target : '')) : '—';
   const flags = [];
   if(gap === null) flags.push('لسه مابدأش');
@@ -2831,8 +2811,7 @@ function screenClients(){
       return `<a class="clirow" href="#/c/${esc(c.id)}" data-name="${esc((nm + ' ' + (c.username || '')).toLowerCase())}">
         <div class="cav2">${esc(nm.slice(0,1))}</div>
         <div style="flex:1;min-width:0"><div class="cnm">${esc(nm)}</div>
-          <div class="muted" style="font-size:11px">${esc((s && s.plan_name) || 'بدون باقة')} · ${adh == null ? 'مفيش متابعة' : adh + '% التزام'}${ch ? ' · آخر متابعة ' + esc(ch.day.slice(5)) : ''}</div>
-          ${adh == null ? '' : `<div class="adh" title="${adh}% التزام"><i style="width:${Math.max(3, Math.min(100, adh))}%;background:${adh >= 80 ? '#39D98A' : adh >= 50 ? 'var(--accent)' : '#FF5C5C'};color:${adh >= 80 ? '#39D98A' : adh >= 50 ? 'var(--accent)' : '#FF5C5C'}"></i></div>`}</div>
+          <div class="muted" style="font-size:11px">${esc((s && s.plan_name) || 'بدون باقة')} · ${adh == null ? 'مفيش متابعة' : adh + '% التزام'}${ch ? ' · آخر متابعة ' + esc(ch.day.slice(5)) : ''}</div></div>
         <span class="sbadge ${cls}">${st}</span><span class="chev">${IC.chev}</span></a>`;
     }).join('') || `<div class="empty">مفيش عملاء لسه</div>`}
   </div>`;
@@ -2911,25 +2890,12 @@ function screenClient(id){
   const ch = chkOf(id), adh = adherence(ch), mm = measOf(id);
   const ws = mm.filter(m => m.weight_kg != null);
   const lastM = ws[0], prevM = ws[1];
-  const canDel = isAdmin(D.me.role) || (isStaff(D.me.role) && (c.coach_id === D.me.id || !c.coach_id));
-  const pend = !!(s && s.status === 'pending_review');
-  const statusBadge = a ? `<span class="sbadge on">نشط</span>`
-    : pend ? `<span class="sbadge pend">طلب معلق</span>`
-    : (s && s.status === 'rejected') ? `<span class="sbadge off">الطلب مرفوض</span>`
-    : `<span class="sbadge off">بدون اشتراك</span>`;
-  const packLine = a
-    ? `<div class="cl-pack"><span class="cl-crown">♛</span>${esc(a.plan_name || 'مشترك')}${left != null ? `<span class="dot">·</span>باقي ${left} يوم` : ''}</div>`
-    : `<div class="cl-pack off"><span class="cl-crown">♛</span>${pend ? 'طلب اشتراك مستني مراجعتك' : 'مفيش اشتراك شغال'}</div>`;
-  const rev = pend ? `<div class="card cl-rev">
-      <div class="h2"><span class="ico cl-ic">${ICO('receipt')}</span>طلب اشتراك محتاج مراجعة</div>
-      <div class="cl-rev-row">
-        <div>
-          <div class="cl-rev-name">${esc(s.plan_name || '')}</div>
-          <div class="muted"><span dir="ltr" style="unicode-bidi:isolate">${esc(String(s.created_at || '').slice(0,10))}</span> · ${esc(s.price_egp || '')} جنيه</div>
-        </div>
+  const rev = (s && s.status === 'pending_review') ? `<div class="card rev">
+      <div class="h2"><span class="ico">🧾</span>طلب اشتراك محتاج مراجعة</div>
+      <div class="between" style="margin-top:8px"><div><div style="font-weight:600">${esc(s.plan_name || '')}</div>
+        <div class="muted" style="font-size:11px">${esc(s.price_egp || '')} جنيه · ${esc(String(s.created_at || '').slice(0,10))}</div></div>
         ${s.proof_path ? `<button class="pill" data-proof="${esc(s.proof_path)}">إثبات الدفع</button>` : `<span class="muted" style="font-size:11px">مفيش صورة</span>`}
-      </div>
-      ${hasActiveSub(s) ? `<div class="muted" style="font-size:11px;margin-top:8px;color:var(--gold)">عنده باقة شغالة بالفعل</div>` : ''}
+      ${hasActiveSub(s) ? `<span class="pill" style="background:rgba(255,138,31,.15);border-color:rgba(255,138,31,.5)">عنده باقة شغالة</span>` : ''}</div>
       ${s.proof_path && CO.proof[s.proof_path] ? `<a href="${esc(CO.proof[s.proof_path])}" target="_blank" rel="noopener" style="display:block;margin-top:10px"><img src="${esc(CO.proof[s.proof_path])}" alt="proof" style="width:100%;border-radius:12px"></a><div class="empty" style="font-size:10px">اضغط الصورة تفتح بالحجم الكامل</div>` : ''}
       <input id="rv-note" class="srch" style="margin-top:10px" placeholder="ملاحظة للعميل (اختياري)">
       <div class="rvbtns"><button class="okb" data-approve="${esc(s.id)}">موافقة وتفعيل</button><button class="nob" data-reject="${esc(s.id)}">رفض</button></div>
@@ -2941,69 +2907,54 @@ function screenClient(id){
   const nMeals = Array.isArray(pd.meals) ? pd.meals.length : 0;
   const nEx = Array.isArray(pd.progs) ? pd.progs.reduce((n, d) => n + ((d.ex || []).length), 0) : 0;
   return `<div class="body">
-    <div class="card cl-hero">
-      <div class="cl-top">
-        <div class="cl-av">${esc(nm.slice(0,1))}</div>
-        <div class="cl-id">
-          <div class="cl-name">${esc(nm)}</div>
-          <div class="cl-user" dir="ltr">${esc(c.username || '')}</div>
-        </div>
-        ${statusBadge}
-      </div>
-      ${packLine}
-      <div class="cl-acts">
-        <a class="pill" href="#/plan/${esc(id)}" style="text-decoration:none">تعديل البرنامج</a>
-        ${pend && s.proof_path ? `<button class="pill" data-proof="${esc(s.proof_path)}">إثبات الدفع</button>` : `<a class="pill" href="#/clients" style="text-decoration:none">كل العملاء</a>`}
-        ${canDel ? `<button class="pill danger" data-delclient="${esc(id)}">حذف</button>` : ''}
-      </div>
-      ${canDel && CO.del === id ? `<div class="cl-del">
-        <div class="muted" style="color:#ff9c9c;font-size:12px">متأكد إنك عايز تحذف «${esc(nm)}»؟ الحساب وكل بياناته هيروحوا.</div>
-        <div class="rvbtns"><button class="nob" data-delok="${esc(id)}">تأكيد الحذف نهائي</button><button class="pill" data-delcancel="1">إلغاء</button></div>
-        ${CO.msg ? `<div class="muted" style="margin-top:8px">${esc(CO.msg)}</div>` : ''}
-      </div>` : ''}
-    </div>
-    <div class="tiles">
-      <div class="tile"><div class="t-ic"><span class="ic">${ICO('target')}</span></div><div class="t-v">${adh == null ? '—' : adh + '<small>%</small>'}</div><div class="t-l">الالتزام</div></div>
-      <div class="tile"><div class="t-ic"><span class="ic">${ICO('scale')}</span></div><div class="t-v">${lastM ? lastM.weight_kg : '—'}${lastM ? '<small>كجم</small>' : ''}</div><div class="t-l">آخر وزن</div></div>
-      <div class="tile"><div class="t-ic"><span class="ic">${ICO('check')}</span></div><div class="t-v">${ch.length}</div><div class="t-l">يوم متابعة</div></div>
-      <div class="tile"><div class="t-ic"><span class="ic">${ICO('dumbbell')}</span></div><div class="t-v">${nEx}</div><div class="t-l">تمرين في البرنامج</div></div>
-    </div>
+    <div class="card"><div class="row">
+      <div class="cav2" style="width:56px;height:56px;font-size:22px">${esc(nm.slice(0,1))}</div>
+      <div style="flex:1"><div style="font-size:17px;font-weight:600">${esc(nm)}</div>
+        <div class="muted" style="font-size:11px" dir="ltr">${esc(c.username || '')}</div>
+        <div style="color:${a ? 'var(--green)' : 'var(--muted)'};font-size:12px;margin-top:2px">${a ? '👑 ' + esc(a.plan_name || 'مشترك') + (left != null ? ' · باقي ' + left + ' يوم' : '') : (s && s.status === 'pending_review' ? 'طلب اشتراك معلق' : (s && s.status === 'rejected' ? 'الطلب مرفوض' : 'مفيش اشتراك'))}</div>
+      </div></div>
+      <div class="measrow">
+        <div><b>${adh == null ? '—' : adh + '%'}</b><span>الالتزام</span></div>
+        <div><b>${ch.length}</b><span>يوم متابعة</span></div>
+        <div><b>${lastM ? lastM.weight_kg : '—'}</b><span>آخر وزن</span></div>
+      </div></div>
     ${rev}
-    <div class="card">
-      <div class="between"><div class="h2"><span class="ico">${IC.train}</span>البرنامج</div>
-        <a class="pill" href="#/plan/${esc(id)}" style="text-decoration:none">تعديل</a></div>
-      <div class="cl-prog">
-        <div><b>${nDays}</b><span>أيام تدريب</span></div><div class="vr"></div>
-        <div><b>${nEx}</b><span>تمرين</span></div><div class="vr"></div>
-        <div><b>${nMeals}</b><span>وجبات</span></div>
-      </div>
-      <div class="muted" style="font-size:11px">${nDays || nMeals ? 'البرنامج متولّد على حساب العميل وبيظهر له فورًا.' : 'لسه مفيش برنامج على حساب العميل.'}</div>
-    </div>
-    <div class="card">
-      <div class="h2"><span class="ico">${IC.prog}</span>المتابعة اليومية</div>
+    ${prefsCard(id)}
+    <div class="card"><div class="between"><div class="h2"><span class="ico">${IC.train}</span>البرنامج</div>
+      <a class="pill" href="#/plan/${esc(id)}" style="text-decoration:none">تعديل</a></div>
+      <div class="muted" style="margin-top:6px">${nDays} أيام تدريب · ${nEx} تمرين · ${nMeals} وجبات</div></div>
+    <div class="card"><div class="h2"><span class="ico">${IC.prog}</span>المتابعة اليومية</div>
       <div class="adhere">${adh == null ? '<span class="muted">مفيش متابعة مسجلة</span>' : `<b>${adh}%</b><span class="muted">متوسط الالتزام آخر أسبوعين</span>`}</div>
       ${ch.length ? ch.slice(0, 8).map(r => `<div class="chkrow"><span class="d">${esc(r.day.slice(5))}</span>
-        <span class="t">${r.exercise === 'done' ? 'تمرين ✓' : (r.exercise === 'rest' ? 'راحة' : (r.exercise === 'none' ? 'متمرنش' : '—'))}</span>
+        <span class="t">${r.exercise === 'done' ? 'تمرين ✓' : (r.exercise === 'rest' ? 'راحة' : ((r.exercise === 'none' || r.exercise === 'skipped') ? 'متمرنش' : '—'))}</span>
         <span class="t">${r.nutrition === 'yes' ? 'أكل ✓' : (r.nutrition === 'part' ? 'جزئي' : (r.nutrition === 'no' ? 'مخالف' : '—'))}</span>
-        <span class="w">${r.water_l != null ? r.water_l + ' ل' : '—'}</span></div>${r.note ? `<div class="cnote">${esc(r.note)}</div>` : ''}`).join('') : `<div class="empty">مفيش متابعة لسه</div>`}
+        <span class="w">${r.water_l != null ? r.water_l + ' ل' : '—'}</span></div>${r.note ? `<div class="cnote">📝 ${esc(r.note)}</div>` : ''}`).join('') : `<div class="empty">مفيش متابعة لسه</div>`}
     </div>
-    <div class="card">
-      <div class="h2"><span class="ico">${ICO('ruler')}</span>القياسات</div>
-      ${lastM ? `<div class="meas meas-4">
-        <div class="m"><span class="muted">وزن</span><b>${lastM.weight_kg} كجم</b></div><div class="vr"></div>
-        <div class="m"><span class="muted">وسط</span><b>${lastM.waist_cm || '—'}</b></div><div class="vr"></div>
-        <div class="m"><span class="muted">صدر</span><b>${lastM.chest_cm || '—'}</b></div><div class="vr"></div>
-        <div class="m"><span class="muted">ذراع</span><b>${lastM.arm_cm || '—'}</b></div></div>
-        <div class="muted" style="font-size:11px;margin-top:10px">آخر قياس <span dir="ltr" style="unicode-bidi:isolate">${esc(lastM.day)}</span>${prevM ? ' · الفرق ' + (lastM.weight_kg - prevM.weight_kg > 0 ? '+' : '') + (lastM.weight_kg - prevM.weight_kg).toFixed(1) + ' كجم' : ''}</div>`
+    <div class="card"><div class="h2"><span class="ico">📏</span>القياسات</div>
+      ${lastM ? `<div class="measrow">
+        <div><b>${lastM.weight_kg}</b><span>وزن (كجم)</span></div>
+        <div><b>${lastM.waist_cm || '—'}</b><span>وسط (سم)</span></div>
+        <div><b>${lastM.chest_cm || '—'}</b><span>صدر (سم)</span></div>
+        <div><b>${lastM.arm_cm || '—'}</b><span>ذراع (سم)</span></div></div>
+        <div class="muted" style="font-size:11px;margin-top:8px">آخر قياس ${esc(lastM.day)}${prevM ? ' · الفرق ' + (lastM.weight_kg - prevM.weight_kg > 0 ? '+' : '') + (lastM.weight_kg - prevM.weight_kg).toFixed(1) + ' كجم' : ''}</div>`
         : `<div class="empty">مفيش قياسات لسه</div>`}
     </div>
-    ${prefsCard(id)}
     <div class="card">
-      <div class="h2"><span class="ico">${ICO('spark')}</span>توليد البرنامج من بيانات البداية</div>
+      <div class="h2"><span class="ico">⚡</span>توليد البرنامج من بيانات البداية</div>
       <div class="muted" style="font-size:11px;margin-top:6px">${CO.intakes && CO.intakes[id] ? 'البيانات موجودة — التوليد يكتب البرنامج على حسابه وبيظهر له فورًا' : 'مفيش بيانات بداية لسه، مش هينفع التوليد'}</div>
-      <button class="okb" data-genprog="${esc(id)}" style="margin-top:10px;width:100%"${CO.intakes && CO.intakes[id] ? '' : ' disabled'}>ولّد البرنامج دلوقتي</button>
+      <button class="okb" data-genprog="${esc(id)}" style="margin-top:10px"${CO.intakes && CO.intakes[id] ? '' : ' disabled'}>ولّد البرنامج دلوقتي</button>
       ${CO.genmsg ? `<div class="muted" style="margin-top:8px">${esc(CO.genmsg)}</div>` : ''}
     </div>
+    ${(isAdmin(D.me.role) || (isStaff(D.me.role) && (c.coach_id === D.me.id || !c.coach_id))) ? `<div class="card" style="border-color:#5b2f2f">
+      <div class="h2" style="color:#ff9c9c"><span class="ico">⚠️</span>حذف العميل</div>
+      <div class="muted" style="font-size:11px;margin-top:6px">حذف نهائي: الحساب وكل بياناته (برنامج، متابعة، قياسات، أكل، اشتراكات). مفيش رجوع بعد التأكيد.</div>
+      ${CO.del === id ? `<div style="margin-top:10px">
+        <div class="fmsg" style="color:#ff9c9c">متأكد إنك عايز تحذف «${esc(nm)}»؟</div>
+        <button class="nob" data-delok="${esc(id)}" style="margin-top:8px">تأكيد الحذف نهائي</button>
+        <button class="pill" data-delcancel="1" style="margin-top:8px">إلغاء</button>
+        ${CO.msg ? `<div class="muted" style="margin-top:8px">${esc(CO.msg)}</div>` : ''}
+      </div>` : `<button class="nob" data-delclient="${esc(id)}" style="margin-top:10px">حذف العميل</button>`}
+    </div>` : ''}
   </div>`;
 }
 
@@ -3468,10 +3419,10 @@ function screenLocked(st){
 function renderBase(){
   const app = document.getElementById('app');
   if(!SB.sess || ACC.adding){ app.innerHTML = screenGate(); bindGate(); return; }
-  if(!D.ready){ app.innerHTML = header('NRV','') + `<div class="body"><div class="card"><div class="sk-card"><div class="sk sk-line" style="width:44%"></div><div class="sk sk-line" style="width:76%"></div><div class="sk sk-line" style="width:58%"></div></div></div></div>`; return; }
+  if(!D.ready){ app.innerHTML = header('NRV','') + `<div class="body"><div class="card"><div class="muted">جاري التحميل...</div></div></div>`; return; }
   if(!D.me){ app.innerHTML = header('NRV','') + `<div class="body"><div class="card"><div class="h2">مش قادر أجيب بيانات حسابك</div><div class="muted" style="margin-top:6px">اتأكد من النت وجرّب تاني.</div></div><button class="cta" id="reload-app">تحديث</button></div>`; const rb = document.getElementById('reload-app'); if(rb) rb.onclick = () => location.reload(); return; }
   if(D.me && isStaff(D.me.role)){
-    if(!CO.ready){ app.innerHTML = coachHeader() + `<div class="body"><div class="card"><div class="sk-card"><div class="sk sk-line" style="width:44%"></div><div class="sk sk-line" style="width:76%"></div><div class="sk sk-line" style="width:58%"></div></div></div></div>`; return; }
+    if(!CO.ready){ app.innerHTML = coachHeader() + `<div class="body"><div class="card"><div class="muted">جاري التحميل...</div></div></div>`; return; }
     const cs = COACH_SCREENS[state.tab] || COACH_SCREENS.home;
     app.innerHTML = (state.tab === 'home' ? coachHeader() : header(cs[0], cs[1])) + cs[2]() + coachNav();
     bind(); return;
@@ -3482,14 +3433,11 @@ function renderBase(){
     bind(); return;
   }
   const s = state.sess ? ['تسجيل التمرين', IC.train, screenLog] : (SCREENS[state.tab] || SCREENS.home);
-  /* the home screen carries its own top bar; every other screen keeps the shared header,
-     and an open training log always keeps its own header */
-  const hdr = (!state.sess && state.tab === 'home') ? homeTop() : header(s[0], s[1]);
-  app.innerHTML = hdr + s[2]() + nav();
+  app.innerHTML = header(s[0], s[1]) + s[2]() + nav();
   bind();
 }
 
-const NRV_BUILD = 'v144';
+const NRV_BUILD = 'v179';
 /* ---------- accounts on this device: one saved session per account, switch without a password ---------- */
 const ACC = {open:false, busy:'', slow:false, lastId:''};
 const ACCK = 'nrv30.accounts';
@@ -3602,15 +3550,12 @@ function bind(){
   document.querySelectorAll('[data-libmore]').forEach(b => b.onclick = () => { LIB.n = (LIB.n||40) + 40; render(); });
   document.querySelectorAll('[data-fmore]').forEach(b => b.onclick = () => { CO.fn = (CO.fn||40) + 40; render(); });
   document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { LIB.mode = b.dataset.mode; render(); });
+  document.querySelectorAll('[data-fout]').forEach(b => b.onclick = () => { CO.fout = b.dataset.fout === '0' ? '' : b.dataset.fout; CO.fn = 40; render(); });
   const sw0 = document.getElementById('startw'); if(sw0) sw0.onclick=startSession;
   if(state.sess) bindLog();
   document.querySelectorAll('[data-meal]').forEach(b=>b.onclick=()=>{const o=eatenGet();o[b.dataset.meal]=!o[b.dataset.meal];eatenSet(o);render()});
   document.querySelectorAll('[data-fu]').forEach(b=>b.onclick=()=>{ const n=document.getElementById('fu-note'); if(n) FU.note=n.value; FU[b.dataset.fu]=(FU[b.dataset.fu]===b.dataset.v)?'':b.dataset.v; FU.msg=''; render(); });
   const fs=document.getElementById('fu-save'); if(fs) fs.onclick=fuSave;
-  const hb=document.getElementById('hv-bell'); if(hb) hb.onclick=()=>{
-    const pend = D.sub && (D.sub.status==='pending_review' || D.sub.status==='rejected');
-    if(pend) location.hash='#/packs'; else hvToast('مفيش إشعارات جديدة');
-  };
   document.querySelectorAll('[data-m]').forEach(i=>i.oninput=()=>{ FU.mm[i.dataset.m]=i.value; });
   const ms=document.getElementById('m-save'); if(ms) ms.onclick=measSave;
   document.querySelectorAll('[data-dy]').forEach(b=>b.onclick=()=>{ const [k,v]=b.dataset.dy.split(':'); DY[k]=v; DY.msg=''; render(); });
