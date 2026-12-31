@@ -1647,7 +1647,22 @@ function screenTrain(){
     <div class="dchips">${days.map((d,i)=>`<button class="dchip${i===di?' on':''}" data-day="${i}"><b>${esc(dayLabel(d,i))}</b>${d.rest?'<span>(راحة)</span>':''}</button>`).join('')}</div>
     ${(d0.title||d0.sub)?`<div class="card tight dtitle"><div style="font-weight:600;font-size:16px">${esc(d0.title||dayLabel(d0,di))}</div><div class="muted" style="margin-top:2px">${esc(d0.sub||'')}</div></div>`:''}
     ${d0.rest ? `<div class="card"><div class="muted">النهارده راحة. اشرب مية وانام كويس.</div></div>` :
-    ex.length ? ex.map((e,i)=>{const image=progImg(e)||'<span style="display:grid;place-items:center;height:100%;font-size:22px">💪</span>';const video=typeof e.video==='string'?e.video.trim():'';const videoAction=video?'<div class="ex-video"><button type="button" class="ex-video-btn" data-train-video="'+esc(video)+'" aria-label="تشغيل فيديو التمرين">▶ <span>شاهد فيديو التمرين</span></button></div>':'';return '<div class="excard"><div class="ex-poses" aria-label="صور التمرين: البداية والنهاية"><div class="ph" aria-label="وضع البداية">'+image+'</div><div class="ph" aria-label="وضع النهاية">'+image+'</div></div>'+videoAction+'<div class="ex-info"><div style="font-weight:600">'+esc(e.name && (e.name.ar || e.name) || '')+'</div><div class="muted">'+esc((e.note && (e.note.ar || e.note)) || '')+'</div><div class="stats"><div><b>'+esc(e.sets||'')+'</b>مجموعات</div><div><b>'+esc(e.reps||'')+'</b>عدة</div><div><b>'+esc(e.rest||'')+' ث</b>راحة</div></div></div><div class="tage">'+(i+1)+'</div></div>';}).join('') : `<div class="card"><div class="muted">مفيش تمارين في اليوم ده لسه.</div></div>`}
+    ex.length ? ex.map((e,i)=>{
+      const image=progImg(e)||'<span style="display:grid;place-items:center;height:100%;font-size:22px">💪</span>';
+      const video=typeof e.video==='string'?e.video.trim():'';
+      const videoAction=video?'<div class="ex-video"><button type="button" class="ex-video-btn" data-train-video="'+esc(video)+'" aria-label="تشغيل فيديو التمرين">▶ <span>شاهد فيديو التمرين</span></button></div>':'';
+      const en=(e&&(e.lib||(e.name&&e.name.en)||e.en))||'';
+      const A=en?assetEntry('ex',en):null;
+      const canMorph=!!(A&&A.start&&A.end);
+      const legacy=(e&&e.img)?(String(e.img).indexOf('ex/')===0?String(e.img):'ex/'+e.img):'';
+      const alt=String((e&&(e.name&&(e.name.ar||e.name)||e.ar))||'').replace(/"/g,'&quot;');
+      const startImg=canMorph?assetImg(A.start,{legacy:legacy,alt:alt}):image;
+      const endImg=canMorph?assetImg(A.end,{legacy:legacy,alt:alt}):image;
+      const poses=canMorph
+        ? '<div class="ex-poses ex-morph" aria-label="انتقال متحرك بين وضع البداية والنهاية"><div class="ph ex-morph-a" aria-label="وضع البداية والنهاية"><span class="ex-pose ex-pose-start">'+startImg+'</span><span class="ex-pose ex-pose-end">'+endImg+'</span></div><div class="ph ex-morph-b" aria-label="وضع النهاية والبداية"><span class="ex-pose ex-pose-start">'+startImg+'</span><span class="ex-pose ex-pose-end">'+endImg+'</span></div></div>'
+        : '<div class="ex-poses" aria-label="صور التمرين: البداية والنهاية"><div class="ph" aria-label="وضع البداية">'+image+'</div><div class="ph" aria-label="وضع النهاية">'+image+'</div></div>';
+      return '<div class="excard"><div class="ex-media">'+poses+videoAction+'</div><div class="ex-info"><div style="font-weight:600">'+esc(e.name && (e.name.ar || e.name) || '')+'</div><div class="muted">'+esc((e.note && (e.note.ar || e.note)) || '')+'</div><div class="stats"><div><b>'+esc(e.sets||'')+'</b>مجموعات</div><div><b>'+esc(e.reps||'')+'</b>عدة</div><div><b>'+esc(e.rest||'')+' ث</b>راحة</div></div></div><div class="tage">'+(i+1)+'</div></div>';
+    }).join('') : '<div class="card"><div class="muted">مفيش تمارين في اليوم ده لسه.</div></div>'}
     ${d0.rest?'':`<button class="cta" id="startw">ابدأ تمرين اليوم <span class="ico">${IC.train}</span></button>`}
   </div>`;
 }
