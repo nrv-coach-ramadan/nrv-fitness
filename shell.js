@@ -1660,19 +1660,20 @@ function buildTag(){ return `<div class="muted" style="font-size:10px;text-align
 function screenAcc(){
   const sub = D.sub;
   const end = sub && sub.reviewed_at ? new Date(new Date(sub.reviewed_at).getTime() + (sub.duration_days||30)*864e5) : null;
-  return `<div class="body">
-    <div class="card"><div class="row">
-      <div style="width:74px;height:74px;border-radius:50%;background:#1a2740;border:2px solid var(--orange);display:grid;place-items:center;flex:none;font-size:28px">👤</div>
-      <div style="flex:1"><div style="font-size:17px;font-weight:600">${esc((D.me || {}).display_name || '')}</div>
-        <div style="color:var(--gold);font-size:13px;margin-top:2px">${sub && sub.status==='active' ? '👑 ' + esc(sub.plan_name||'مشترك') : (sub && sub.status==='pending_review' ? '⏳ ' + esc(sub.plan_name||'') + ' قيد مراجعة الكابتن' : 'مفيش اشتراك نشط')}</div>
-        ${end?`<div class="muted" style="margin-top:2px">تجديد الاشتراك: ${end.getFullYear()} / ${String(end.getMonth()+1).padStart(2,'0')} / ${String(end.getDate()).padStart(2,'0')}</div>`:''}
-      </div></div></div>
-    <div class="card tight" style="padding:4px 6px">
+  return `<div class="body ac-ui">
+    <div class="card ac-profile"><div class="row ac-profile-row">
+      <div class="ac-avatar">👤</div>
+      <div class="ac-identity"><div class="ac-name">${esc((D.me || {}).display_name || '')}</div>
+        <div class="ac-status">${sub && sub.status==='active' ? '👑 ' + esc(sub.plan_name||'مشترك') : (sub && sub.status==='pending_review' ? '⏳ ' + esc(sub.plan_name||'') + ' قيد مراجعة الكابتن' : 'مفيش اشتراك نشط')}</div>
+        ${end?`<div class="ac-renew">تجديد الاشتراك: ${end.getFullYear()} / ${String(end.getMonth()+1).padStart(2,'0')} / ${String(end.getDate()).padStart(2,'0')}</div>`:''}
+      </div><span class="ac-profile-mark">NRV MEMBER</span></div></div>
+    <div class="ac-section"><div class="ac-section-title">إعدادات الحساب</div>
+    <div class="card tight ac-menu" style="padding:4px 6px">
       ${[['تعديل البيانات الشخصية',IC.acc],['تغيير كلمة السر','🔒'],['الإشعارات','🔔'],['اللغة / Language','🌐'],['التواصل مع الكابتن','💬'],['مصادر الصور','🖼️'],['سياسة الاستخدام','🛡️'],['تسجيل الخروج','⏏️']]
-        .map(r=>`<div class="between" style="padding:13px 10px;border-bottom:1px solid var(--line)" ${r[0]==='تسجيل الخروج'?'id="logout"':''} ${r[0]==='اللغة / Language'?'data-lang="1"':''} ${r[0]==='مصادر الصور'?'data-credits="1" style="cursor:pointer"':''}>
-          <span>${r[0]}</span><span style="color:var(--orange)">${r[1]}</span></div>`).join('')}
-    </div>
-    <a class="cta" href="#/packs" style="text-decoration:none">تجديد الاشتراك <span class="ico">🔄</span></a>
+        .map(r=>`<div class="between ac-item" style="padding:13px 10px;border-bottom:1px solid var(--line)" ${r[0]==='تسجيل الخروج'?'id="logout"':''} ${r[0]==='اللغة / Language'?'data-lang="1"':''} ${r[0]==='مصادر الصور'?'data-credits="1" style="cursor:pointer"':''}>
+          <span class="ac-item-label">${r[0]}</span><span class="ac-item-icon">${r[1]}</span></div>`).join('')}
+    </div></div>
+    <a class="cta ac-renew-btn" href="#/packs" style="text-decoration:none">تجديد الاشتراك <span class="ico">🔄</span></a>
   </div>`;
 }
 

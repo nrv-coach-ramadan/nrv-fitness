@@ -424,3 +424,37 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
  .fd-ui .mgrid{gap:8px}
  .fd-ui .meal{padding:11px 9px}
 }
+
+
+/* ==========================================================================
+   NRV identity phase 1 — client account screen
+   Scoped visual layer only; legacy account links and action IDs are preserved.
+   ========================================================================== */
+.ac-ui{gap:15px}
+.ac-ui .ac-profile{position:relative;overflow:hidden;padding:18px 15px;border-radius:20px;background:radial-gradient(ellipse at 8% 0%,rgba(255,138,31,.15),transparent 48%),linear-gradient(145deg,#172844,#0a1425 78%);border:1px solid rgba(255,138,31,.24);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.ac-ui .ac-profile:after{content:"";position:absolute;inset:auto -22px -48px auto;width:145px;height:145px;border:1px solid rgba(255,138,31,.10);border-radius:50%;box-shadow:0 0 0 16px rgba(255,138,31,.025),0 0 0 34px rgba(255,138,31,.018);pointer-events:none}
+.ac-ui .ac-profile-row{position:relative;z-index:1;align-items:center;gap:13px;min-width:0}
+.ac-ui .ac-avatar{width:66px;height:66px;border-radius:19px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#263b59,#101d31);border:1px solid rgba(255,138,31,.62);box-shadow:0 0 0 5px rgba(255,138,31,.08);font-size:27px}
+.ac-ui .ac-identity{flex:1;min-width:0}
+.ac-ui .ac-name{font-size:18px;font-weight:750;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.ac-ui .ac-status{display:inline-flex;align-items:center;max-width:100%;margin-top:5px;padding:5px 9px;border:1px solid rgba(255,138,31,.24);border-radius:9px;background:rgba(255,138,31,.09);color:var(--orange);font-size:11px;line-height:1.5}
+.ac-ui .ac-renew{margin-top:7px;color:var(--muted);font-size:10px;line-height:1.6}
+.ac-ui .ac-profile-mark{position:absolute;left:0;top:-5px;color:rgba(255,255,255,.24);font-size:8px;font-weight:800;letter-spacing:1.6px;direction:ltr;white-space:nowrap}
+.ac-ui .ac-section{display:flex;flex-direction:column;gap:8px}
+.ac-ui .ac-section-title{padding:0 3px;color:var(--ink-2);font-size:13px;font-weight:700}
+.ac-ui .ac-menu{overflow:hidden;padding:4px 7px!important;border-radius:17px;background:linear-gradient(150deg,#14213a,#0b1425);border-color:var(--line)}
+.ac-ui .ac-item{min-height:55px;gap:12px;padding:11px 9px!important;border-bottom:1px solid var(--line-soft)!important;transition:background .16s ease}
+.ac-ui .ac-item:last-child{border-bottom:0!important}
+.ac-ui .ac-item:active{background:rgba(255,138,31,.07)}
+.ac-ui .ac-item-label{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-size:12px;font-weight:600;line-height:1.6}
+.ac-ui .ac-item-icon{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:10px;background:rgba(255,138,31,.09);color:var(--orange)!important;font-size:16px}
+.ac-ui .ac-item-label:before{content:"";width:3px;height:17px;border-radius:4px;background:rgba(255,138,31,.0);transition:background .16s ease}
+.ac-ui .ac-item:active .ac-item-label:before{background:var(--orange)}
+.ac-ui .ac-renew-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 16px;border:1px solid rgba(255,138,31,.35);border-radius:14px;background:linear-gradient(110deg,#ff9a3c,#ff7417);color:#1d130b;font-size:13px;font-weight:800;box-shadow:0 8px 20px rgba(255,122,26,.16)}
+@media(max-width:380px){
+ .ac-ui .ac-profile{padding:16px 12px}
+ .ac-ui .ac-avatar{width:58px;height:58px;border-radius:16px}
+ .ac-ui .ac-name{font-size:16px}
+ .ac-ui .ac-item{min-height:52px}
+ .ac-ui .ac-item-label{font-size:11px}
+}
