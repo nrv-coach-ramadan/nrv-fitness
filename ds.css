@@ -267,3 +267,267 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
 .bell i{background:var(--int)!important;color:var(--int-ink)!important;box-shadow:none!important}
 .accb{background:rgba(255,255,255,.05)!important;color:var(--ink)!important;border:1px solid var(--line-2)!important;box-shadow:none!important}
 .brand b,.ctop .cb b{background:none!important;-webkit-text-fill-color:var(--gold)!important;color:var(--gold)!important}
+
+
+/* ==========================================================================
+   NRV identity phase 1 — exercise screens
+   Scoped to exercise routes; keeps legacy controls and data hooks intact.
+   ========================================================================== */
+.ex-ui{gap:14px}
+.ex-ui .ex-ui-heading{padding:10px 2px 2px}
+.ex-ui .ex-ui-heading>span{display:block;color:var(--orange);font-size:9px;font-weight:700;letter-spacing:2.1px;direction:ltr;text-align:right}
+.ex-ui .ex-ui-heading h2{margin:5px 0 3px;color:var(--ink);font-size:23px;line-height:1.3;font-weight:700}
+.ex-ui .ex-ui-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.ex-ui .lcentry{min-height:66px;padding:12px 14px;border-radius:16px;text-decoration:none}
+.ex-ui .lcentry>span:first-child{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(255,138,31,.12);color:var(--orange)}
+.ex-ui .dchips{gap:9px;padding:5px 2px 10px}
+.ex-ui .dchip{min-width:88px;min-height:60px;border-radius:15px;background:linear-gradient(160deg,#14213a,#0b1425);border-color:var(--line)}
+.ex-ui .dchip b{font-size:13px}
+.ex-ui .dchip.on{background:rgba(255,138,31,.12);border-color:var(--orange);box-shadow:inset 0 0 0 1px rgba(255,138,31,.12)}
+.ex-ui .dtitle{border-inline-start:3px solid var(--orange);border-radius:14px}
+.ex-ui-train .excard{display:grid;grid-template-columns:92px minmax(0,1fr) 26px;align-items:center;gap:12px;padding:11px;border-radius:17px;background:linear-gradient(145deg,#14213a,#0b1425);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.ex-ui-train .excard .ph{width:92px;height:82px;border-radius:13px;background:#091321;border:1px solid var(--line);overflow:hidden}
+.ex-ui-train .excard>div:nth-child(2)>div:first-child{font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+.ex-ui-train .excard .muted{font-size:11px;line-height:1.5;margin-top:3px}
+.ex-ui-train .excard .stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ex-ui-train .excard .stats div{padding:4px 7px;border-radius:8px;background:rgba(255,255,255,.035);font-size:9px}
+.ex-ui-train .excard .stats b{font-size:11px;color:var(--orange)}
+.ex-ui-train .tage{width:25px;height:25px;font-weight:700;box-shadow:0 0 0 4px rgba(255,138,31,.10)}
+.ex-ui .cta{border-radius:14px;min-height:52px}
+.ex-ui-library .card.tight:has(#lq){padding:10px;background:rgba(13,23,40,.92)}
+.ex-ui-library #lq{min-height:46px;border-radius:13px;padding-inline:14px}
+.ex-ui .gchips{gap:9px;padding:4px 1px 9px}
+.ex-ui .gchip{min-width:76px;min-height:86px;border-radius:15px;background:linear-gradient(155deg,#14213a,#0b1425);border-color:var(--line);font-size:11px}
+.ex-ui .gchip img{width:42px;height:42px}
+.ex-ui .gchip.on{background:rgba(255,138,31,.12);border-color:var(--orange);box-shadow:inset 0 0 0 1px rgba(255,138,31,.12)}
+.ex-ui .gchip.on span{color:var(--orange);font-weight:700}
+.ex-ui .lbtog{padding:4px;border:1px solid var(--line);border-radius:14px;background:#091321;gap:5px}
+.ex-ui .lbtog button{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted)}
+.ex-ui .lbtog button.on{background:linear-gradient(135deg,#ff9a3c,#ff7417);color:#1c1209;box-shadow:0 5px 14px rgba(255,122,26,.2)}
+.ex-ui .libgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:2px}
+.ex-ui .libcard{min-width:0;padding:9px;border-radius:16px;background:linear-gradient(155deg,#15233c,#0a1425);border-color:var(--line);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.ex-ui .libcard:active{transform:scale(.98)}
+.ex-ui .libcard .libph{aspect-ratio:1/1;border-radius:12px;background:radial-gradient(circle at 50% 18%,#243956,#091321);border:1px solid rgba(255,255,255,.06)}
+.ex-ui .libcard b{font-size:12px;line-height:1.5;margin-top:4px;min-height:36px}
+.ex-ui .libcard small{font-size:9px;overflow-wrap:anywhere}
+.ex-ui .libcard .libmeta{justify-content:space-between}
+.ex-ui .libcard .nopic{font-size:9px;color:var(--muted)}
+.ex-ui-detail .exhero,.ex-ui-detail .exhero2{margin:0 0 12px;border-radius:18px;border:1px solid var(--line-2);background:radial-gradient(circle at 50% 15%,#203653,#0a1425);overflow:hidden}
+.ex-ui-detail .exhero{min-height:210px;aspect-ratio:16/11;padding:10px}
+.ex-ui-detail .exhero img:first-child,.ex-ui-detail .exhero>span{min-height:190px;object-fit:contain}
+.ex-ui-detail .exhero .exmap{width:70px;height:70px}
+.ex-ui-detail .exhero2{gap:9px;background:transparent;border:0}
+.ex-ui-detail .exhero2 figure{border-radius:15px;border:1px solid var(--line);background:#0c1728;overflow:hidden}
+.ex-ui-detail .exhero2 img{aspect-ratio:1/1;object-fit:contain;background:#0c1728}
+.ex-ui-detail .exhero2 figcaption{font-size:11px;font-weight:700;color:var(--orange);padding:8px}
+.ex-ui-detail>.card{padding:16px;border-radius:17px;background:linear-gradient(150deg,#14213a,#0b1425);border-color:var(--line)}
+.ex-ui-detail .exnm{font-size:22px;font-weight:750;line-height:1.4}
+.ex-ui-detail .exen{font-size:11px;letter-spacing:.2px}
+.ex-ui-detail .exstats{gap:7px}
+.ex-ui-detail .exstats>div{padding:9px 4px;border:1px solid var(--line-soft);border-radius:11px;background:rgba(255,255,255,.025)}
+.ex-ui-detail .exstats b{color:var(--orange);font-size:13px}
+.ex-ui-detail .steps{padding-inline-start:0;list-style:none;counter-reset:ex-step}
+.ex-ui-detail .steps li{position:relative;counter-increment:ex-step;padding:9px 42px 9px 10px;margin:0;border-bottom:1px solid var(--line-soft);line-height:1.7}
+.ex-ui-detail .steps li:last-child{border-bottom:0}
+.ex-ui-detail .steps li::before{content:counter(ex-step);position:absolute;right:0;top:8px;width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:rgba(255,138,31,.13);color:var(--orange);font-size:11px;font-weight:700}
+.ex-ui-detail .mus{padding:9px;border-radius:13px;background:rgba(255,255,255,.025)}
+.ex-ui-detail .altchip{border-color:rgba(255,138,31,.28);background:rgba(255,138,31,.07);color:var(--orange);padding:8px 12px}
+.ex-ui-detail .attrib{padding:10px 2px;color:var(--muted)}
+.ex-ui-coach-library .libgrid{margin-top:4px}
+@media(max-width:380px){
+ .ex-ui-train .excard{grid-template-columns:78px minmax(0,1fr) 24px;gap:9px;padding:9px}
+ .ex-ui-train .excard .ph{width:78px;height:74px}
+ .ex-ui .libgrid{gap:8px}
+ .ex-ui .libcard{padding:7px}
+ .ex-ui .libcard b{font-size:11px}
+}
+
+
+/* ==========================================================================
+   NRV identity phase 1 — progress screen
+   Visual-only wrapper; existing chart, InBody and measurement controls remain.
+   ========================================================================== */
+.pr-ui{gap:14px}
+.pr-ui .pr-heading{padding:10px 2px 3px}
+.pr-ui .pr-heading>span{display:block;color:var(--int);font-size:9px;font-weight:700;letter-spacing:2px;direction:ltr;text-align:right}
+.pr-ui .pr-heading h2{margin:5px 0 3px;color:var(--ink);font-size:23px;line-height:1.3;font-weight:700}
+.pr-ui .pr-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.pr-ui>.card{border-radius:18px;background:linear-gradient(150deg,#14213a,#0b1425);border-color:var(--line);padding:16px}
+.pr-ui .ring{filter:none}
+.pr-ui .stat{min-width:0}
+.pr-ui .stat b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pr-ui .stat span{font-size:10px;color:var(--muted)}
+.pr-ui .h2{font-size:15px;color:var(--ink);font-weight:700}
+.pr-ui .pill{border-radius:11px;border-color:var(--line-2);background:rgba(255,255,255,.035);color:var(--ink-2)}
+.pr-ui .empty{color:var(--muted);line-height:1.8}
+.pr-ui .badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pr-ui .badge{min-width:0;padding:13px 8px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);text-align:center}
+.pr-ui .badge .b{font-size:24px;margin-bottom:6px}
+.pr-ui .badge b{display:block;color:var(--ink);font-size:12px}
+.pr-ui .badge span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.pr-ui .measrow{gap:8px}
+.pr-ui .measrow>div{border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.025);padding:10px 6px}
+.pr-ui .measrow b{color:var(--int);font-size:16px;font-variant-numeric:tabular-nums}
+.pr-ui .measrow span{font-size:10px;color:var(--muted)}
+.pr-ui input.srch,.pr-ui .mf input{border-radius:12px;background:var(--n-850);border-color:var(--line-2)}
+@media(max-width:380px){.pr-ui .badges{gap:7px}.pr-ui>.card{padding:13px}}
+
+
+/* ==========================================================================
+   NRV identity phase 1 — client nutrition screen
+   Scoped visual layer; all legacy nutrition actions and data hooks retained.
+   ========================================================================== */
+.fd-ui{gap:14px}
+.fd-ui .fd-heading{padding:10px 2px 3px}
+.fd-ui .fd-heading>span{display:block;color:var(--orange);font-size:9px;font-weight:700;letter-spacing:2px;direction:ltr;text-align:right}
+.fd-ui .fd-heading h2{margin:5px 0 3px;color:var(--ink);font-size:23px;line-height:1.3;font-weight:700}
+.fd-ui .fd-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.fd-ui>.card{padding:15px;border-radius:18px;background:linear-gradient(150deg,#14213a,#0b1425);border-color:var(--line)}
+.fd-ui .h2{font-size:15px;font-weight:700;color:var(--ink)}
+.fd-ui .srch{border-radius:12px;background:#091321;border-color:var(--line-2);min-height:44px}
+.fd-ui .cta,.fd-ui .okb,.fd-ui .nob{border-radius:12px;min-height:43px}
+.fd-ui .pill{border-radius:10px;border-color:var(--line-2);background:rgba(255,255,255,.035);color:var(--ink-2)}
+.fd-ui .foodtop{display:flex;align-items:center;justify-content:space-around;gap:12px;padding:8px 2px}
+.fd-ui .kring{width:142px;height:142px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--orange) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative}
+.fd-ui .kring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0d192c;border:1px solid var(--line)}
+.fd-ui .kring>div{position:relative;z-index:1;text-align:center}
+.fd-ui .kring b{display:block;color:var(--ink);font-size:25px;line-height:1.25;font-variant-numeric:tabular-nums}
+.fd-ui .krem{display:flex;flex-direction:column;gap:4px;text-align:center;min-width:90px}
+.fd-ui .krem b{font-size:27px;line-height:1.2;color:var(--orange);font-variant-numeric:tabular-nums}
+.fd-ui .krem span{font-size:11px}
+.fd-ui .mrow{gap:8px;padding:10px 0;border-bottom:1px solid var(--line-soft);align-items:center;flex-wrap:wrap}
+.fd-ui .mrow:last-child{border-bottom:0}
+.fd-ui .mrow>b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fd-ui .mc{min-width:0;padding:11px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.fd-ui .mnum{font-size:12px;color:var(--ink-2);margin:7px 0}
+.fd-ui .mnum b{color:var(--ink);font-size:16px}
+.fd-ui .mbar{height:7px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden}
+.fd-ui .mbar i{height:100%;display:block;border-radius:20px}
+.fd-ui .bar{height:6px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden}
+.fd-ui .bar i{display:block;height:100%;border-radius:20px}
+.fd-ui .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fd-ui .meal{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:13px 11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,#14213a,#0b1425);color:var(--ink);text-align:right}
+.fd-ui .meal.on{border-color:rgba(255,138,31,.65);background:linear-gradient(155deg,rgba(255,138,31,.13),#0b1425);box-shadow:inset 0 0 0 1px rgba(255,138,31,.12)}
+.fd-ui .meal .mtag{font-size:12px;font-weight:700;color:var(--orange)}
+.fd-ui .meal>b{font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.fd-ui .meal .mt{font-size:11px;color:var(--muted)}
+.fd-ui .meal .mi{font-size:10px;color:var(--ink-2);line-height:1.7}
+.fd-ui .exrow{border-bottom:1px solid var(--line-soft);padding:9px 0}
+.fd-ui .fmsg{border-radius:11px}
+.fd-ui .empty{color:var(--muted);line-height:1.8}
+.fd-ui textarea.srch{min-height:88px;padding:12px;line-height:1.7}
+.fd-ui .rvbtns{gap:8px}
+@media(max-width:380px){
+ .fd-ui .foodtop{gap:7px}
+ .fd-ui .kring{width:126px;height:126px}
+ .fd-ui .krem b{font-size:23px}
+ .fd-ui .mgrid{gap:8px}
+ .fd-ui .meal{padding:11px 9px}
+}
+
+
+/* ==========================================================================
+   NRV identity phase 1 — client account screen
+   Scoped visual layer only; legacy account links and action IDs are preserved.
+   ========================================================================== */
+.ac-ui{gap:15px}
+.ac-ui .ac-profile{position:relative;overflow:hidden;padding:18px 15px;border-radius:20px;background:radial-gradient(ellipse at 8% 0%,rgba(255,138,31,.15),transparent 48%),linear-gradient(145deg,#172844,#0a1425 78%);border:1px solid rgba(255,138,31,.24);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.ac-ui .ac-profile:after{content:"";position:absolute;inset:auto -22px -48px auto;width:145px;height:145px;border:1px solid rgba(255,138,31,.10);border-radius:50%;box-shadow:0 0 0 16px rgba(255,138,31,.025),0 0 0 34px rgba(255,138,31,.018);pointer-events:none}
+.ac-ui .ac-profile-row{position:relative;z-index:1;align-items:center;gap:13px;min-width:0}
+.ac-ui .ac-avatar{width:66px;height:66px;border-radius:19px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#263b59,#101d31);border:1px solid rgba(255,138,31,.62);box-shadow:0 0 0 5px rgba(255,138,31,.08);font-size:27px}
+.ac-ui .ac-identity{flex:1;min-width:0}
+.ac-ui .ac-name{font-size:18px;font-weight:750;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.ac-ui .ac-status{display:inline-flex;align-items:center;max-width:100%;margin-top:5px;padding:5px 9px;border:1px solid rgba(255,138,31,.24);border-radius:9px;background:rgba(255,138,31,.09);color:var(--orange);font-size:11px;line-height:1.5}
+.ac-ui .ac-renew{margin-top:7px;color:var(--muted);font-size:10px;line-height:1.6}
+.ac-ui .ac-profile-mark{position:absolute;left:0;top:-5px;color:rgba(255,255,255,.24);font-size:8px;font-weight:800;letter-spacing:1.6px;direction:ltr;white-space:nowrap}
+.ac-ui .ac-section{display:flex;flex-direction:column;gap:8px}
+.ac-ui .ac-section-title{padding:0 3px;color:var(--ink-2);font-size:13px;font-weight:700}
+.ac-ui .ac-menu{overflow:hidden;padding:4px 7px!important;border-radius:17px;background:linear-gradient(150deg,#14213a,#0b1425);border-color:var(--line)}
+.ac-ui .ac-item{min-height:55px;gap:12px;padding:11px 9px!important;border-bottom:1px solid var(--line-soft)!important;transition:background .16s ease}
+.ac-ui .ac-item:last-child{border-bottom:0!important}
+.ac-ui .ac-item:active{background:rgba(255,138,31,.07)}
+.ac-ui .ac-item-label{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-size:12px;font-weight:600;line-height:1.6}
+.ac-ui .ac-item-icon{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:10px;background:rgba(255,138,31,.09);color:var(--orange)!important;font-size:16px}
+.ac-ui .ac-item-label:before{content:"";width:3px;height:17px;border-radius:4px;background:rgba(255,138,31,.0);transition:background .16s ease}
+.ac-ui .ac-item:active .ac-item-label:before{background:var(--orange)}
+.ac-ui .ac-renew-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 16px;border:1px solid rgba(255,138,31,.35);border-radius:14px;background:linear-gradient(110deg,#ff9a3c,#ff7417);color:#1d130b;font-size:13px;font-weight:800;box-shadow:0 8px 20px rgba(255,122,26,.16)}
+@media(max-width:380px){
+ .ac-ui .ac-profile{padding:16px 12px}
+ .ac-ui .ac-avatar{width:58px;height:58px;border-radius:16px}
+ .ac-ui .ac-name{font-size:16px}
+ .ac-ui .ac-item{min-height:52px}
+ .ac-ui .ac-item-label{font-size:11px}
+}
+
+
+/* ==========================================================================
+   NRV identity phase 1 — coach screens (home, clients, daily report, account)
+   Scoped visual layer only; existing action hooks, links and data remain intact.
+   ========================================================================== */
+.cc-ui{gap:14px}
+.cc-ui .cc-screenhead{display:flex;flex-direction:column;gap:4px;padding:3px 3px 2px}
+.cc-ui .cc-eyebrow{font-size:9px;font-weight:850;letter-spacing:2px;color:var(--orange);direction:ltr;text-align:right}
+.cc-ui .cc-title{font-size:21px;font-weight:850;line-height:1.35;color:var(--ink)}
+.cc-ui .cc-subtitle{font-size:11px;line-height:1.7;color:var(--muted)}
+.cc-ui .card{border-radius:17px;border-color:var(--line);background:linear-gradient(150deg,#14213a,#0b1425);box-shadow:0 8px 22px rgba(0,0,0,.12)!important}
+.cc-ui .cstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cc-ui .cstats>*{min-width:0;border:1px solid var(--line)!important;border-radius:15px!important;background:linear-gradient(150deg,#172844,#0b1425)!important;padding:12px 10px!important}
+.cc-ui .lcentry{min-height:72px;display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#14213a,#0b1425)}
+.cc-ui .lcentry .ar{flex:1;min-width:0}
+.cc-ui .lcentry .ar>div:first-child{font-size:13px;color:var(--ink)}
+.cc-ui .lcentry .muted{line-height:1.65}
+.cc-ui .h2{font-size:13px;font-weight:800;color:var(--ink);line-height:1.6}
+.cc-ui .cleg{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:7px 0}
+.cc-ui .crow{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line-soft)}
+.cc-ui .crow:last-child{border-bottom:0}
+.cc-ui .cav2{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:13px;background:rgba(255,138,31,.10);border:1px solid rgba(255,138,31,.22);color:var(--orange);font-weight:800}
+.cc-ui .cnm{font-size:12px;font-weight:750;color:var(--ink);line-height:1.7}
+.cc-ui .arow{display:flex;align-items:flex-start;gap:9px;padding:10px 2px;border-bottom:1px solid var(--line-soft);font-size:12px;line-height:1.7}
+.cc-ui .arow:last-child{border-bottom:0}
+.cc-ui .adot{width:7px;height:7px;margin-top:7px;border-radius:50%;background:var(--orange);flex:none;box-shadow:0 0 0 4px rgba(255,138,31,.09)}
+.cc-ui .clirow{display:flex;align-items:center;gap:9px;min-height:70px;padding:10px 9px;margin:7px 0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#14213a,#0b1425);text-decoration:none}
+.cc-ui .clirow:active{border-color:rgba(255,138,31,.5);background:rgba(255,138,31,.07)}
+.cc-ui .clirow>div:nth-child(2){flex:1;min-width:0}
+.cc-ui .clirow .muted{font-size:10px;line-height:1.6}
+.cc-ui .sbadge{font-size:9px;padding:4px 7px}
+.cc-ui #cq{min-height:46px;border-radius:12px;border-color:var(--line-2);background:#0b1424}
+.cc-ui.cc-account .card:nth-child(2){position:relative;overflow:hidden;padding:18px 14px;background:radial-gradient(ellipse at 8% 0%,rgba(255,138,31,.15),transparent 50%),linear-gradient(145deg,#172844,#0a1425 78%);border-color:rgba(255,138,31,.25)}
+.cc-ui.cc-account .card:nth-child(2) .row{align-items:center;gap:13px}
+.cc-ui.cc-account .card:nth-child(2) .cav2{width:62px!important;height:62px!important;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#263b59,#101d31);border:1px solid rgba(255,138,31,.65);box-shadow:0 0 0 5px rgba(255,138,31,.08);font-size:24px!important;color:var(--orange)}
+.cc-ui.cc-account .card:nth-child(2) .row>div:nth-child(2)>div:first-child{font-size:18px!important;font-weight:800!important;color:var(--ink)}
+.cc-ui.cc-account .card:last-child{padding:4px 7px;border-color:var(--line)}
+.cc-ui.cc-account #logout{min-height:48px;cursor:pointer}
+.cc-ui.cc-account #logout>span:first-child{font-size:12px;font-weight:700;color:var(--ink-2)}
+@media(max-width:380px){
+ .cc-ui .cc-title{font-size:19px}
+ .cc-ui .cstats{gap:7px}
+ .cc-ui .cstats>*{padding:10px 8px!important}
+ .cc-ui .clirow{gap:7px;padding:9px 7px}
+ .cc-ui .sbadge{font-size:8px;padding:3px 5px}
+}
+
+
+/* ---------- account security: tokens only, flat surfaces ---------- */
+.sec-body{gap:var(--s-3)}
+.sec-card{background:var(--n-800);border:1px solid var(--line);box-shadow:none}
+.sec-card .h2{margin-bottom:var(--s-2)}
+.sec-label{display:flex;flex-direction:column;gap:var(--s-2);margin-top:var(--s-4);color:var(--ink-2);font-size:var(--fs-12)}
+.sec-label input{width:100%;min-height:var(--ctl-lg);padding:0 var(--s-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--n-850);color:var(--ink);font:inherit;direction:ltr;text-align:left;outline:none}
+.sec-label input:focus{border-color:var(--int)}
+.sec-rules{display:flex;flex-direction:column;gap:var(--s-2);margin-top:var(--s-3);padding:var(--s-3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--n-850);font-size:var(--fs-11)}
+.sec-rule{display:flex;align-items:center;gap:var(--s-2);color:var(--muted)}
+.sec-rule span{width:18px;text-align:center;color:var(--muted)}
+.sec-rule.is-ok,.sec-rule.is-ok span{color:var(--ok)}
+.sec-feedback{margin-top:var(--s-3);padding:var(--s-3);border:1px solid var(--line-2);border-radius:var(--r-md);font-size:var(--fs-12);color:var(--ink-2)}
+.sec-feedback.is-error{color:var(--bad);border-color:var(--bad-line);background:var(--bad-soft)}
+.sec-feedback.is-ok{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft)}
+.sec-back{display:block;margin:var(--s-3) auto;color:var(--int)}
+.sec-session{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) 0;border-bottom:1px solid var(--line)}
+.sec-device{width:40px;height:40px;display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink-2)}
+.sec-session-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:var(--s-1)}
+.sec-session-info .muted{font-size:var(--fs-11);overflow-wrap:anywhere}
+.sec-active{color:var(--ok);font-size:var(--fs-11)}
+.sec-current-tag{padding:var(--s-1) var(--s-2);border:1px solid var(--ok-line);border-radius:var(--r-sm);color:var(--ok);font-size:var(--fs-10);white-space:nowrap}
+.sec-empty{padding:var(--s-4) 0;color:var(--muted);font-size:var(--fs-12)}
+.sec-global{margin-top:var(--s-4);border:1px solid var(--bad-line);background:var(--bad-soft);color:var(--bad);box-shadow:none}
+.sec-done{display:grid;place-items:center;width:52px;height:52px;margin:var(--s-3) auto;border:1px solid var(--ok-line);border-radius:50%;color:var(--ok);font-size:var(--fs-24)}

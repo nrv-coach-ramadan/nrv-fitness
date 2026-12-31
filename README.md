@@ -30,11 +30,9 @@ fonts/               Cairo (Arabic) + IBM Plex Sans (numbers/latin)
 `functions/_worker.js` is the Cloudflare Pages worker: it serves the app and the
 server-side routes (`/api/inbody` and the coach-only endpoints).
 
-## Not loaded by index.html
+## Design system
 
-`design.css`, `ds.css`, `tokens.css`, `theme.css`, `icons.js` and `polish.js` are
-an **unpublished design branch**. They are kept here for reference; the running
-app does not reference them.
+`index.html` loads the design layers in this order: `fonts/fonts.css`, `tokens.css`, `style.css`, `design.css`, and `ds.css`. `tokens.css` is the shared source for colour, spacing, type, radius and motion tokens; `style.css` retains the app's base and legacy layout; `design.css` supplies the visual layer; and `ds.css` normalises shared components and legacy class names. `theme.css`, `icons.js`, and `polish.js` remain in the repository but are not loaded by the app.
 
 ## How it is wired
 
@@ -50,7 +48,7 @@ app does not reference them.
 
 - Arabic is the source language. `i18n.js` maps the visible Arabic strings to
   English by exact match; anything not in the map stays Arabic.
-- Colours and spacing live in `style.css` and are driven by CSS variables.
-  Orange means action, gold means identity.
+- Shared colour, spacing, type, radius and motion tokens live in `tokens.css`; legacy layout remains in `style.css`.
+- Orange means action, gold means identity.
 - Client-only content (coach notes, mistakes, breathing cues) is served from a
   role-checked server route, never from a public file.
