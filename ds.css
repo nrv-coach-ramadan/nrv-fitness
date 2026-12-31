@@ -591,7 +591,8 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
   width:100%;min-width:0;grid-column:1;
 }
-.ex-ui-train .excard .ex-poses .ph{
+.ex-ui-train .excard .ex-poses>.ph{
+  grid-column:auto!important;grid-row:auto!important;
   width:100%;min-width:0;height:clamp(112px,32vw,150px);box-sizing:border-box;
 }
 .ex-ui-train .excard .ex-poses .ph img{width:100%;height:100%}
