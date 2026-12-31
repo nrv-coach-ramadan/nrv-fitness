@@ -606,7 +606,22 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
   position:absolute;top:16px;inset-inline-end:16px;z-index:2;
 }
 
-/* ---------- bottom navigation: preserve iOS safe-area and label height ---------- */
+
+/* ---------- optional, tap-to-load exercise video ---------- */
+.ex-ui-train .ex-video{grid-column:1;width:100%;min-width:0}
+.ex-ui-train .ex-video-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;min-height:42px;padding:9px 13px;box-sizing:border-box;
+  border:1px solid rgba(255,138,31,.38);border-radius:12px;
+  background:rgba(255,138,31,.09);color:var(--ink);
+  font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+.ex-ui-train .ex-video-btn:first-letter{color:var(--orange)}
+.ex-ui-train .ex-video video{
+  display:block;width:100%;max-height:240px;border-radius:12px;
+  background:#05080f;object-fit:contain;
+}
+\n/* ---------- bottom navigation: preserve iOS safe-area and label height ---------- */
 .nav,.nav.nav-hv{
   box-sizing:border-box;height:auto!important;
   min-height:calc(64px + env(safe-area-inset-bottom,0px));
