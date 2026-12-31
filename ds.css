@@ -531,3 +531,52 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
 .sec-empty{padding:var(--s-4) 0;color:var(--muted);font-size:var(--fs-12)}
 .sec-global{margin-top:var(--s-4);border:1px solid var(--bad-line);background:var(--bad-soft);color:var(--bad);box-shadow:none}
 .sec-done{display:grid;place-items:center;width:52px;height:52px;margin:var(--s-3) auto;border:1px solid var(--ok-line);border-radius:50%;color:var(--ok);font-size:var(--fs-24)}
+
+
+/* ==========================================================================
+   NRV responsive sticky header — mobile collision + opaque surface fix
+   ========================================================================== */
+.top{
+  gap:12px;
+  min-width:0;
+  background:#05080f!important;
+  background-image:none!important;
+  opacity:1;
+}
+.top::before{display:none!important}
+.top .brand{flex:0 0 auto;min-width:max-content}
+.top .htitle{
+  flex:1 1 0;
+  min-width:0;
+  max-width:100%;
+  gap:8px;
+  justify-content:center;
+  overflow:hidden;
+}
+.top .htitle>div{
+  flex:1 1 auto;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+}
+.top .htitle>div>div:first-child{
+  display:block;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.top .htitle .ico{flex:0 0 auto;min-width:18px;justify-content:center}
+.top .bell{flex:0 0 auto;min-width:0}
+@media(max-width:380px){
+  .top{gap:9px;padding-inline:12px}
+  .top .htitle{gap:6px;font-size:15px}
+  .top .htitle .ico{font-size:17px}
+  .top .brand b{font-size:21px}
+  .top .brand span{font-size:7px;letter-spacing:2.8px}
+}
+@media(min-width:381px) and (max-width:420px){
+  .top{gap:10px;padding-inline:14px}
+  .top .htitle{font-size:16px}
+}
