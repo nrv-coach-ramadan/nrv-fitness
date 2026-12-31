@@ -371,3 +371,56 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
 .pr-ui .measrow span{font-size:10px;color:var(--muted)}
 .pr-ui input.srch,.pr-ui .mf input{border-radius:12px;background:var(--n-850);border-color:var(--line-2)}
 @media(max-width:380px){.pr-ui .badges{gap:7px}.pr-ui>.card{padding:13px}}
+
+
+/* ==========================================================================
+   NRV identity phase 1 — client nutrition screen
+   Scoped visual layer; all legacy nutrition actions and data hooks retained.
+   ========================================================================== */
+.fd-ui{gap:14px}
+.fd-ui .fd-heading{padding:10px 2px 3px}
+.fd-ui .fd-heading>span{display:block;color:var(--orange);font-size:9px;font-weight:700;letter-spacing:2px;direction:ltr;text-align:right}
+.fd-ui .fd-heading h2{margin:5px 0 3px;color:var(--ink);font-size:23px;line-height:1.3;font-weight:700}
+.fd-ui .fd-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.fd-ui>.card{padding:15px;border-radius:18px;background:linear-gradient(150deg,#14213a,#0b1425);border-color:var(--line)}
+.fd-ui .h2{font-size:15px;font-weight:700;color:var(--ink)}
+.fd-ui .srch{border-radius:12px;background:#091321;border-color:var(--line-2);min-height:44px}
+.fd-ui .cta,.fd-ui .okb,.fd-ui .nob{border-radius:12px;min-height:43px}
+.fd-ui .pill{border-radius:10px;border-color:var(--line-2);background:rgba(255,255,255,.035);color:var(--ink-2)}
+.fd-ui .foodtop{display:flex;align-items:center;justify-content:space-around;gap:12px;padding:8px 2px}
+.fd-ui .kring{width:142px;height:142px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--orange) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative}
+.fd-ui .kring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0d192c;border:1px solid var(--line)}
+.fd-ui .kring>div{position:relative;z-index:1;text-align:center}
+.fd-ui .kring b{display:block;color:var(--ink);font-size:25px;line-height:1.25;font-variant-numeric:tabular-nums}
+.fd-ui .krem{display:flex;flex-direction:column;gap:4px;text-align:center;min-width:90px}
+.fd-ui .krem b{font-size:27px;line-height:1.2;color:var(--orange);font-variant-numeric:tabular-nums}
+.fd-ui .krem span{font-size:11px}
+.fd-ui .mrow{gap:8px;padding:10px 0;border-bottom:1px solid var(--line-soft);align-items:center;flex-wrap:wrap}
+.fd-ui .mrow:last-child{border-bottom:0}
+.fd-ui .mrow>b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fd-ui .mc{min-width:0;padding:11px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.fd-ui .mnum{font-size:12px;color:var(--ink-2);margin:7px 0}
+.fd-ui .mnum b{color:var(--ink);font-size:16px}
+.fd-ui .mbar{height:7px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden}
+.fd-ui .mbar i{height:100%;display:block;border-radius:20px}
+.fd-ui .bar{height:6px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden}
+.fd-ui .bar i{display:block;height:100%;border-radius:20px}
+.fd-ui .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fd-ui .meal{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:13px 11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,#14213a,#0b1425);color:var(--ink);text-align:right}
+.fd-ui .meal.on{border-color:rgba(255,138,31,.65);background:linear-gradient(155deg,rgba(255,138,31,.13),#0b1425);box-shadow:inset 0 0 0 1px rgba(255,138,31,.12)}
+.fd-ui .meal .mtag{font-size:12px;font-weight:700;color:var(--orange)}
+.fd-ui .meal>b{font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.fd-ui .meal .mt{font-size:11px;color:var(--muted)}
+.fd-ui .meal .mi{font-size:10px;color:var(--ink-2);line-height:1.7}
+.fd-ui .exrow{border-bottom:1px solid var(--line-soft);padding:9px 0}
+.fd-ui .fmsg{border-radius:11px}
+.fd-ui .empty{color:var(--muted);line-height:1.8}
+.fd-ui textarea.srch{min-height:88px;padding:12px;line-height:1.7}
+.fd-ui .rvbtns{gap:8px}
+@media(max-width:380px){
+ .fd-ui .foodtop{gap:7px}
+ .fd-ui .kring{width:126px;height:126px}
+ .fd-ui .krem b{font-size:23px}
+ .fd-ui .mgrid{gap:8px}
+ .fd-ui .meal{padding:11px 9px}
+}

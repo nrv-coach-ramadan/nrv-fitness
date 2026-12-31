@@ -1613,7 +1613,7 @@ function screenFood(){
       </div>
     </div>
     ${Math.round(got.k) > tgt ? `<div class="card tight"><div style="color:#ff7b7b;font-weight:600">⚠️ تعديت هدف النهاردة بـ ${Math.round(got.k - tgt)} سعرة</div></div>` : ''}` : '';
-  return `<div class="body">
+  return `<div class="body fd-ui fd-ui-food">\n    <div class="fd-heading"><span>DAILY NUTRITION</span><h2>تغذيتك</h2><p>سجّل أكلك، تابع سعراتك، وخليك قريب من هدفك كل يوم.</p></div>
     ${flCard()}
     ${targetCard}
     ${meals.length ? `<div class="card tight"><div class="foodtop">
