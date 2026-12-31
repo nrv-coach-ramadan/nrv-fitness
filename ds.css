@@ -341,3 +341,33 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
  .ex-ui .libcard{padding:7px}
  .ex-ui .libcard b{font-size:11px}
 }
+
+
+/* ==========================================================================
+   NRV identity phase 1 — progress screen
+   Visual-only wrapper; existing chart, InBody and measurement controls remain.
+   ========================================================================== */
+.pr-ui{gap:14px}
+.pr-ui .pr-heading{padding:10px 2px 3px}
+.pr-ui .pr-heading>span{display:block;color:var(--int);font-size:9px;font-weight:700;letter-spacing:2px;direction:ltr;text-align:right}
+.pr-ui .pr-heading h2{margin:5px 0 3px;color:var(--ink);font-size:23px;line-height:1.3;font-weight:700}
+.pr-ui .pr-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.pr-ui>.card{border-radius:18px;background:linear-gradient(150deg,#14213a,#0b1425);border-color:var(--line);padding:16px}
+.pr-ui .ring{filter:none}
+.pr-ui .stat{min-width:0}
+.pr-ui .stat b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pr-ui .stat span{font-size:10px;color:var(--muted)}
+.pr-ui .h2{font-size:15px;color:var(--ink);font-weight:700}
+.pr-ui .pill{border-radius:11px;border-color:var(--line-2);background:rgba(255,255,255,.035);color:var(--ink-2)}
+.pr-ui .empty{color:var(--muted);line-height:1.8}
+.pr-ui .badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pr-ui .badge{min-width:0;padding:13px 8px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);text-align:center}
+.pr-ui .badge .b{font-size:24px;margin-bottom:6px}
+.pr-ui .badge b{display:block;color:var(--ink);font-size:12px}
+.pr-ui .badge span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.pr-ui .measrow{gap:8px}
+.pr-ui .measrow>div{border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.025);padding:10px 6px}
+.pr-ui .measrow b{color:var(--int);font-size:16px;font-variant-numeric:tabular-nums}
+.pr-ui .measrow span{font-size:10px;color:var(--muted)}
+.pr-ui input.srch,.pr-ui .mf input{border-radius:12px;background:var(--n-850);border-color:var(--line-2)}
+@media(max-width:380px){.pr-ui .badges{gap:7px}.pr-ui>.card{padding:13px}}

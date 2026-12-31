@@ -1455,7 +1455,7 @@ function screenProg(){
   const name = ((D.me || {}).display_name || '').split(' ')[0];
   const ring = s.adherence == null ? `<div class="ring" style="--p:0"><div class="in"><b>—</b><span>الالتزام</span><span>آخر أسبوعين</span></div></div>`
     : `<div class="ring" style="--p:${s.adherence}"><div class="in"><b>${s.adherence}%</b><span>الالتزام</span><span>آخر أسبوعين</span></div></div>`;
-  return `<div class="body">
+  return `<div class="body pr-ui pr-ui-progress">\n    <div class="pr-heading"><span>YOUR JOURNEY</span><h2>تقدمك</h2><p>تابع التزامك وتغيّر قياسات جسمك خطوة بخطوة.</p></div>
     <div class="card"><div class="row" style="align-items:center;gap:14px">${ring}
       <div style="flex:1">
         <div style="font-size:17px;font-weight:600">أحسنت يا ${esc(name || 'بطل')}!</div>
