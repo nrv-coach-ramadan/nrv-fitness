@@ -1370,8 +1370,8 @@ function screenGate(){
     <div class="card">
       ${isReg?`<label style="display:block;margin-bottom:10px"><span class="muted">الاسم بالكامل</span>
         <input id="g-n" value="${esc(gate.n)}" autocomplete="name" style="${inputStyle}"></label>`:''}
-      ${!isRecover?`<label style="display:block;margin-bottom:10px"><span class="muted">${isReg?'رقم الموبايل':'البريد الإلكتروني أو رقم الموبايل'}</span>
-        <input id="g-u" value="${esc(gate.u)}" inputmode="${isReg?'tel':'email'}" dir="ltr" autocomplete="${isReg?'tel':'username'}" placeholder="${isReg?'01XXXXXXXXX':'البريد أو رقم الموبايل'}" style="${inputStyle}"></label>`:''}
+      ${!isRecover?`<label style="display:block;margin-bottom:10px"><span class="muted">${isReg?'رقم الموبايل':'البريد الإلكتروني'}</span>
+        <input id="g-u" value="${esc(gate.u)}" inputmode="${isReg?'tel':'email'}" dir="ltr" autocomplete="${isReg?'tel':'username'}" placeholder="${isReg?'01XXXXXXXXX':'name@example.com (أو رقم الموبايل للحسابات القديمة)'}" style="${inputStyle}"></label>`:''}
       ${isReg||isRecover?`<label style="display:block;margin-bottom:10px"><span class="muted">البريد الإلكتروني <b style="color:var(--orange)">*</b></span>
         <input id="g-email" type="email" value="${esc(gate.email)}" dir="ltr" autocomplete="email" placeholder="name@example.com" style="${inputStyle}">
         <span class="muted" style="display:block;font-size:11px;margin-top:5px">${isReg?'مطلوب لاستعادة كلمة السر، استخدم بريدًا حقيقيًا تقدر تفتحه.':'هنبعت رابط الاستعادة على البريد ده.'}</span></label>`:''}
