@@ -1695,8 +1695,8 @@ function screenAcc(){
       </div><span class="ac-profile-mark">NRV MEMBER</span></div></div>
     <div class="ac-section"><div class="ac-section-title">إعدادات الحساب</div>
     <div class="card tight ac-menu" style="padding:4px 6px">
-      ${[['تعديل البيانات الشخصية',IC.acc,'profile'],['تغيير كلمة السر','🔒','password'],['الجلسات المفتوحة','📱','sessions'],['الإشعارات','🔔','notifications'],['التواصل مع الكابتن','💬','contact'],['مصادر الصور','🖼️','credits'],['سياسة الاستخدام','🛡️','policy'],['تسجيل الخروج','⏏️','logout']]
-        .map(r=>`<div class="between ac-item" role="button" tabindex="0" style="padding:13px 10px;border-bottom:1px solid var(--line);cursor:pointer" ${r[2]==='logout'?'id="logout"':''} ${r[2]==='password'?'data-sec-open="password"':''} ${r[2]==='sessions'?'data-sec-open="sessions"':''} ${['profile','notifications','contact','policy'].includes(r[2])?'data-account-open="'+r[2]+'"':''} ${r[2]==='credits'?'data-credits="1"':''}>
+      ${[['تعديل البيانات الشخصية',IC.acc,'profile'],['تغيير كلمة السر','🔒','password'],['الإشعارات','🔔','notifications'],['التواصل مع الكابتن','💬','contact'],['مصادر الصور','🖼️','credits'],['سياسة الاستخدام','🛡️','policy'],['تسجيل الخروج','⏏️','logout']]
+        .map(r=>`<div class="between ac-item" role="button" tabindex="0" style="padding:13px 10px;border-bottom:1px solid var(--line);cursor:pointer" ${r[2]==='logout'?'id="logout"':''} ${r[2]==='password'?'data-sec-open="password"':''} ${['profile','notifications','contact','policy'].includes(r[2])?'data-account-open="'+r[2]+'"':''} ${r[2]==='credits'?'data-credits="1"':''}>
           <span class="ac-item-label">${r[0]}</span><span class="ac-item-icon">${r[1]}</span></div>`).join('')}
     </div></div>
     <a class="cta ac-renew-btn" href="#/packs" style="text-decoration:none">تجديد الاشتراك <span class="ico">🔄</span></a>
@@ -3612,7 +3612,7 @@ function render(){ renderBase(); accMount(); }
 
 function bind(){
   bindSecurity();bindAccountPages();
-  document.querySelectorAll('[data-sec-open]').forEach(el=>el.onclick=()=>{location.hash=el.dataset.secOpen==='password'?'#/security-password':'#/security-sessions';});
+  document.querySelectorAll('[data-sec-open="password"]').forEach(el=>el.onclick=()=>{location.hash='#/security-password';});
   document.querySelectorAll('[data-account-open]').forEach(el=>el.onclick=()=>{location.hash='#/account-'+el.dataset.accountOpen;});
   const lg = document.querySelector('[data-lang]');
   if(lg) lg.onclick = () => langSheet();
