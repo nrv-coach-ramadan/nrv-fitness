@@ -587,6 +587,31 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
   position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
   width:100%;min-width:0;padding:9px;box-sizing:border-box;
 }
+.ex-ui-train .excard .ex-media{
+  grid-column:1;display:grid;grid-template-columns:minmax(0,1fr);
+  gap:8px;width:100%;min-width:0;
+}
+.ex-ui-train .excard .ex-media .ex-poses{grid-column:1}
+.ex-ui-train .excard .ex-media .ex-video{grid-column:1;width:100%;min-width:0}
+.ex-ui-train .excard .ex-poses>.ph.ex-morph-a,
+.ex-ui-train .excard .ex-poses>.ph.ex-morph-b{
+  position:relative;overflow:hidden;
+}
+.ex-ui-train .excard .ex-morph .ex-pose{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+}
+.ex-ui-train .excard .ex-morph .ex-pose img{
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+.ex-ui-train .excard .ex-morph-a .ex-pose-start{opacity:1;animation:nrvPoseOut 3.6s ease-in-out infinite}
+.ex-ui-train .excard .ex-morph-a .ex-pose-end{opacity:0;animation:nrvPoseIn 3.6s ease-in-out infinite}
+.ex-ui-train .excard .ex-morph-b .ex-pose-start{opacity:0;animation:nrvPoseIn 3.6s ease-in-out infinite}
+.ex-ui-train .excard .ex-morph-b .ex-pose-end{opacity:1;animation:nrvPoseOut 3.6s ease-in-out infinite}
+@keyframes nrvPoseOut{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@keyframes nrvPoseIn{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .ex-ui-train .excard .ex-morph .ex-pose{animation:none!important}
+}
 .ex-ui-train .excard .ex-poses{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
   width:100%;min-width:0;grid-column:1;
