@@ -104,3 +104,82 @@ async function me(){
   const r = await api('/rest/v1/profiles?select=id,display_name,role,username&id=eq.' + id);
   return (r.ok && r.j && r.j[0]) || null;
 }
+
+
+/* ---------- Google OAuth (manual Supabase REST flow) ---------- */
+const GOOGLE_VERIFIER_KEY = 'sb-tdckamtjtvwxvxbfjcqh-auth-token-code-verifier';
+function b64url(bytes){
+  let s=''; for(let i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+async function googleAuthorize(){
+  let extra='';
+  try{
+    const bytes=new Uint8Array(64); crypto.getRandomValues(bytes);
+    const verifier=b64url(bytes);
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
+    localStorage.setItem(GOOGLE_VERIFIER_KEY,verifier);
+    extra='&code_challenge='+encodeURIComponent(b64url(new Uint8Array(digest)))+'&code_challenge_method=s256';
+  }catch(e){
+    try{localStorage.removeItem(GOOGLE_VERIFIER_KEY);}catch(_){}
+  }
+  const redirect=location.origin+location.pathname;
+  location.href=SB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(redirect)+extra;
+}
+function authCleanUrl(){
+  try{history.replaceState(null,document.title,location.origin+location.pathname);}catch(e){}
+}
+async function authUser(token){
+  const r=await raw('/auth/v1/user',{token:token});
+  return r.ok && r.j && r.j.id ? r.j : null;
+}
+async function ensureGoogleProfile(user, token){
+  const id=user && user.id;
+  if(!id) return {ok:false,err:'تعذر قراءة حساب جوجل. جرّب تسجيل الدخول مرة تانية.'};
+  const headers={'Prefer':'return=representation'};
+  const read=await raw('/rest/v1/profiles?select=id,display_name,role,username&id=eq.'+encodeURIComponent(id),{token:token});
+  if(!read.ok) return {ok:false,err:'تم تسجيل الدخول، لكن تعذر التحقق من ملفك الشخصي. تواصل مع الكابتن.'};
+  if(Array.isArray(read.j)&&read.j.length) return {ok:true,profile:read.j[0]};
+  const meta=user.user_metadata||{};
+  const name=String(meta.full_name||meta.name||meta.display_name||'').trim().slice(0,80) || String(user.email||'').split('@')[0] || 'مستخدم جوجل';
+  const made=await raw('/rest/v1/profiles',{m:'POST',token:token,h:headers,b:{id:id,display_name:name}});
+  if(made.ok && Array.isArray(made.j) && made.j[0]) return {ok:true,profile:made.j[0]};
+  /* A concurrent first login may have inserted the row already. */
+  const again=await raw('/rest/v1/profiles?select=id,display_name,role,username&id=eq.'+encodeURIComponent(id),{token:token});
+  if(again.ok && Array.isArray(again.j) && again.j.length) return {ok:true,profile:again.j[0]};
+  return {ok:false,err:'تم تسجيل الدخول بجوجل، لكن إنشاء ملفك الشخصي لم يكتمل. راجع صلاحيات profiles ثم جرّب مرة أخرى.'};
+}
+async function authCallback(){
+  const hash=new URLSearchParams((location.hash||'').replace(/^#/,''));
+  const query=new URLSearchParams(location.search||'');
+  const error=hash.get('error_description')||query.get('error_description')||hash.get('error')||query.get('error');
+  const code=query.get('code');
+  const access=hash.get('access_token'), refreshToken=hash.get('refresh_token');
+  if(!error && !code && !access) return {ok:true,callback:false};
+  authCleanUrl();
+  if(error){try{localStorage.removeItem(GOOGLE_VERIFIER_KEY);}catch(e){} return {ok:false,err:'تعذر تسجيل الدخول بجوجل: '+decodeURIComponent(String(error).replace(/\+/g,' ')).slice(0,180)};}
+  let session=null;
+  if(code){
+    let verifier=''; try{verifier=localStorage.getItem(GOOGLE_VERIFIER_KEY)||'';}catch(e){}
+    if(!verifier) return {ok:false,err:'انتهت خطوة التحقق من جوجل. ارجع وسجّل الدخول مرة تانية.'};
+    const exchanged=await raw('/auth/v1/token?grant_type=pkce',{m:'POST',token:SB.key,b:{auth_code:code,code_verifier:verifier}});
+    try{localStorage.removeItem(GOOGLE_VERIFIER_KEY);}catch(e){}
+    if(!exchanged.ok || !exchanged.j || !exchanged.j.access_token) return {ok:false,err:'فشل استلام جلسة جوجل. جرّب تسجيل الدخول مرة تانية.'};
+    session=exchanged.j;
+  }else if(access && refreshToken){
+    const expiresIn=Number(hash.get('expires_in'))||3600;
+    session={access_token:access,refresh_token:refreshToken,token_type:hash.get('token_type')||'bearer',
+      expires_in:expiresIn,expires_at:Number(hash.get('expires_at'))||(Math.floor(Date.now()/1000)+expiresIn)};
+    try{localStorage.removeItem(GOOGLE_VERIFIER_KEY);}catch(e){}
+  }else{
+    return {ok:false,err:'جوجل رجّع بيانات دخول غير مكتملة. حاول مرة تانية.'};
+  }
+  session.expires_at=Date.now()+((Number(session.expires_in)||3600)*1000);
+  const user=session.user||await authUser(session.access_token);
+  if(!user){sessSave(null);return {ok:false,err:'تم الرجوع من جوجل لكن تعذر التحقق من الحساب. حاول مرة تانية.'};}
+  session.user=user;
+  sessSave(session);
+  const profile=await ensureGoogleProfile(user,session.access_token);
+  if(!profile.ok){sessSave(null);return profile;}
+  return {ok:true,callback:true};
+}

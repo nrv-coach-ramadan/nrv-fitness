@@ -1353,7 +1353,7 @@ function nav(){
 }
 
 /* ---------- gate (sign in / sign up) ---------- */
-let gate = {mode:'in', u:'', p:'', n:'', err:'', busy:false};
+let gate = {mode:'in', u:'', p:'', n:'', err:'', busy:false, googleBusy:false, googleHide:false};
 function screenGate(){
   const isReg = gate.mode === 'reg';
   return `<div class="body" style="justify-content:center;padding-top:40px">
@@ -1372,6 +1372,7 @@ function screenGate(){
         <input id="g-p" type="password" dir="ltr" value="${esc(gate.p)}" autocomplete="${isReg?'new-password':'current-password'}" style="width:100%;margin-top:6px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1424;color:var(--ink);font:inherit;padding:0 14px"></label>
       ${gate.err?`<div style="color:#ff7a72;font-size:12px;margin-top:10px">${esc(gate.err)}</div>`:''}
       <button class="cta" id="g-go" style="margin-top:16px" ${gate.busy?'disabled':''}>${gate.busy?'...':(isReg?'إنشاء الحساب':'دخول')}</button>
+      ${!gate.googleHide?'<div style="display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:var(--muted);font-size:11px"><span style="height:1px;background:var(--line);flex:1"></span><span>أو</span><span style="height:1px;background:var(--line);flex:1"></span></div><button type="button" id="g-google" class="google-btn" '+(gate.googleBusy?'disabled':'')+' style="width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#202124;font:inherit;font-weight:600;font-size:14px;cursor:pointer">'+(gate.googleBusy?'جاري التحويل إلى جوجل…':'<svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#FF3D00" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#4CAF50" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#1976D2" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg>الدخول بجوجل')+'</button>':''}
       <div style="text-align:center;margin-top:12px">
         <button class="pill" id="g-switch" style="border:0;background:transparent;color:var(--orange)">${isReg?'عندك حساب؟ سجّل دخول':'حساب جديد؟ سجّل من هنا'}</button>
       </div>
@@ -3854,6 +3855,12 @@ function bindCoach(){
 }
 
 function bindGate(){
+  const google = document.getElementById('g-google');
+  if(google) google.onclick = async () => {
+    gate.googleBusy = true; gate.err=''; render();
+    try{ await googleAuthorize(); }
+    catch(e){ gate.googleBusy=false; gate.googleHide=true; gate.err='مش قادر أفتح تسجيل الدخول بجوجل. تأكد من الاتصال وحاول تاني.'; render(); }
+  };
   const sw = document.getElementById('g-switch');
   if(sw) sw.onclick = () => { gate.mode = gate.mode==='in'?'reg':'in'; gate.err=''; render(); };
   const go = document.getElementById('g-go');
@@ -3888,4 +3895,10 @@ async function boot(){
 addEventListener('hashchange', () => { if(state.sess){ state.sess=null; clearInterval(tmr); } const h=(location.hash||'#/home').slice(2) || 'home'; const p=h.split('/'); state.tab = p[0] || 'home'; state.arg = p[1] || ''; CO.msg=''; CO.ed = CO.pre ? {ex:CO.pre.day, meal:null} : {ex:null,meal:null}; render(); });
 if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 assetLoad().then(() => { try{ render(); }catch(e){} });
-boot();
+authCallback().then(result => {
+  if(!result.ok){ gate.err=result.err||'تعذر تسجيل الدخول بجوجل.'; gate.googleHide=true; }
+  else if(result.callback){ gate.googleHide=false; gate.googleBusy=false; }
+}).catch(() => {
+  gate.err='حصل خطأ أثناء استلام حساب جوجل. جرّب تسجيل الدخول مرة تانية.';
+  gate.googleHide=true;
+}).finally(() => boot());
