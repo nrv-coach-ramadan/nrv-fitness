@@ -1657,6 +1657,32 @@ function screenTrain(){
 }
 
 function buildTag(){ return `<div class="muted" style="font-size:10px;text-align:center;padding:10px 0 4px">النسخة ${esc(NRV_BUILD)}</div>`; }
+/* ---------- account security ---------- */
+const SEC={busy:false,error:'',notice:'',next:'',confirm:'',step:'request',email:'',code:'',sessions:[],sessionsLoaded:false};
+function secPasswordRules(v){const p=String(v||'');return {length:p.length>=8,upper:/[A-Z]/.test(p),lower:/[a-z]/.test(p),number:/[0-9]/.test(p),symbol:/[^A-Za-z0-9]/.test(p)};}
+function secRulesMarkup(v){const r=secPasswordRules(v),l={length:'8 أحرف على الأقل',upper:'حرف كبير (A–Z)',lower:'حرف صغير (a–z)',number:'رقم واحد (0–9)',symbol:'رمز خاص مثل @ أو #'};return Object.keys(r).map(k=>'<div class="sec-rule '+(r[k]?'is-ok':'')+'"><span>'+(r[k]?'✓':'○')+'</span>'+l[k]+'</div>').join('');}
+function secFeedback(){return SEC.error?'<div class="sec-feedback is-error" role="alert">'+esc(SEC.error)+'</div>':SEC.notice?'<div class="sec-feedback is-ok" role="status">'+esc(SEC.notice)+'</div>':'';}
+function screenSecurityPassword(){return '<div class="body sec-body"><div class="card sec-card"><div class="h2">🔐 تغيير كلمة السر</div><p class="muted">أكد كلمة السر الحالية، وبعدها اختار كلمة جديدة.</p><label class="sec-label">كلمة السر الحالية<input id="sec-current" type="password" autocomplete="current-password"></label><label class="sec-label">كلمة السر الجديدة<input id="sec-next" type="password" autocomplete="new-password" value="'+esc(SEC.next)+'"></label><div class="sec-rules"><b>قواعد كلمة السر</b>'+secRulesMarkup(SEC.next)+'</div><label class="sec-label">تأكيد كلمة السر الجديدة<input id="sec-confirm" type="password" autocomplete="new-password" value="'+esc(SEC.confirm)+'"></label>'+secFeedback()+'<button class="cta" id="sec-change" '+(SEC.busy?'disabled':'')+'>'+(SEC.busy?'جاري التحقق والحفظ…':'حفظ كلمة السر الجديدة')+'</button></div><button class="pill sec-back" data-sec-back>رجوع للحساب</button></div>';}
+function screenSecurityRecovery(){const t={request:'استعادة كلمة السر',code:'تأكيد رمز الاستعادة',password:'اختيار كلمة سر جديدة',done:'تم تحديث كلمة السر'};let b='';if(SEC.step==='request'){b='<p class="muted">حسابات NRV الحالية تستخدم بريدًا اصطناعيًا ينتهي بـ @nrv-demo.test، وليس بريدًا حقيقيًا لاستقبال رسائل الاستعادة.</p><label class="sec-label">بريد الاسترداد الحقيقي<input id="sec-email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" value="'+esc(SEC.email)+'"></label><div class="sec-feedback">الاستعادة متوقفة حتى ربط بريد حقيقي بحساب Supabase. لن نرسل طلبًا إلى البريد الاصطناعي.</div><button class="cta" id="sec-send" disabled>إرسال رمز الاستعادة بعد ربط البريد</button>';}else if(SEC.step==='code'){b='<p class="muted">أدخل رمز الاستعادة الذي أرسله Supabase إلى البريد المرتبط بالحساب.</p><label class="sec-label">رمز الاستعادة<input id="sec-code" inputmode="numeric" autocomplete="one-time-code" value="'+esc(SEC.code)+'"></label><button class="cta" id="sec-verify">تأكيد الرمز</button>';}else if(SEC.step==='password'){b='<p class="muted">تم التحقق من رمز الاستعادة. اختار كلمة سر جديدة.</p><label class="sec-label">كلمة السر الجديدة<input id="sec-next" type="password" autocomplete="new-password"></label><div class="sec-rules"><b>قواعد كلمة السر</b>'+secRulesMarkup(SEC.next)+'</div><label class="sec-label">تأكيد كلمة السر<input id="sec-confirm" type="password" autocomplete="new-password"></label><button class="cta" id="sec-reset">حفظ كلمة السر</button>';}else{b='<div class="sec-done">✓</div><p>كلمة السر اتغيرت بنجاح. تقدر تسجل دخولك من جديد.</p><a class="cta" href="#/home">العودة لتسجيل الدخول</a>';}return '<div class="body sec-body"><div class="card sec-card"><div class="h2">'+t[SEC.step]+'</div>'+b+secFeedback()+'</div><button class="pill sec-back" data-sec-back>رجوع لتسجيل الدخول</button></div>';}
+function secHumanTime(v){if(!v)return 'وقت النشاط غير متاح';const m=Math.max(0,Math.floor((Date.now()-new Date(v).getTime())/60000));if(m<1)return 'نشط الآن';if(m<60)return 'آخر نشاط منذ '+m+' دقيقة';const h=Math.floor(m/60);if(h<24)return 'آخر نشاط منذ '+h+' ساعة';const d=Math.floor(h/24);if(d===1)return 'آخر نشاط أمس';if(d<7)return 'آخر نشاط منذ '+d+' أيام';return 'آخر نشاط '+new Date(v).toLocaleDateString('ar-EG');}
+async function fetchSessions(){/* Supabase anon key لا يتيح قائمة الجلسات؛ يلزم RPC آمن في Postgres يتحقق من auth.uid(). لا توجد RPC كهذه في المشروع حاليًا. */return [];}
+function screenSecuritySessions(){const ua=(typeof navigator!=='undefined'&&navigator.userAgent)?navigator.userAgent:'المتصفح الحالي';return '<div class="body sec-body"><div class="card sec-card"><div class="h2">📱 الجلسات المفتوحة</div><p class="muted">الجهاز الحالي مؤكد. عرض الأجهزة الأخرى يحتاج دالة آمنة على السيرفر.</p><div class="sec-session"><div class="sec-device">▣</div><div class="sec-session-info"><b>الجهاز الحالي</b><span class="muted">'+esc(ua.slice(0,100))+'</span><span class="sec-active">● الجلسة دي متصلة الآن</span></div><span class="sec-current-tag">أنت هنا</span></div>'+(SEC.sessions.length?SEC.sessions.map(x=>'<div class="sec-session"><div class="sec-device">▣</div><div class="sec-session-info"><b>'+esc(x.device||'جهاز آخر')+'</b><span class="muted">'+esc(secHumanTime(x.last_seen))+'</span></div><button class="pill" data-sec-end="'+esc(x.id)+'">إنهاء جلسة</button></div>').join(''):'<div class="sec-empty">'+(SEC.sessionsLoaded?'لا توجد جلسات أخرى متاحة للعرض.':'جاري تحميل الجلسات…')+'</div>')+secFeedback()+'<button class="cta sec-global" id="sec-global" '+(SEC.busy?'disabled':'')+'>تسجيل الخروج من كل الأجهزة</button></div><button class="pill sec-back" data-sec-back>رجوع للحساب</button></div>';}
+async function secChangePassword(){const current=document.getElementById('sec-current')?.value||'',password=SEC.next,confirmation=SEC.confirm,username=(D.me&&D.me.username)||gate.u||'',valid=secPasswordRules(password);SEC.error='';SEC.notice='';if(!current||!Object.values(valid).every(Boolean)||password!==confirmation){SEC.error='راجع كلمة السر الحالية، وطبّق القواعد الخمسة، وتأكد من تطابق كلمتي السر.';render();return;}if(!username){SEC.error='تعذر تحديد اسم المستخدم المرتبط بالجلسة.';render();return;}SEC.busy=true;render();try{const checked=await raw('/auth/v1/token?grant_type=password',{m:'POST',b:{email:emailOf(username),password:current},token:SB.key});if(!checked.ok||!checked.j||!checked.j.access_token){SEC.error='كلمة السر الحالية غير صحيحة أو تعذر التحقق منها.';return;}const updated=await raw('/auth/v1/user',{m:'PUT',b:{password},token:checked.j.access_token});if(!updated.ok){SEC.error='Supabase لم يؤكد تغيير كلمة السر. حاول مرة أخرى.';return;}sessSave(checked.j);SEC.next='';SEC.confirm='';SEC.notice='تم تغيير كلمة السر بنجاح.';}catch(e){SEC.error='حصل خطأ أثناء تغيير كلمة السر. حاول مرة أخرى.';}finally{SEC.busy=false;render();}}
+async function secSendRecovery(){SEC.email=(document.getElementById('sec-email')?.value||'').trim();/* TODO: تسجيل الحساب يحوّل اسم المستخدم إلى emailOf(username) وينشئ @nrv-demo.test. أضف بريد استرداد حقيقي موثّق واربطه بـ auth.users.email قبل تفعيل /auth/v1/recover أو resetPasswordForEmail. */SEC.error='استعادة كلمة السر غير مفعّلة للحسابات الحالية حتى إضافة بريد استرداد حقيقي وربطه بحساب Supabase.';render();}
+async function secVerifyRecovery(){SEC.code=(document.getElementById('sec-code')?.value||'').trim();if(!SEC.code){SEC.error='اكتب رمز الاستعادة أولًا.';render();return;}/* TODO: فعّل /auth/v1/verify مع type=recovery بعد إعداد بريد حقيقي وقالب OTP في Supabase. */SEC.error='التحقق بالرمز ينتظر ربط بريد استرداد حقيقي وإعداد قالب OTP في Supabase.';render();}
+async function secResetRecoveryPassword(){const password=document.getElementById('sec-next')?.value||'',confirmation=document.getElementById('sec-confirm')?.value||'';if(!Object.values(secPasswordRules(password)).every(Boolean)||password!==confirmation){SEC.error='كلمة السر لا تحقق القواعد أو أن التأكيد غير مطابق.';render();return;}SEC.busy=true;SEC.error='';render();try{const r=await api('/auth/v1/user',{m:'PUT',b:{password}});if(!r.ok){SEC.error='تعذر حفظ كلمة السر الجديدة.';return;}SEC.step='done';SEC.notice='تم تحديث كلمة السر.';}catch(e){SEC.error='جلسة الاستعادة غير صالحة أو انتهت. اطلب رمزًا جديدًا.';}finally{SEC.busy=false;render();}}
+async function secGlobalSignOut(){const token=SB.sess&&SB.sess.access_token;if(!token){SEC.error='لا توجد جلسة نشطة.';render();return;}SEC.busy=true;SEC.error='';render();let ok=false;try{const r=await raw('/auth/v1/logout?scope=global',{m:'POST',token});ok=!!r.ok;}catch(e){}const uid=SB.sess&&SB.sess.user&&SB.sess.user.id;if(uid)accSaveAll(accAll().filter(x=>x.id!==uid));sessSave(null);D.me=null;D.ready=false;CO.ready=false;state.tab='home';SEC.busy=false;if(!ok)gate.err='تم إنهاء الجلسة على هذا الجهاز، لكن لم يصل تأكيد من Supabase لإنهاء باقي الجلسات.';render();}
+function bindSecurity(){const n=document.getElementById('sec-next');if(n)n.oninput=()=>{SEC.next=n.value;const box=document.querySelector('.sec-rules');if(box)box.innerHTML='<b>قواعد كلمة السر</b>'+secRulesMarkup(SEC.next);};const c=document.getElementById('sec-confirm');if(c)c.oninput=()=>{SEC.confirm=c.value;};const change=document.getElementById('sec-change');if(change)change.onclick=secChangePassword;const send=document.getElementById('sec-send');if(send)send.onclick=secSendRecovery;const verify=document.getElementById('sec-verify');if(verify)verify.onclick=secVerifyRecovery;const reset=document.getElementById('sec-reset');if(reset)reset.onclick=secResetRecoveryPassword;const global=document.getElementById('sec-global');if(global)global.onclick=secGlobalSignOut;document.querySelectorAll('[data-sec-back]').forEach(b=>b.onclick=()=>{location.hash=SEC.step==='request'?'#/home':'#/acc';});document.querySelectorAll('[data-sec-end]').forEach(b=>b.onclick=()=>{/* TODO: إنهاء جلسة منفردة يحتاج RPC آمن يتحقق من ملكية session_id قبل الإبطال. */SEC.error='إنهاء جلسة منفردة غير متاح قبل إنشاء RPC آمن على السيرفر.';render();});if(state.tab==='security-sessions'&&!SEC.sessionsLoaded){SEC.sessionsLoaded=true;fetchSessions().then(rows=>{SEC.sessions=Array.isArray(rows)?rows:[];if(state.tab==='security-sessions')render();});}}
+
+
+const ACC_PAGE={profile:{busy:false,msg:''}};
+function screenAccountProfile(){return `<div class="body ac-ui"><div class="card ac-menu"><div class="h2">تعديل البيانات الشخصية</div><label class="sec-label">الاسم الظاهر<input id="acc-profile-name" maxlength="40" value="${esc(D.me.display_name||'')}" autocomplete="name"></label><div class="muted" style="font-size:11px;margin-top:8px">اسم المستخدم: ${esc(D.me.username||'—')} (لا يمكن تغييره من الشاشة دي).</div>${ACC_PAGE.profile.msg?`<div class="sec-feedback">${esc(ACC_PAGE.profile.msg)}</div>`:''}<button class="cta" id="acc-profile-save" ${ACC_PAGE.profile.busy?'disabled':''}>${ACC_PAGE.profile.busy?'جاري الحفظ…':'حفظ البيانات'}</button></div><button class="pill" data-account-back>رجوع للحساب</button></div>`;}
+async function saveAccountProfile(){const name=(document.getElementById('acc-profile-name')?.value||'').trim();if(name.length<2||name.length>40){ACC_PAGE.profile.msg='اكتب اسمًا من 2 إلى 40 حرفًا.';render();return;}ACC_PAGE.profile.busy=true;ACC_PAGE.profile.msg='';render();try{const r=await api('/rest/v1/profiles?id=eq.'+encodeURIComponent(D.me.id),{m:'PATCH',h:{Prefer:'return=minimal'},b:{display_name:name}});if(!r.ok){ACC_PAGE.profile.msg='تعذر حفظ الاسم. راجع الاتصال والصلاحيات وحاول مرة تانية.';return;}D.me.display_name=name;ACC_PAGE.profile.msg='تم حفظ البيانات ✓';}catch(e){ACC_PAGE.profile.msg='حصل خطأ أثناء الحفظ. حاول مرة تانية.';}finally{ACC_PAGE.profile.busy=false;render();}}
+function screenAccountNotifications(){const supported=typeof Notification!=='undefined',permission=supported?Notification.permission:'unsupported',label=permission==='granted'?'مسموح من المتصفح':permission==='denied'?'مرفوض من إعدادات المتصفح':permission==='default'?'لم يتم طلب الإذن بعد':'المتصفح لا يدعم الإشعارات';return `<div class="body ac-ui"><div class="card ac-menu"><div class="h2">الإشعارات</div><div class="muted" style="margin:8px 0 12px">حالة إذن الإشعارات في المتصفح: <b>${label}</b>.</div><button class="cta" id="acc-notify-enable" ${!supported||permission!=='default'?'disabled':''}>طلب إذن الإشعارات</button><div class="sec-feedback">السماح هنا يمنح المتصفح الإذن فقط؛ إرسال تنبيهات فعلية من التطبيق يحتاج ربط خدمة الإشعارات، وده مش متفعّل في المرحلة الحالية.</div></div><button class="pill" data-account-back>رجوع للحساب</button></div>`;}
+function screenAccountContact(){return `<div class="body ac-ui"><div class="card ac-menu"><div class="h2">التواصل مع الكابتن</div><p class="muted">بيانات التواصل المباشر للكابتن مش موجودة ضمن بيانات الحساب الحالية، فمش هنعرض رقم أو رابط غير مؤكد.</p><p class="muted">تقدر ترجع للصفحة دي بعد إضافة وسيلة التواصل المعتمدة للحساب.</p></div><button class="pill" data-account-back>رجوع للحساب</button></div>`;}
+function screenAccountPolicy(){return `<div class="body ac-ui"><div class="card ac-menu"><div class="h2">سياسة الاستخدام</div><p class="muted">استخدم التطبيق لمتابعة التمرين والتغذية والتقدم، وقدّم بيانات صحيحة ومحدّثة قدر الإمكان.</p><p class="muted">المحتوى التدريبي والغذائي إرشادي ولا يُعد تشخيصًا طبيًا أو بديلًا عن الطبيب أو أخصائي التغذية. أوقف النشاط واطلب تقييمًا مختصًا عند ظهور ألم حاد أو أعراض غير معتادة.</p><p class="muted">بيانات حسابك وسجلاتك تُستخدم لتشغيل خدمات NRV ومتابعة البرنامج. لا تشارك كلمة السر أو رموز الدخول مع أي شخص.</p><p class="muted">استمرارك في استخدام التطبيق يعني التزامك باستخدامه بطريقة قانونية وعدم إساءة استخدام الحساب أو محتوى التطبيق.</p></div><button class="pill" data-account-back>رجوع للحساب</button></div>`;}
+function bindAccountPages(){const save=document.getElementById('acc-profile-save');if(save)save.onclick=saveAccountProfile;const back=document.querySelector('[data-account-back]');if(back)back.onclick=()=>{location.hash='#/acc';};const notify=document.getElementById('acc-notify-enable');if(notify)notify.onclick=async()=>{if(typeof Notification==='undefined')return;try{await Notification.requestPermission();}catch(e){}render();};}
+
 function screenAcc(){
   const sub = D.sub;
   const end = sub && sub.reviewed_at ? new Date(new Date(sub.reviewed_at).getTime() + (sub.duration_days||30)*864e5) : null;
@@ -1669,8 +1695,8 @@ function screenAcc(){
       </div><span class="ac-profile-mark">NRV MEMBER</span></div></div>
     <div class="ac-section"><div class="ac-section-title">إعدادات الحساب</div>
     <div class="card tight ac-menu" style="padding:4px 6px">
-      ${[['تعديل البيانات الشخصية',IC.acc],['تغيير كلمة السر','🔒'],['الإشعارات','🔔'],['اللغة / Language','🌐'],['التواصل مع الكابتن','💬'],['مصادر الصور','🖼️'],['سياسة الاستخدام','🛡️'],['تسجيل الخروج','⏏️']]
-        .map(r=>`<div class="between ac-item" style="padding:13px 10px;border-bottom:1px solid var(--line)" ${r[0]==='تسجيل الخروج'?'id="logout"':''} ${r[0]==='اللغة / Language'?'data-lang="1"':''} ${r[0]==='مصادر الصور'?'data-credits="1" style="cursor:pointer"':''}>
+      ${[['تعديل البيانات الشخصية',IC.acc,'profile'],['تغيير كلمة السر','🔒','password'],['الجلسات المفتوحة','📱','sessions'],['الإشعارات','🔔','notifications'],['التواصل مع الكابتن','💬','contact'],['مصادر الصور','🖼️','credits'],['سياسة الاستخدام','🛡️','policy'],['تسجيل الخروج','⏏️','logout']]
+        .map(r=>`<div class="between ac-item" role="button" tabindex="0" style="padding:13px 10px;border-bottom:1px solid var(--line);cursor:pointer" ${r[2]==='logout'?'id="logout"':''} ${r[2]==='password'?'data-sec-open="password"':''} ${r[2]==='sessions'?'data-sec-open="sessions"':''} ${['profile','notifications','contact','policy'].includes(r[2])?'data-account-open="'+r[2]+'"':''} ${r[2]==='credits'?'data-credits="1"':''}>
           <span class="ac-item-label">${r[0]}</span><span class="ac-item-icon">${r[1]}</span></div>`).join('')}
     </div></div>
     <a class="cta ac-renew-btn" href="#/packs" style="text-decoration:none">تجديد الاشتراك <span class="ico">🔄</span></a>
@@ -2277,9 +2303,24 @@ async function genAndSave(){
 
 /* ---------- packages ---------- */
 const APP_INC = ['التمارين بالصور والتصحيح','تسجيل الأوزان والعدّات','متابعة المدرب'];
+return {ok:true, progs, nutrition};
+  return {ok:false, msg:'الحفظ فشل (' + ((p2.s || '') + '/' + (r.s || '')) + ')'};
+}
+async function genAndSave(){
+  if(!D.intake) return;
+  const progs = genProgram(D.intake);
+  if(!progs.length) return;
+  const r = await api('/rest/v1/client_program?on_conflict=client_id', {m:'POST', h:{Prefer:'resolution=merge-duplicates,return=minimal'}, b:{client_id:D.me.id, data:{progs, generated_at:new Date().toISOString(), source:'intake'}}});
+  if(r.ok){ D.progs = progs; D.autoProg = true; }
+}
+
+/* ---------- packages ---------- */
+const APP_INC = ['التمارين بالصور والتصحيح','تسجيل الأوزان والعدّات','متابعة المدرب'];
 const PACKS = [
-  {k:'full',  n:'الباقة الشاملة', s:'تمرين + تغذية + متابعة يومية', p:'1500', f:['برنامج تدريبي شهري','خطة أكل محسوبة','متابعة يومية وتقرير أسبوعي'], best:1},
-  {k:'vip',   n:'باقة VIP', s:'متابعة شخصية مع الكابتن — لحد ١٠ عملاء', p:'2000', f:['كل مميزات الشاملة','متابعة شخصية من الكابتن','أولوية في الرد','خطة تتغير كل أسبوع'], vip:1}
+  {k:'training', n:'تمرين + متابعة', s:'برنامج تدريبي ومتابعة مستمرة', p:'1000', f:['برنامج تدريبي مناسب لهدفك','متابعة الأداء والالتزام']},
+  {k:'nutrition', n:'تغذية + متابعة', s:'خطة غذائية ومتابعة مستمرة', p:'1000', f:['خطة تغذية مناسبة لهدفك','متابعة الالتزام والتعديلات']},
+  {k:'full', n:'تمرين + تغذية + متابعة', s:'الخطة الشاملة لتدريبك وتغذيتك', p:'1500', f:['برنامج تدريبي شهري','خطة أكل محسوبة','متابعة يومية وتقرير أسبوعي'], best:1},
+  {k:'vip', n:'VIP', s:'محدودة لـ10 عملاء — متابعة مباشرة مع الكابتن', p:'2000', f:['كل مميزات الباقة الشاملة','متابعة مباشرة مع الكابتن','أولوية في الرد','خطة تتغير حسب تقدمك'], vip:1}
 ];
 function steps(){
   const st=[['اختيار الباقة',1],['إرسال الطلب',1],['مراجعة الكابتن',0],['تأكيد الدفع',0],['تفعيل الاشتراك',0]];
@@ -2297,7 +2338,7 @@ function screenPacks(){
     <div class="card" style="padding:14px 16px"><div class="row"><div style="flex:1">
       <div style="font-size:18px;font-weight:600">اختار رحلتك</div><div class="muted">ابدأ التغيير مع NRV</div></div><div style="font-size:30px">💪</div></div></div>
     <div class="prow">${PACKS.map(p=>`<div class="pcard ${p.best?'best':''} ${p.vip?'vip':''}">
-      ${p.best?'<div class="ptag">⭐ الأكثر اشتراكًا</div>':''}${p.vip?'<div class="ptag vip">👑 VIP</div>':''}
+      ${p.best?'<div class="ptag">⭐ الأكثر طلبًا</div>':''}${p.vip?'<div class="ptag vip">👑 VIP</div>':''}
       <div class="pname">${p.n}</div><div class="psub">${p.s}</div>
       <div class="pprice"><b>${p.p}</b><span>ج / شهر</span></div>
       <div class="papp"><div class="papph">📱 تطبيق NRV داخل الباقة</div>${APP_INC.map(a=>`<div class="pf">✓ ${a}</div>`).join('')}</div>
@@ -2439,6 +2480,10 @@ function screenCredits(){
   </div>`;
 }
 const SCREENS = {
+  'account-profile':['البيانات الشخصية', IC.acc, screenAccountProfile],
+  'account-notifications':['الإشعارات', '🔔', screenAccountNotifications],
+  'account-contact':['التواصل مع الكابتن', '💬', screenAccountContact],
+  'account-policy':['سياسة الاستخدام', '🛡️', screenAccountPolicy],
   credits:['مصادر الصور', '🖼️', screenCredits],
   home:['الرئيسية', IC.home, screenHome], food:['التغذية', IC.food, screenFood],
   train:['التمارين', IC.train, screenTrain], prog:['تقدمي', IC.prog, screenProg],
@@ -3456,6 +3501,8 @@ function screenLocked(st){
 }
 function renderBase(){
   const app = document.getElementById('app');
+  if(state.tab==='recover'){app.innerHTML=header('استعادة كلمة السر','')+screenSecurityRecovery();bindSecurity();return;}
+  if(state.tab==='security-password'||state.tab==='security-sessions'){if(!SB.sess){app.innerHTML=screenGate();bindGate();return;}app.innerHTML=header('أمان الحساب','')+(state.tab==='security-password'?screenSecurityPassword():screenSecuritySessions());bindSecurity();return;}
   if(!SB.sess || ACC.adding){ app.innerHTML = screenGate(); bindGate(); return; }
   if(!D.ready){ app.innerHTML = header('NRV','') + `<div class="body"><div class="card"><div class="muted">جاري التحميل...</div></div></div>`; return; }
   if(!D.me){ app.innerHTML = header('NRV','') + `<div class="body"><div class="card"><div class="h2">مش قادر أجيب بيانات حسابك</div><div class="muted" style="margin-top:6px">اتأكد من النت وجرّب تاني.</div></div><button class="cta" id="reload-app">تحديث</button></div>`; const rb = document.getElementById('reload-app'); if(rb) rb.onclick = () => location.reload(); return; }
@@ -3577,10 +3624,13 @@ function accMount(){
 function render(){ renderBase(); accMount(); }
 
 function bind(){
+  bindSecurity();bindAccountPages();
+  document.querySelectorAll('[data-sec-open]').forEach(el=>el.onclick=()=>{location.hash=el.dataset.secOpen==='password'?'#/security-password':'#/security-sessions';});
+  document.querySelectorAll('[data-account-open]').forEach(el=>el.onclick=()=>{location.hash='#/account-'+el.dataset.accountOpen;});
   const lg = document.querySelector('[data-lang]');
   if(lg) lg.onclick = () => langSheet();
   const lo = document.getElementById('logout');
-  if(lo) lo.onclick = async () => { await signOut(); D.ready=false; D.me=null; render(); };
+  if(lo) lo.onclick = secGlobalSignOut;
   document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{state.day=+b.dataset.day;render()});
   const lq = document.getElementById('lq');
   if(lq) lq.oninput = () => { const q = lq.value.trim().toLowerCase(); LIB.q = lq.value; LIB.n = 40; let n = 0; document.querySelectorAll('.libcard').forEach(a => { const hit = !q || (a.dataset.q||'').includes(q); a.style.display = hit ? '' : 'none'; if(hit) n++; }); const c = document.getElementById('libcount'); if(c) c.textContent = n; };
