@@ -3614,7 +3614,19 @@ function bind(){
   if(lg) lg.onclick = () => langSheet();
   const lo = document.getElementById('logout');
   if(lo) lo.onclick = secGlobalSignOut;
-  document.querySelectorAll('[data-train-video]').forEach(b=>b.onclick=()=>{\n    if(b.dataset.loading==='1') return;\n    let url;\n    try{url=new URL(b.dataset.trainVideo,location.href);if(url.protocol!=='https:'&&url.protocol!=='http:') return;}catch(e){return;}\n    b.dataset.loading='1';\n    const video=document.createElement('video');\n    video.controls=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label','فيديو توضيحي للتمرين');\n    video.src=url.href;\n    b.parentNode.replaceChildren(video);\n    video.load();\n    const play=video.play();if(play&&typeof play.catch==='function')play.catch(()=>{});\n  });\n  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{state.day=+b.dataset.day;render()});
+  document.querySelectorAll('[data-train-video]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.loading==='1') return;
+    let url;
+    try{url=new URL(b.dataset.trainVideo,location.href);if(url.protocol!=='https:'&&url.protocol!=='http:') return;}catch(e){return;}
+    b.dataset.loading='1';
+    const video=document.createElement('video');
+    video.controls=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label','فيديو توضيحي للتمرين');
+    video.src=url.href;
+    b.parentNode.replaceChildren(video);
+    video.load();
+    const play=video.play();if(play&&typeof play.catch==='function')play.catch(()=>{});
+  });
+  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{state.day=+b.dataset.day;render()});
   const lq = document.getElementById('lq');
   if(lq) lq.oninput = () => { const q = lq.value.trim().toLowerCase(); LIB.q = lq.value; LIB.n = 40; let n = 0; document.querySelectorAll('.libcard').forEach(a => { const hit = !q || (a.dataset.q||'').includes(q); a.style.display = hit ? '' : 'none'; if(hit) n++; }); const c = document.getElementById('libcount'); if(c) c.textContent = n; };
   document.querySelectorAll('[data-credits]').forEach(el => el.onclick = () => { location.hash = '#/credits'; });
