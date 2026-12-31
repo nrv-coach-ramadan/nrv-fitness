@@ -1651,7 +1651,9 @@ function screenTrain(){
       const image=progImg(e)||'<span style="display:grid;place-items:center;height:100%;font-size:22px">💪</span>';
       const video=typeof e.video==='string'?e.video.trim():'';
       const videoAction=video?'<div class="ex-video"><button type="button" class="ex-video-btn" data-train-video="'+esc(video)+'" aria-label="تشغيل فيديو التمرين">▶ <span>شاهد فيديو التمرين</span></button></div>':'';
-      const en=(e&&(e.lib||(e.name&&e.name.en)||e.en))||'';
+      const ar=(e&&((e.name&&(e.name.ar||e.name))||e.ar))||'';
+      let en=(e&&(e.lib||(e.name&&e.name.en)||e.en))||'';
+      if(!en&&ar){const found=libAll().find(x=>x.ar===ar);if(found)en=found.en;}
       const A=en?assetEntry('ex',en):null;
       const canMorph=!!(A&&A.start&&A.end);
       const legacy=(e&&e.img)?(String(e.img).indexOf('ex/')===0?String(e.img):'ex/'+e.img):'';
