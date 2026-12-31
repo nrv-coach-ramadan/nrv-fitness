@@ -491,10 +491,10 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
 .cc-ui .clirow .muted{font-size:10px;line-height:1.6}
 .cc-ui .sbadge{font-size:9px;padding:4px 7px}
 .cc-ui #cq{min-height:46px;border-radius:12px;border-color:var(--line-2);background:#0b1424}
-.cc-ui.cc-account .card:first-of-type{position:relative;overflow:hidden;padding:18px 14px;background:radial-gradient(ellipse at 8% 0%,rgba(255,138,31,.15),transparent 50%),linear-gradient(145deg,#172844,#0a1425 78%);border-color:rgba(255,138,31,.25)}
-.cc-ui.cc-account .card:first-of-type .row{align-items:center;gap:13px}
-.cc-ui.cc-account .card:first-of-type .cav2{width:62px!important;height:62px!important;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#263b59,#101d31);border:1px solid rgba(255,138,31,.65);box-shadow:0 0 0 5px rgba(255,138,31,.08);font-size:24px!important;color:var(--orange)}
-.cc-ui.cc-account .card:first-of-type .row>div:nth-child(2)>div:first-child{font-size:18px!important;font-weight:800!important;color:var(--ink)}
+.cc-ui.cc-account .card:nth-child(2){position:relative;overflow:hidden;padding:18px 14px;background:radial-gradient(ellipse at 8% 0%,rgba(255,138,31,.15),transparent 50%),linear-gradient(145deg,#172844,#0a1425 78%);border-color:rgba(255,138,31,.25)}
+.cc-ui.cc-account .card:nth-child(2) .row{align-items:center;gap:13px}
+.cc-ui.cc-account .card:nth-child(2) .cav2{width:62px!important;height:62px!important;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#263b59,#101d31);border:1px solid rgba(255,138,31,.65);box-shadow:0 0 0 5px rgba(255,138,31,.08);font-size:24px!important;color:var(--orange)}
+.cc-ui.cc-account .card:nth-child(2) .row>div:nth-child(2)>div:first-child{font-size:18px!important;font-weight:800!important;color:var(--ink)}
 .cc-ui.cc-account .card:last-child{padding:4px 7px;border-color:var(--line)}
 .cc-ui.cc-account #logout{min-height:48px;cursor:pointer}
 .cc-ui.cc-account #logout>span:first-child{font-size:12px;font-weight:700;color:var(--ink-2)}
