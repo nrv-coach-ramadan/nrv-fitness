@@ -1,44 +1,56 @@
-# NRV Fitness
+# NRV Fitness — client app
 
-تطبيق ويب (PWA) عربي بالكامل — من اليمين للشمال — لإدارة التدريب والتغذية، فيه واجهة للعميل وواجهة للكوتش.
+Egyptian-Arabic PWA for fitness coaching: training programmes, nutrition, daily
+check-ins, measurements (InBody), and subscriptions.
 
-مبني بـ HTML + CSS + JavaScript عادي، **بدون أي framework وبدون خطوة build**. الملفات بتشتغل زي ما هي على أي استضافة ستاتيك.
+This repository is a **copy of the app as it runs in production**, so that tools
+reading it see the same code the clients see.
 
-## الملفات
+## Files the app loads (index.html)
 
-| الملف | إيه فيه |
-| --- | --- |
-| `index.html` | نقطة البداية، تحميل الخطوط والسكربتات |
-| `shell.js` | الشاشات والمنطق كله (العميل + الكوتش) |
-| `tokens.css` | التوكنز: ألوان، مسافات، أحجام خطوط، ظلال |
-| `style.css` | التنسيق الأساسي |
-| `design.css` | طبقة التصميم فوق الأساسي |
-| `ds.css` | مكتبة الكومبوننتس (أزرار، كروت، حقول، بادجات) |
-| `theme.css` | الثيم |
-| `icons.js` | مكتبة أيقونات SVG مرسومة يدوي |
-| `i18n.js` | نصوص الترجمة |
-| `polish.js` | تحسينات على الـDOM بعد الرندر |
-| `sb.js` | عميل Supabase (تسجيل الدخول والقراءة/الكتابة) |
-| `energy.js` | حسابات الطاقة والسعرات |
-| `inbody_adjust.js` | تعديلات قراءات InBody |
-| `sw.js` | Service worker (كاش أوفلاين) |
-| `manifest.webmanifest` | بيانات الـPWA |
-| `functions/_worker.js` | Cloudflare Pages worker: مسارات السيرفر |
+```
+index.html
+style.css            layout + component styles
+energy.js            calorie / macro maths
+foods.js             food database (per 100 g)
+exlib-data.js        exercise library
+exlib-more.js        exercise library, batch 2
+exlib-more2.js       exercise library, batch 3
+inbody_adjust.js     InBody reading rules
+sb.js                Supabase client (auth + REST)
+assets.js            exercise image paths
+shell.js             the whole UI: screens, routing, forms, rendering
+i18n.js              Arabic -> English map for the client UI
+sw.js                service worker (static assets only)
+manifest.webmanifest PWA manifest
+icon-192.png, icon-512.png
+fonts/               Cairo (Arabic) + IBM Plex Sans (numbers/latin)
+```
 
-## تشغيله
+`functions/_worker.js` is the Cloudflare Pages worker: it serves the app and the
+server-side routes (`/api/inbody` and the coach-only endpoints).
 
-ملفات ستاتيك — ارفع المجلد على أي استضافة (Cloudflare Pages مثلاً). مفيش `npm install` ولا build.
+## Not loaded by index.html
 
-`sb.js` فيه رابط مشروع Supabase والمفتاح **القابل للنشر** (publishable key) — ده مفتاح عام بيتبعت للمتصفح أصلاً، والحماية بتحصل على مستوى RLS في قاعدة البيانات. مفيش أي مفتاح سري في الكود: الـworker بيقرأ مفاتيحه من متغيرات البيئة (مثال: `GEMINI_API_KEY`).
+`design.css`, `ds.css`, `tokens.css`, `theme.css`, `icons.js` and `polish.js` are
+an **unpublished design branch**. They are kept here for reference; the running
+app does not reference them.
 
-## إزاي تبني عليه
+## How it is wired
 
-- **الألوان والمسافات:** من `tokens.css` بس.
-- **الشاشات:** كل شاشة دالة في `shell.js` بترجع HTML كنص.
-- **الأيقونات:** أضف مسار جديد في `icons.js` واستخدم `nrvIcon('name')`.
-- **الاتجاه:** الواجهة RTL بالكامل، والمسافات بـ logical properties.
-- **التنقل:** مسارات hash — `#/home`، `#/food`، `#/train`، `#/prog`، `#/acc`.
+- **Backend:** Supabase. Auth is phone + password, with Egyptian number
+  normalisation in `sb.js`. Data access goes through PostgREST.
+- **Money:** no payment gateway. The client picks a package (1500 EGP full /
+  2000 EGP VIP), transfers by InstaPay or Vodafone Cash, uploads a receipt, and
+  the coach approves the subscription by hand. Nothing activates automatically.
+- **Offline:** the service worker caches static files only. Writes need the
+  network.
 
-## ملاحظات
+## Conventions
 
-- **الخطوط** (`fonts/*.woff2`) والصور مش موجودة في الريبو — ملفات ثنائية بتتجاب من نسخة التطبيق. الكود بيدور عليها في `fonts/` و`assets/`.
+- Arabic is the source language. `i18n.js` maps the visible Arabic strings to
+  English by exact match; anything not in the map stays Arabic.
+- Colours and spacing live in `style.css` and are driven by CSS variables.
+  Orange means action, gold means identity.
+- Client-only content (coach notes, mistakes, breathing cues) is served from a
+  role-checked server route, never from a public file.
