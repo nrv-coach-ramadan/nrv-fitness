@@ -1634,11 +1634,12 @@ function dayLabel(d,i){ return (d.name && (d.name.ar || d.name)) || ('اليوم
 function screenTrain(){
   const days = D.progs;
   const libEntry = `<a class="card tight lcentry" href="#/lib" style="text-decoration:none"><span style="font-size:22px">📚</span><div class="ar"><div style="font-weight:600">مكتبة التمارين</div><div class="muted" style="font-size:11px">${libAll().length} تمرين بالصور والخطوات</div></div><span class="ico" style="color:var(--orange)">${IC.chev}</span></a>`;
-  if(!days.length) return `<div class="body">${libEntry}<div class="card"><div class="h2"><span class="ico">${IC.train}</span>مفيش برنامج لسه</div><div class="muted" style="margin-top:6px">الكابتن هيضيف برنامجك قريب.</div></div></div>`;
+  if(!days.length) return `<div class="body ex-ui ex-ui-train"><div class="ex-ui-heading"><span>NRV TRAINING</span><h2>تمارينك</h2><p>خطتك التدريبية ومكتبة التمارين في مكان واحد.</p></div>${libEntry}<div class="card"><div class="h2"><span class="ico">${IC.train}</span>مفيش برنامج لسه</div><div class="muted" style="margin-top:6px">الكابتن هيضيف برنامجك قريب.</div></div></div>`;
   const wk = days.filter(d=>!d.rest).length, rests = days.length - wk;
   const di = Math.min(state.day||0, days.length-1), d0 = days[di];
   const ex = d0.ex || [];
-  return `<div class="body">
+  return `<div class="body ex-ui ex-ui-train">
+    <div class="ex-ui-heading"><span>NRV TRAINING</span><h2>تمارينك</h2><p>خطتك التدريبية ومكتبة التمارين في مكان واحد.</p></div>
     ${libEntry}
     <div class="card tight"><div class="between"><div><div style="font-weight:600">برنامجك الأسبوعي</div><div class="muted" style="margin-top:2px">${wk} أيام تدريب${rests?' - '+rests+' يوم راحة':''}</div></div>
       <div style="text-align:left"><div class="muted">الأسبوع الحالي</div><div class="num" style="color:var(--orange)">${Math.min(D.chk.filter(r=>r.exercise==='done'&&r.day>=daysBack(7)[0]).length,wk)} / ${wk}</div></div></div></div>
@@ -2345,7 +2346,8 @@ function screenCoachLib(){
   const back = picking
     ? `<button class="pill" data-cancelpick="1">→ رجوع للبرنامج</button>`
     : `<a class="pill" href="#/home" style="text-decoration:none">→ لوحة التحكم</a>`;
-  return `<div class="body">
+  return `<div class="body ex-ui ex-ui-coach-library">
+    <div class="ex-ui-heading"><span>COACH EXERCISE LIBRARY</span><h2>مكتبة التمارين</h2><p>اختار التمرين لإضافته إلى برنامج العميل أو مراجعة شرحه.</p></div>
     <div class="card tight"><div class="between">${back}<div style="font-weight:600">مكتبة التمارين</div></div>
       <div class="muted" style="font-size:11px;margin-top:6px">${picking?'اختار تمرين عشان ينزل في يوم العميل':'اضغط على أي تمرين تشوف صورته وخطواته'} · <span id="libcount">${list.length}</span> تمرين</div></div>
     <div class="card tight"><input id="lq" class="srch" value="${esc(LIB.q)}" placeholder="ابحث عن تمرين أو عضلة.."></div>
@@ -2357,7 +2359,8 @@ function screenCoachLib(){
 }
 function screenLib(){
   const list = libList();
-  return `<div class="body">
+  return `<div class="body ex-ui ex-ui-library">
+    <div class="ex-ui-heading"><span>EXERCISE LIBRARY</span><h2>مكتبة التمارين</h2><p>اختار العضلة، وحدد مكان التمرين، وافتح أي تمرين للتفاصيل.</p></div>
     <div class="card tight"><div class="between"><a class="pill" href="#/train" style="text-decoration:none">→ برنامجي</a><div style="font-weight:600">مكتبة التمارين</div></div>
       <div class="muted" style="font-size:11px;margin-top:6px">اختر العضلة أو التمرين اللي تريده · <span id="libcount">${list.length}</span> تمرين</div></div>
     <div class="card tight"><input id="lq" class="srch" value="${esc(LIB.q)}" placeholder="ابحث عن تمرين أو عضلة.."></div>
@@ -2373,7 +2376,8 @@ function screenEx(){
   const e = libAll().find(x => x.en === en);
   if(!e) return `<div class="body"><div class="card"><div class="muted">التمرين مش موجود.</div></div><a class="cta" href="#/lib" style="text-decoration:none">رجوع للمكتبة</a></div>`;
   const steps = String(e.cue || '').split(/\.\s*/).map(x=>x.trim()).filter(Boolean);
-  return `<div class="body">
+  return `<div class="body ex-ui ex-ui-detail">
+    <div class="ex-ui-heading"><span>EXERCISE GUIDE</span><h2>شرح التمرين</h2><p>شوف الوضع الصحيح وخطوات الأداء قبل ما تبدأ.</p></div>
     <div class="card tight"><div class="between"><a class="pill" href="#/lib" style="text-decoration:none">→ المكتبة</a><div style="font-weight:600">${esc(e.group)}</div></div></div>
     ${(()=>{const A=assetEntry('ex',e.en);
       if(A && A.hold) return `<div class="exhero exhold"><span class="tag">ثابت</span><img src="${ASSET_BASE+(A.hold.m||A.hold.s)}" srcset="${assetSrcset(A.hold)}" sizes="(max-width:520px) 92vw, 420px" alt="وضع ثابت" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${ASSET_PH}'">${mapOf(e)}</div>`;

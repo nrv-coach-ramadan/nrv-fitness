@@ -267,3 +267,77 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
 .bell i{background:var(--int)!important;color:var(--int-ink)!important;box-shadow:none!important}
 .accb{background:rgba(255,255,255,.05)!important;color:var(--ink)!important;border:1px solid var(--line-2)!important;box-shadow:none!important}
 .brand b,.ctop .cb b{background:none!important;-webkit-text-fill-color:var(--gold)!important;color:var(--gold)!important}
+
+
+/* ==========================================================================
+   NRV identity phase 1 — exercise screens
+   Scoped to exercise routes; keeps legacy controls and data hooks intact.
+   ========================================================================== */
+.ex-ui{gap:14px}
+.ex-ui .ex-ui-heading{padding:10px 2px 2px}
+.ex-ui .ex-ui-heading>span{display:block;color:var(--orange);font-size:9px;font-weight:700;letter-spacing:2.1px;direction:ltr;text-align:right}
+.ex-ui .ex-ui-heading h2{margin:5px 0 3px;color:var(--ink);font-size:23px;line-height:1.3;font-weight:700}
+.ex-ui .ex-ui-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.ex-ui .lcentry{min-height:66px;padding:12px 14px;border-radius:16px;text-decoration:none}
+.ex-ui .lcentry>span:first-child{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(255,138,31,.12);color:var(--orange)}
+.ex-ui .dchips{gap:9px;padding:5px 2px 10px}
+.ex-ui .dchip{min-width:88px;min-height:60px;border-radius:15px;background:linear-gradient(160deg,#14213a,#0b1425);border-color:var(--line)}
+.ex-ui .dchip b{font-size:13px}
+.ex-ui .dchip.on{background:rgba(255,138,31,.12);border-color:var(--orange);box-shadow:inset 0 0 0 1px rgba(255,138,31,.12)}
+.ex-ui .dtitle{border-inline-start:3px solid var(--orange);border-radius:14px}
+.ex-ui-train .excard{display:grid;grid-template-columns:92px minmax(0,1fr) 26px;align-items:center;gap:12px;padding:11px;border-radius:17px;background:linear-gradient(145deg,#14213a,#0b1425);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.ex-ui-train .excard .ph{width:92px;height:82px;border-radius:13px;background:#091321;border:1px solid var(--line);overflow:hidden}
+.ex-ui-train .excard>div:nth-child(2)>div:first-child{font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+.ex-ui-train .excard .muted{font-size:11px;line-height:1.5;margin-top:3px}
+.ex-ui-train .excard .stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ex-ui-train .excard .stats div{padding:4px 7px;border-radius:8px;background:rgba(255,255,255,.035);font-size:9px}
+.ex-ui-train .excard .stats b{font-size:11px;color:var(--orange)}
+.ex-ui-train .tage{width:25px;height:25px;font-weight:700;box-shadow:0 0 0 4px rgba(255,138,31,.10)}
+.ex-ui .cta{border-radius:14px;min-height:52px}
+.ex-ui-library .card.tight:has(#lq){padding:10px;background:rgba(13,23,40,.92)}
+.ex-ui-library #lq{min-height:46px;border-radius:13px;padding-inline:14px}
+.ex-ui .gchips{gap:9px;padding:4px 1px 9px}
+.ex-ui .gchip{min-width:76px;min-height:86px;border-radius:15px;background:linear-gradient(155deg,#14213a,#0b1425);border-color:var(--line);font-size:11px}
+.ex-ui .gchip img{width:42px;height:42px}
+.ex-ui .gchip.on{background:rgba(255,138,31,.12);border-color:var(--orange);box-shadow:inset 0 0 0 1px rgba(255,138,31,.12)}
+.ex-ui .gchip.on span{color:var(--orange);font-weight:700}
+.ex-ui .lbtog{padding:4px;border:1px solid var(--line);border-radius:14px;background:#091321;gap:5px}
+.ex-ui .lbtog button{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted)}
+.ex-ui .lbtog button.on{background:linear-gradient(135deg,#ff9a3c,#ff7417);color:#1c1209;box-shadow:0 5px 14px rgba(255,122,26,.2)}
+.ex-ui .libgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:2px}
+.ex-ui .libcard{min-width:0;padding:9px;border-radius:16px;background:linear-gradient(155deg,#15233c,#0a1425);border-color:var(--line);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.ex-ui .libcard:active{transform:scale(.98)}
+.ex-ui .libcard .libph{aspect-ratio:1/1;border-radius:12px;background:radial-gradient(circle at 50% 18%,#243956,#091321);border:1px solid rgba(255,255,255,.06)}
+.ex-ui .libcard b{font-size:12px;line-height:1.5;margin-top:4px;min-height:36px}
+.ex-ui .libcard small{font-size:9px;overflow-wrap:anywhere}
+.ex-ui .libcard .libmeta{justify-content:space-between}
+.ex-ui .libcard .nopic{font-size:9px;color:var(--muted)}
+.ex-ui-detail .exhero,.ex-ui-detail .exhero2{margin:0 0 12px;border-radius:18px;border:1px solid var(--line-2);background:radial-gradient(circle at 50% 15%,#203653,#0a1425);overflow:hidden}
+.ex-ui-detail .exhero{min-height:210px;aspect-ratio:16/11;padding:10px}
+.ex-ui-detail .exhero img:first-child,.ex-ui-detail .exhero>span{min-height:190px;object-fit:contain}
+.ex-ui-detail .exhero .exmap{width:70px;height:70px}
+.ex-ui-detail .exhero2{gap:9px;background:transparent;border:0}
+.ex-ui-detail .exhero2 figure{border-radius:15px;border:1px solid var(--line);background:#0c1728;overflow:hidden}
+.ex-ui-detail .exhero2 img{aspect-ratio:1/1;object-fit:contain;background:#0c1728}
+.ex-ui-detail .exhero2 figcaption{font-size:11px;font-weight:700;color:var(--orange);padding:8px}
+.ex-ui-detail>.card{padding:16px;border-radius:17px;background:linear-gradient(150deg,#14213a,#0b1425);border-color:var(--line)}
+.ex-ui-detail .exnm{font-size:22px;font-weight:750;line-height:1.4}
+.ex-ui-detail .exen{font-size:11px;letter-spacing:.2px}
+.ex-ui-detail .exstats{gap:7px}
+.ex-ui-detail .exstats>div{padding:9px 4px;border:1px solid var(--line-soft);border-radius:11px;background:rgba(255,255,255,.025)}
+.ex-ui-detail .exstats b{color:var(--orange);font-size:13px}
+.ex-ui-detail .steps{padding-inline-start:0;list-style:none;counter-reset:ex-step}
+.ex-ui-detail .steps li{position:relative;counter-increment:ex-step;padding:9px 42px 9px 10px;margin:0;border-bottom:1px solid var(--line-soft);line-height:1.7}
+.ex-ui-detail .steps li:last-child{border-bottom:0}
+.ex-ui-detail .steps li::before{content:counter(ex-step);position:absolute;right:0;top:8px;width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:rgba(255,138,31,.13);color:var(--orange);font-size:11px;font-weight:700}
+.ex-ui-detail .mus{padding:9px;border-radius:13px;background:rgba(255,255,255,.025)}
+.ex-ui-detail .altchip{border-color:rgba(255,138,31,.28);background:rgba(255,138,31,.07);color:var(--orange);padding:8px 12px}
+.ex-ui-detail .attrib{padding:10px 2px;color:var(--muted)}
+.ex-ui-coach-library .libgrid{margin-top:4px}
+@media(max-width:380px){
+ .ex-ui-train .excard{grid-template-columns:78px minmax(0,1fr) 24px;gap:9px;padding:9px}
+ .ex-ui-train .excard .ph{width:78px;height:74px}
+ .ex-ui .libgrid{gap:8px}
+ .ex-ui .libcard{padding:7px}
+ .ex-ui .libcard b{font-size:11px}
+}
