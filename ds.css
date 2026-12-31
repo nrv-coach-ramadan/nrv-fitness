@@ -580,3 +580,47 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
   .top{gap:10px;padding-inline:14px}
   .top .htitle{font-size:16px}
 }
+
+
+/* ---------- mobile training cards: two full-width movement frames ---------- */
+.ex-ui-train .excard{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+  width:100%;min-width:0;box-sizing:border-box;
+}
+.ex-ui-train .excard .ex-poses{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  width:100%;min-width:0;grid-column:1;
+}
+.ex-ui-train .excard .ex-poses .ph{
+  width:100%;min-width:0;height:clamp(112px,32vw,150px);box-sizing:border-box;
+}
+.ex-ui-train .excard .ex-poses .ph img{width:100%;height:100%}
+.ex-ui-train .excard .ex-info{grid-column:1;width:100%;min-width:0}
+.ex-ui-train .excard .ex-info>div:first-child{min-width:0;overflow-wrap:anywhere}
+.ex-ui-train .excard .stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;
+}
+.ex-ui-train .excard .stats>div{min-width:0;text-align:center}
+.ex-ui-train .excard .tage{
+  position:absolute;top:16px;inset-inline-end:16px;z-index:2;
+}
+
+/* ---------- bottom navigation: preserve iOS safe-area and label height ---------- */
+.nav,.nav.nav-hv{
+  box-sizing:border-box;height:auto!important;
+  min-height:calc(64px + env(safe-area-inset-bottom,0px));
+  max-height:none!important;overflow:visible!important;
+  padding-top:8px!important;padding-left:10px!important;padding-right:10px!important;
+  padding-bottom:calc(8px + constant(safe-area-inset-bottom))!important;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+}
+.nav a,.nav.nav-hv a{
+  box-sizing:border-box;flex:1 1 0;min-width:0;min-height:44px;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  justify-content:center;align-items:center;gap:4px;
+  padding:4px 1px!important;line-height:1.25;white-space:nowrap;font-size:9px;
+}
+@media(min-width:980px){
+  .nav,.nav.nav-hv{min-height:0;padding:var(--s5) 0!important}
+  .nav a,.nav.nav-hv a{min-height:62px}
+}

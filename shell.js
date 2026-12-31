@@ -1647,12 +1647,7 @@ function screenTrain(){
     <div class="dchips">${days.map((d,i)=>`<button class="dchip${i===di?' on':''}" data-day="${i}"><b>${esc(dayLabel(d,i))}</b>${d.rest?'<span>(راحة)</span>':''}</button>`).join('')}</div>
     ${(d0.title||d0.sub)?`<div class="card tight dtitle"><div style="font-weight:600;font-size:16px">${esc(d0.title||dayLabel(d0,di))}</div><div class="muted" style="margin-top:2px">${esc(d0.sub||'')}</div></div>`:''}
     ${d0.rest ? `<div class="card"><div class="muted">النهارده راحة. اشرب مية وانام كويس.</div></div>` :
-    ex.length ? ex.map((e,i)=>`<div class="excard">
-      <div class="ph">${progImg(e)||'<span style="display:grid;place-items:center;height:100%;font-size:22px">💪</span>'}</div>
-      <div><div style="font-weight:600">${esc(e.name && (e.name.ar || e.name) || '')}</div>
-        <div class="muted">${esc((e.note && (e.note.ar || e.note)) || '')}</div>
-        <div class="stats"><div><b>${esc(e.sets||'')}</b>مجموعات</div><div><b>${esc(e.reps||'')}</b>عدة</div><div><b>${esc(e.rest||'')} ث</b>راحة</div></div></div>
-      <div class="tage">${i+1}</div></div>`).join('') : `<div class="card"><div class="muted">مفيش تمارين في اليوم ده لسه.</div></div>`}
+    ex.length ? ex.map((e,i)=>{const image=progImg(e)||'<span style="display:grid;place-items:center;height:100%;font-size:22px">💪</span>';return '<div class="excard"><div class="ex-poses" aria-label="صور التمرين: البداية والنهاية"><div class="ph" aria-label="وضع البداية">'+image+'</div><div class="ph" aria-label="وضع النهاية">'+image+'</div></div><div class="ex-info"><div style="font-weight:600">'+esc(e.name && (e.name.ar || e.name) || '')+'</div><div class="muted">'+esc((e.note && (e.note.ar || e.note)) || '')+'</div><div class="stats"><div><b>'+esc(e.sets||'')+'</b>مجموعات</div><div><b>'+esc(e.reps||'')+'</b>عدة</div><div><b>'+esc(e.rest||'')+' ث</b>راحة</div></div></div><div class="tage">'+(i+1)+'</div></div>';}).join('') : `<div class="card"><div class="muted">مفيش تمارين في اليوم ده لسه.</div></div>`}
     ${d0.rest?'':`<button class="cta" id="startw">ابدأ تمرين اليوم <span class="ico">${IC.train}</span></button>`}
   </div>`;
 }
