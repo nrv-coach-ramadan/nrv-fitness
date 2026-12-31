@@ -585,7 +585,7 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
 /* ---------- mobile training cards: two full-width movement frames ---------- */
 .ex-ui-train .excard{
   position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
-  width:100%;min-width:0;box-sizing:border-box;
+  width:100%;min-width:0;padding:9px;box-sizing:border-box;
 }
 .ex-ui-train .excard .ex-poses{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
