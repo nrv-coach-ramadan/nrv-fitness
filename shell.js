@@ -2374,7 +2374,7 @@ function screenLib(){
 function screenEx(){
   const en = decodeURIComponent(state.arg || '');
   const e = libAll().find(x => x.en === en);
-  if(!e) return `<div class="body"><div class="card"><div class="muted">التمرين مش موجود.</div></div><a class="cta" href="#/lib" style="text-decoration:none">رجوع للمكتبة</a></div>`;
+  if(!e) return `<div class="body ex-ui ex-ui-detail"><div class="ex-ui-heading"><span>EXERCISE GUIDE</span><h2>شرح التمرين</h2><p>التمرين المطلوب مش موجود في المكتبة.</p></div><div class="card"><div class="muted">التمرين مش موجود.</div></div><a class="cta" href="#/lib" style="text-decoration:none">رجوع للمكتبة</a></div>`;
   const steps = String(e.cue || '').split(/\.\s*/).map(x=>x.trim()).filter(Boolean);
   return `<div class="body ex-ui ex-ui-detail">
     <div class="ex-ui-heading"><span>EXERCISE GUIDE</span><h2>شرح التمرين</h2><p>شوف الوضع الصحيح وخطوات الأداء قبل ما تبدأ.</p></div>
