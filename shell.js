@@ -2735,7 +2735,7 @@ function coachNav(){
 
 function screenCoachHome(){
   const st = coachStats(), pend = pendSubs(), alerts = coachAlerts();
-  return `<div class="body">
+  return `<div class="body cc-ui cc-home"><div class="cc-screenhead"><div class="cc-eyebrow">NRV COACH</div><div class="cc-title">لوحة الكابتن</div><div class="cc-subtitle">نظرة سريعة على العملاء والمتابعة والاشتراكات.</div></div>
     <div class="cstats">
       ${cstat('👥', st.total, 'إجمالي العملاء', '')}
       ${cstat('🎯', st.adh == null ? '—' : st.adh + '%', 'متوسط الالتزام', 'آخر أسبوعين')}
@@ -2806,7 +2806,7 @@ function screenDailyReport(){
   const expired = rows.filter(x => x.r.flags.indexOf('منتهي') >= 0).length;
   const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString();
   const fresh = (CO.clients || []).filter(c => (c.created_at || '') >= weekAgo).length;
-  return `<div class="body">
+  return `<div class="body cc-ui cc-report"><div class="cc-screenhead"><div class="cc-eyebrow">NRV COACH</div><div class="cc-title">التقرير اليومي</div><div class="cc-subtitle">ملخص حالة العملاء ومتابعتهم خلال اليوم.</div></div>
     <div class="card"><div class="h2"><span class="ico">📋</span>التقرير اليومي — ${esc(TODAY())}</div>
       <div class="muted" style="font-size:11px;margin-top:4px">كل عميل: تمرين النهاردة، الأكل مقابل الهدف، آخر وزن، آخر متابعة، والاشتراك.</div>
       <div class="cstats" style="margin-top:10px">
@@ -2837,7 +2837,7 @@ function screenDailyReport(){
 
 function screenClients(){
   const list = CO.clients || [];
-  return `<div class="body">
+  return `<div class="body cc-ui cc-clients"><div class="cc-screenhead"><div class="cc-eyebrow">NRV COACH</div><div class="cc-title">عملاؤك</div><div class="cc-subtitle">ابحث عن عميل وافتح ملفه لمتابعة تقدمه.</div></div>
     ${inviteCard()}
     <div class="card tight"><input id="cq" class="srch" value="${esc(CO.q || '')}" placeholder="ابحث بالاسم أو رقم الموبايل"></div>
     <div class="muted" style="padding:0 4px">${list.length} عميل</div>
@@ -3288,7 +3288,7 @@ function screenPlan(id){
 }
 function screenCoachAcc(){
   const nm = (D.me && (D.me.display_name || D.me.username)) || 'كابتن';
-  return `<div class="body">
+  return `<div class="body cc-ui cc-account"><div class="cc-screenhead"><div class="cc-eyebrow">NRV COACH</div><div class="cc-title">حساب الكابتن</div><div class="cc-subtitle">إدارة حسابك والوصول الآمن.</div></div>
     <div class="card"><div class="row">
       <div class="cav2" style="width:56px;height:56px;font-size:22px">${esc(nm.slice(0,1))}</div>
       <div><div style="font-size:17px;font-weight:600">${esc(nm)}</div>

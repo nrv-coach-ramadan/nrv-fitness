@@ -458,3 +458,50 @@ textarea.ds-input{min-height:96px;padding:var(--s-3);line-height:var(--lh-base);
  .ac-ui .ac-item{min-height:52px}
  .ac-ui .ac-item-label{font-size:11px}
 }
+
+
+/* ==========================================================================
+   NRV identity phase 1 — coach screens (home, clients, daily report, account)
+   Scoped visual layer only; existing action hooks, links and data remain intact.
+   ========================================================================== */
+.cc-ui{gap:14px}
+.cc-ui .cc-screenhead{display:flex;flex-direction:column;gap:4px;padding:3px 3px 2px}
+.cc-ui .cc-eyebrow{font-size:9px;font-weight:850;letter-spacing:2px;color:var(--orange);direction:ltr;text-align:right}
+.cc-ui .cc-title{font-size:21px;font-weight:850;line-height:1.35;color:var(--ink)}
+.cc-ui .cc-subtitle{font-size:11px;line-height:1.7;color:var(--muted)}
+.cc-ui .card{border-radius:17px;border-color:var(--line);background:linear-gradient(150deg,#14213a,#0b1425);box-shadow:0 8px 22px rgba(0,0,0,.12)!important}
+.cc-ui .cstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cc-ui .cstats>*{min-width:0;border:1px solid var(--line)!important;border-radius:15px!important;background:linear-gradient(150deg,#172844,#0b1425)!important;padding:12px 10px!important}
+.cc-ui .lcentry{min-height:72px;display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#14213a,#0b1425)}
+.cc-ui .lcentry .ar{flex:1;min-width:0}
+.cc-ui .lcentry .ar>div:first-child{font-size:13px;color:var(--ink)}
+.cc-ui .lcentry .muted{line-height:1.65}
+.cc-ui .h2{font-size:13px;font-weight:800;color:var(--ink);line-height:1.6}
+.cc-ui .cleg{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:7px 0}
+.cc-ui .crow{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line-soft)}
+.cc-ui .crow:last-child{border-bottom:0}
+.cc-ui .cav2{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:13px;background:rgba(255,138,31,.10);border:1px solid rgba(255,138,31,.22);color:var(--orange);font-weight:800}
+.cc-ui .cnm{font-size:12px;font-weight:750;color:var(--ink);line-height:1.7}
+.cc-ui .arow{display:flex;align-items:flex-start;gap:9px;padding:10px 2px;border-bottom:1px solid var(--line-soft);font-size:12px;line-height:1.7}
+.cc-ui .arow:last-child{border-bottom:0}
+.cc-ui .adot{width:7px;height:7px;margin-top:7px;border-radius:50%;background:var(--orange);flex:none;box-shadow:0 0 0 4px rgba(255,138,31,.09)}
+.cc-ui .clirow{display:flex;align-items:center;gap:9px;min-height:70px;padding:10px 9px;margin:7px 0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#14213a,#0b1425);text-decoration:none}
+.cc-ui .clirow:active{border-color:rgba(255,138,31,.5);background:rgba(255,138,31,.07)}
+.cc-ui .clirow>div:nth-child(2){flex:1;min-width:0}
+.cc-ui .clirow .muted{font-size:10px;line-height:1.6}
+.cc-ui .sbadge{font-size:9px;padding:4px 7px}
+.cc-ui #cq{min-height:46px;border-radius:12px;border-color:var(--line-2);background:#0b1424}
+.cc-ui.cc-account .card:first-of-type{position:relative;overflow:hidden;padding:18px 14px;background:radial-gradient(ellipse at 8% 0%,rgba(255,138,31,.15),transparent 50%),linear-gradient(145deg,#172844,#0a1425 78%);border-color:rgba(255,138,31,.25)}
+.cc-ui.cc-account .card:first-of-type .row{align-items:center;gap:13px}
+.cc-ui.cc-account .card:first-of-type .cav2{width:62px!important;height:62px!important;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#263b59,#101d31);border:1px solid rgba(255,138,31,.65);box-shadow:0 0 0 5px rgba(255,138,31,.08);font-size:24px!important;color:var(--orange)}
+.cc-ui.cc-account .card:first-of-type .row>div:nth-child(2)>div:first-child{font-size:18px!important;font-weight:800!important;color:var(--ink)}
+.cc-ui.cc-account .card:last-child{padding:4px 7px;border-color:var(--line)}
+.cc-ui.cc-account #logout{min-height:48px;cursor:pointer}
+.cc-ui.cc-account #logout>span:first-child{font-size:12px;font-weight:700;color:var(--ink-2)}
+@media(max-width:380px){
+ .cc-ui .cc-title{font-size:19px}
+ .cc-ui .cstats{gap:7px}
+ .cc-ui .cstats>*{padding:10px 8px!important}
+ .cc-ui .clirow{gap:7px;padding:9px 7px}
+ .cc-ui .sbadge{font-size:8px;padding:3px 5px}
+}
